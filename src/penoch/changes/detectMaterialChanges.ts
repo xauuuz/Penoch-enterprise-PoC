@@ -42,7 +42,8 @@ export function detectMaterialChanges(
   _confirmedObservations: readonly ConfirmedObservation[],
   generateId: () => string
 ): MaterialChange[] {
-  const compatibility = checkSnapshotCompatibility(previous, domain.hash, domain.model.version);
+  // Integrity: previous from a different systemId is incompatible (no cross-system changes).
+  const compatibility = checkSnapshotCompatibility(previous, domain.hash, domain.model.version, current.systemId);
   if (!compatibility.compatible) {
     return [];
   }

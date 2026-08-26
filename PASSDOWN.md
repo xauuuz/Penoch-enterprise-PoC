@@ -691,3 +691,672 @@ untouched · no production reads · no new dataset. Nothing was implemented in
 this review. Pre-registered success criteria and stop conditions live in the
 review artifact.
 
+
+---
+
+# POST-M5 INTEGRITY HARDENING (implemented; core intentionally modified)
+
+**Baseline shift:** after this pass the frozen core reference is
+`artifacts/penoch-core-hashes-post-integrity.txt` (not the Milestone-1/2
+`penoch-v0.1.0-core-hashes.txt`). Delta recorded in
+`artifacts/integrity-hardening-hash-delta.md` — **4 core files** changed,
+**34 unchanged**.
+
+## What changed (only integrity invariants)
+
+1. `src/penoch/core/engine.ts` — reject confirmed observations whose
+   `systemId !== ComputeStateInput.systemId`.
+2. `src/penoch/direction/compatibility.ts` (+ `computeDirection.ts`,
+   `detectMaterialChanges.ts`) — previousSnapshot from a different
+   `systemId` is incompatible (`SYSTEM_ID_MISMATCH`); no cross-system
+   direction or material-change comparison.
+3. `src/handoff/buildContext.ts` — supplied `confirmedObservations` must
+   hash to `snapshot.observationSetHash`.
+4. `src/handoff/buildContext.ts` — supplied domain id / version / hash must
+   match the snapshot that produced the state.
+
+## Tests / gates
+
+- `tests/penoch/integrity.test.ts` (5) + `tests/handoff/integrity.test.ts` (6)
+- Full suite at time of pass: **127/127** (was 116; +11)
+- `tsc --noEmit` PASS
+- Milling v3/v4 detection metrics **byte-identical** before/after
+  (`artifacts/milling-integrity-rerun.txt`) — integrity-only, as expected
+
+No milling evidence rules, thresholds, aggregation, SEUS eligibility, or
+datasets were touched.
+
+---
+
+# MILESTONE 6a — Evidence dependence-v1 (adapter-only)
+
+**Question (from post-M5 review):** can adapter-side dependence policy restore
+specificity without core changes?
+
+## Implementation
+
+- **New:** `src/adapters/milling/pipelineV4Dependence.ts`
+- **Policy:** `wear-strongest-per-run-v1` — per source run, among observations
+  that impact `signal_tool_wear_evidence`, retain only the single strongest
+  effective wear contribution; suppress weaker same-run wear kinds with
+  provenance on the retained observation.
+- `process_instability` (stability-only) is never suppressed.
+- v4 baseline (`pipelineV4.ts` / `featuresV4.ts`), thresholds, deltas, domain,
+  and core: **unchanged**.
+- Eval: `tools/compare-milling-dependence.ts` →
+  `artifacts/milling-dependence-v1-results.txt`
+- Tests: `tests/manufacturing/milling-dependence.test.ts` (5) — same-run no
+  stack, multi-run still accumulates, instability independent, provenance,
+  core hash freeze vs post-integrity baseline.
+
+## Head-to-head (16 tools, VB ≥ 0.50 mm post-hoc; engine CRITICAL only)
+
+| metric | v4 baseline | dependence-v1 |
+|---|---|---|
+| TP | 13 | 13 |
+| FP | 2 | 2 |
+| FN | 0 | 0 |
+| TN | 1 | 1 |
+| positive rate | 93.8% | 93.8% |
+| material-change coverage | 13 | 11 |
+| decision coverage | 13 | 11 |
+| engine CRITICAL events | 5 | 2 |
+| candidate count | 125 | 125 |
+| median lead (TP) | 4 | 4 |
+
+FP tools both variants: **4, 7**. TN: **6**.
+
+### Case 14 (triple-stack broken as designed)
+
+| event | v4 | dep-v1 |
+|---|---|---|
+| first adverse DoT | 6 | 6 |
+| first advisory | 8 | **9** |
+| first decision | 8 | **9** |
+| max wear index | 70.80 | **38.40** |
+
+Run-8 stack (+12/+7.2/+6 → 25.2) no longer fires advisory on one run.
+
+## Honest finding
+
+Dependence-v1 did what it claimed (no same-run wear stacking; Case 14 advisory
+delayed; CRITICAL 5→2; wear compressed) but **did not improve specificity**:
+FP 2→2, positive rate unchanged. Classification (adverse DoT) is driven by
+**multi-run** accumulation this policy does not touch — only severity intensity
+drops. Material/decision coverage fell 13→11 (tools 5 and 16 lose advisory).
+
+**Verdict:** strongest-per-run is insufficient to fix specificity collapse.
+Core hashes: **38/38** post-integrity. Suite at pass end included these tests
+(→ 132 after dep tests landed).
+
+---
+
+# DIRECTION-ACCUMULATION TRACE (diagnostic only)
+
+**Artifact:** `artifacts/milling-direction-trace.md`  
+**Tool:** `tools/trace-milling-direction.ts` (read-only over v4 + dep-v1)
+
+Traced tools 4, 7 (FP), 13, 14 (TP), 6 (TN). Every FP and TP crosses adverse
+direction on the **first** retained wear step:
+
+| tool | role | adverse@ | wear_idx@cross | VB@cross | #wear-runs | first event |
+|---|---|---|---|---|---|---|
+| 4 | FP | 6 | 6.00 | 0.40 | 1 | coherent +6.0 |
+| 7 | FP | 5 | 6.00 | 0.24 | 1 | coherent +6.0 |
+| 13 | TP | 6 | 7.20 | 0.32 | 1 | spectral +7.2 |
+| 14 | TP | 6 | 7.20 | early | 1 | spectral +7.2 |
+| 6 | TN | never | 0 | — | 0 | — |
+
+`|Δwear|` 6.0 or 7.2 both ≥ direction slight(4) on an INVERSE index from 0 →
+`SLIGHTLY_DETERIORATING` immediately. Absolute wear_idx 6–7 ≪ advisory (25).
+
+**Problem class:** combination of **evidence-rule sensitivity + direction
+thresholds** (delta classifier, not level). Not primary: accumulation ratchet,
+baseline construction, window persistence, same-run stacking.
+
+**Recommended next experiment (executed as 6b):** multi-run persistence gate
+K=2 at adapter emission — require wear-family on ≥2 distinct post-baseline
+runs before state entry. Keep dep-v1. No threshold/core changes.
+
+---
+
+# MILESTONE 6b — Multi-run wear persistence K=2 (adapter-only)
+
+## Implementation
+
+- **New:** `src/adapters/milling/pipelineV4PersistK2.ts`
+- **Stack:** v4 candidates → confirm → dependence-v1 → **wear-persist-k2-v1**
+  → `computeState`
+- **Rule:** wear-family observations reach the engine only after wear-family
+  evidence on **≥2 distinct post-baseline runs**. Same-run multiples do not
+  count. Baseline runs excluded. `process_instability` passthrough. Provenance:
+  `establishingRun` + `earlierSupportingRun` + `supportingWearRuns`.
+- K=2 fixed a-priori (not tuned). v4, dep-v1, thresholds, domain, core:
+  **unchanged**.
+- Eval: `tools/compare-milling-persist-k2.ts` →
+  `artifacts/milling-persist-k2-results.txt`
+- Tests: `tests/manufacturing/milling-persist-k2.test.ts` (8)
+
+## Three-way (16 tools, VB ≥ 0.50 mm; engine CRITICAL only)
+
+| metric | v4 | dep-v1 | **dep+K2** |
+|---|---|---|---|
+| TP | 13 | 13 | **12** |
+| FP | 2 | 2 | **2** |
+| FN | 0 | 0 | **1** (tool 8) |
+| TN | 1 | 1 | 1 |
+| positive rate | 93.8% | 93.8% | **87.5%** |
+| material-change coverage | 13 | 11 | 11 |
+| decision coverage | 13 | 11 | 11 |
+| engine CRITICAL | 5 | 2 | 2 |
+| candidate count | 125 | 125 | 125 |
+| median lead (TP) | 4 | 4 | **3** |
+
+### Focus timelines
+
+| case | role | v4 adv@ | dep adv@ | k2 adv@ | k2 released@ | note |
+|---|---|---|---|---|---|---|
+| 4 | FP | 6 | 6 | **7** | 7 | delayed 1 run, not eliminated |
+| 7 | FP | 5 | 5 | **6** | 6 | delayed 1 run, not eliminated |
+| 8 | TP | 6 | 6 | **never** | — | **new FN** — only one post-baseline wear-run in life |
+| 13 | TP | 6 | 6 | **8** | 8 | retained before EOL (15) |
+| 14 | TP | 6 | 6 | **8** | 8 | retained before EOL (9) |
+
+### Pre-registered check
+
+| expectation | result |
+|---|---|
+| FP4 lose **or delay** adverse | **PASS** (6→7) |
+| FP7 lose **or delay** adverse | **PASS** (5→6) |
+| TP13 adverse before EOL | **PASS** (@8/15) |
+| TP14 adverse before EOL | **PASS** (@8/9) |
+
+## Honest finding
+
+K=2 blocks the single-run direction flip (as the trace predicted) so FPs 4/7
+**delay by one run** to the second wear-family emission — they are **not**
+eliminated because both tools emit wear on a second distinct run before EOL.
+Collateral FN: tool 8 (true wear, single wear-run life). Positive-rate drop
+93.8%→87.5% is almost entirely that FN, not FP removal. Median lead shortens
+4→3 (every TP onset +1–2 runs).
+
+**Verdict:** multi-run persistence is a real lever on *when* direction may
+flip, but K=2 alone does not restore specificity. FPs 4/7 are **persistent
+false evidence across runs**, not one-off blips. Higher K would worsen
+tool-8-style FNs.
+
+Core: **38/38** post-integrity. Suite: **140/140** after K2 tests.
+
+---
+
+# WEAR-EVIDENCE QUALITY STUDY (diagnostic; no behavioral change)
+
+**Question:** do FP wear emissions on tools 4/7 occupy a measurably weaker
+adapter-available feature region than TP emissions on 8/13/14 — VB-blind?
+
+**Artifacts:**
+- `tools/study-wear-quality.ts`
+- `artifacts/milling-wear-quality-study.md`
+- `artifacts/milling-wear-quality-report.md`
+
+## First wear emission (VB-blind features)
+
+| tool | role | kind | medianRatio | worstRatio | kCh | effWear |
+|---|---|---|---|---|---|---|
+| 4 | FP | coherent | 1.437 | 1.570 | 2 | 6.0 |
+| 7 | FP | coherent | 1.271 | 1.642 | 2 | 6.0 |
+| 8 | TP | spectral | 1.302 | 1.302 | 2 | 7.2 |
+| 13 | TP | spectral | 1.208 | 1.208 | 1 | 7.2 |
+| 14 | TP | spectral | 1.217 | 1.217 | 1 | 7.2 |
+
+## Separation result
+
+| feature | FP firsts | TP firsts | clean gap? |
+|---|---|---|---|
+| medianRatio | [1.27, 1.44] | [1.21, 1.30] | **NO** (FP not weaker) |
+| worstRatio | [1.57, 1.64] | [1.21, 1.30] | **NO** (FP *stronger*) |
+| kChannels | {2} | {1,2} | **NO** |
+
+All-event aggregates also overlap on every continuous feature.
+
+The only first-emission numeric gap is **effectiveWear 6.0 vs 7.2** — the
+domain impact of **kind** (coherent MEDIUM vs spectral MEDIUM), not an
+independent sensor feature. On all events it collapses (FP tool 7 later emits
+spectral @7.2; TP coherent events are 6.0). Using midpoint 6.6 would be a
+**VB-labeled kind filter**, forbidden by "do not use VB to choose the
+threshold."
+
+## Behavioral decision
+
+**No quality gate implemented. No new adapter variant. No re-evaluation with
+a new pipeline.** Prior dep+K2 metrics remain current.
+
+**Finding:** FP tools 4/7 emit `wear_coherent_drift` with magnitudes
+indistinguishable from (sometimes stronger than) early true-wear events.
+Specificity is not recoverable by a simple pre-existing feature cut without
+VB-informed tuning.
+
+Core: unchanged. Pipelines v4 / dep-v1 / K2: unchanged.
+
+---
+
+# CUMULATIVE STATE AFTER THESE EXPERIMENTS
+
+## What is proven (additive to M1–M5)
+
+1. **Integrity invariants** now enforced in core/handoff (systemId isolation,
+   observation-set hash binding, domain identity binding) with Milling metrics
+   unchanged — integrity-only edits are safe relative to detection.
+2. **Same-run wear stacking** is adapter-fixable (dep-v1) and was a real
+   severity inflator (Case 14 advisory, CRITICAL count) but **not** the cause
+   of FP direction classification.
+3. **Direction FPs are first-step delta flips** (slight=4 on INVERSE wear from
+   0); K=2 delays but does not remove FPs that repeat across runs; costs one
+   short-life TP (tool 8).
+4. **No VB-blind continuous-feature quality gate** separates FP 4/7 from TP
+   early emissions among pre-existing adapter features.
+
+## Metrics ledger (trust this table over older narrative where they conflict)
+
+| stage | TP | FP | FN | TN | pos rate | eng CRITICAL | med lead |
+|---|---|---|---|---|---|---|---|
+| v4 baseline | 13 | 2 | 0 | 1 | 93.8% | 5 | 4 |
+| + dependence-v1 | 13 | 2 | 0 | 1 | 93.8% | 2 | 4 |
+| + persist K=2 | 12 | 2 | 1 | 1 | 87.5% | 2 | 3 |
+| + quality gate | *(not applied)* | | | | | | |
+
+FP tools throughout: **4, 7**. New FN at K2: **8**.
+
+## Core freeze pointer
+
+- Active baseline: `artifacts/penoch-core-hashes-post-integrity.txt`
+- Historical M1/M2 freeze: `artifacts/penoch-v0.1.0-core-hashes.txt` (superseded
+  for integrity files only; see hash-delta artifact)
+
+## Test count at last green run after these experiments
+
+**140/140** across 21 files (50 core + manufacturing + handoff + integrity +
+dependence + persist-k2). Re-verify with `npx vitest run` after any further edit.
+
+## Still open (not solved by 6a/6b/quality study)
+
+1. Specificity collapse on milling (FP 4/7 persistent across runs with
+   feature-space overlap vs true early wear).
+2. Direction is a delta classifier — first qualifying wear step ≥ slight(4)
+   flips adverse regardless of absolute wear level.
+3. Human gate still never exercised by a real human.
+4. No legitimately eligible manufacturing SEUS context in current datasets.
+5. Calibration debt: all milling thresholds remain EXPERIMENTAL.
+
+## Exact next task
+
+Not chosen automatically. Honest options now that adapter-side dependence +
+persistence + quality-feature axes have been tried:
+
+- **STOP the milling specificity chase** — the architectural question
+  ("can adapter policy fix dependence/specificity without core changes?")
+  is answered: partially (severity/dependence yes; specificity no with
+  defensible VB-blind rules on this dataset).
+- **Core-level proposal only if required** — e.g. direction eligibility that
+  needs absolute level or multi-observation persistence inside the engine;
+  would need `artifacts/core-change-proposal.md` update and explicit approval
+  (do not implement without approval).
+- **Different domain / eligible SEUS context** — still blocked on real
+  constraint data for SEUS; another domain would not re-answer milling
+  specificity.
+
+A human should pick. Do not silently start another milling tuning loop.
+
+---
+
+# C-MAPSS FD001→FD004 ROBUSTNESS EXPERIMENT
+
+**Artifacts:** `artifacts/cmapss-fd001-fd004-results.md` +
+`.json`  
+**Tool:** `tools/evaluate-cmapss-fd001-fd004.ts`  
+**Adapter add:** `src/adapters/manufacturing/regime.ts` (shared coarse OC
+residualization)  
+**Pipeline:** `runLongitudinal` extended with optional subset id +
+leakage-safe per-cutoff residualization (identity on single-OC)  
+**Tests:** `tests/manufacturing/cmapss-robustness.test.ts` (15)
+
+## Method (no per-subset tuning)
+
+- Same `DEFAULT_COHORT_CONFIG` and FD001 domain model for all four train sets.
+- Multi-regime residualization only when coarse regime count ≥ 2
+  (altitude round / Mach 2dp / throttle round → FD001/FD003 = 1 key; FD002/FD004 = 6).
+- Residualization stats at checkpoint N use only cycles ≤ N (no future, no RUL,
+  no cross-unit).
+- Chronology: `rowsForUnit` sorts ascending; pipeline asserts +1 cycles;
+  shuffled input cannot reverse DoT.
+- Early-alarm (post-hoc only): first adverse DoT before 30% of unit life.
+
+## Comparison table (train run-to-failure)
+
+| Metric | FD001 | FD002 | FD003 | FD004 |
+|---|---|---|---|---|
+| Units evaluated | 100 | 260 | 100 | 249 |
+| Adverse DoT units | 100 (100%) | 259 (99.6%) | 98 (98.0%) | 247 (99.2%) |
+| Median first adverse cycle | 145 | 155 | 175 | 185 |
+| Median lead to EOL | 55 | 41 | 45 | 33 |
+| Material-change coverage | 43 | 59 | 21 | 41 |
+| Decision coverage | 43 | 59 | 21 | 41 |
+| Early-alarm units | 0 | 0 | 0 | 0 |
+| Mean candidates / unit | 5.01 | 4.32 | 4.64 | 4.27 |
+| Engine CRITICAL total | 42 | 49 | 19 | 29 |
+| Residualized units | 0 | 260 | 0 | 249 |
+| Final phase insufficient_data | 41 | 161 | 56 | 161 |
+
+FD001 quartile sample reproduces M2 leads (u39/63/26/75/69 adverse @ 95/135/155/165/215).
+
+## Answers to robustness questions
+
+1. **FD001 reproduces?** YES — 100/100 adverse, 0 residualized, median lead 55, M2 quartile timings match.
+2. **FD002 (6 OC)?** Direct raw application would confound OC with degradation; **one shared residualization** was required and applied. After it: 99.6% adverse, 0 early alarms, candidate volume slightly *lower* than FD001.
+3. **FD003 (2 faults, 1 OC)?** No OC machinery. 98% adverse; more units remain `watch`/insufficient vs FD001 (second fault mode dilutes single-cohort coherence). Material coverage drops 43→21.
+4. **FD004 (6 OC + 2 faults)?** Residualized all 249; 99.2% adverse; median lead shortest (33); material coverage 41; still 0 early alarms.
+5. **OC confused with deterioration?** Not after residualization (0 early alarms on FD002/4). Without it, residualization would not be identity-gated and FD001 would break — that failure mode was caught in tests (float noise initially over-counted regimes) and fixed via coarse grid keys.
+6. **Evidence volume explode?** NO — mean cands/unit 5.01 → 4.27 across complexity.
+7. **DoT meaningful?** YES — near-universal adverse before EOL; final direction mixes STABLE/DETERIORATING as expected when late life plateaus; 0 UNKNOWN finals.
+8. **Material changes selective?** YES — coverage 21–59% of units, not ubiquitous; CRITICAL totals modest.
+9. **Failure ownership?** Adapter/evidence (cohort chosen on FD001 profile; fixed thresholds). Not core.
+10. **Core modification justified?** **NO.**
+
+## Verdict
+
+**ROBUST**
+
+**PENOCH core modification justified: NO**
+
+Distinction: the architecture carried identical longitudinal semantics across
+OC and fault-mode complexity once a single leakage-safe adapter preprocessing
+step handled multi-regime sensors. Rate shifts (especially material-change
+coverage under two fault modes) are evidence-layer / evaluation effects, not
+core semantic failures.
+
+## Gates
+
+- `tsc --noEmit` PASS
+- Full vitest: **155/155** (22 files)
+- Core hashes: **38/38** = post-integrity baseline
+- Deterministic replay: covered in cmapss-robustness tests (FD001 + residualized FD002)
+- Milling / SEUS: untouched
+
+---
+
+# ALGAE DATASET AUDIT (no implementation)
+
+**Artifact:** `artifacts/algae-dataset-audit.md`  
+**Source:** `DATA_TEST3/algae.mat` + `DATA_TEST3/Readme.pdf`  
+**Scope:** structure, chronology, longitudinal character, evidence candidacy, GT limits, experiment design, failure criteria — **no adapter/ontology/core changes**
+
+## Headline findings
+
+- **3 raceways** of *S. platensis* (NASA Ames open-pond study).
+- Raw container **`algae`**: per-variable `{data, time, time_num}`; absolute US datetime strings + days since **2010-02-02**.
+- **Highly asynchronous:** irradiance/temp ~5 min (76k–77k pts); OD/nutrients/pH/PAM ~every 2 days (≈89–123 pts); DIC first ~126 days only.
+- **Env shared across raceways** (identical irradiance/temperature traces); **biology diverges** (density/nitrate/PAM differ).
+- **`algae_ts`:** daily resample + deltas/smooths — **not causal as shipped** (display preprocessing).
+- Density: multi-month **growth** all RW; late peaks then **partial decline** (clearest RW2). Nitrate: **net depletion**. PAM: not a clean crash label.
+- **No authoritative phase/crash ground truth** in the file. One comment: DI water 2010-02-08.
+
+## Verdicts
+
+| Item | Result |
+|---|---|
+| Dataset suitable | **PARTIAL** |
+| Chronology | Reconstructible; async; leakage rule designable |
+| Ground truth | Measured series only — no phase labels |
+| New PENOCH property | Growth/reversal polarity + async multi-rate evidence |
+| IMPLEMENT NEXT | **NO** |
+
+## Integrity
+
+- Core / milling / C-MAPSS / SEUS: untouched
+- No adapter implemented
+
+---
+
+# ALGAE FOURTH-DOMAIN EXPERIMENT v1 (complete)
+
+**Artifacts:** `artifacts/algae-v1-results.md` + `.json`  
+**Raw export:** `artifacts/algae-raw-export.json` (from `DATA_TEST3/algae.mat` `algae` only)  
+**Domain:** `domains/algae/algae-domain.ts`  
+**Adapter:** `src/adapters/algae/{load,features,candidates,pipeline}.ts`  
+**Tests:** `tests/algae/algae-v1.test.ts` (14)  
+**Eval:** `tools/evaluate-algae-v1.ts`
+
+## Evidence model (families kept separate)
+
+| Family | Kinds | Signal |
+|---|---|---|
+| Biomass | growth / decline | signal_biomass_standing ± |
+| Nutrient | depletion / relief | signal_nutrient_stress ± |
+| Photo | stress / recovery (PAM0) | signal_photo_stress ± |
+| Shared env | context notice | **delta 0** |
+
+Causal daily checkpoints (stride 2); `time_num <= day`; stale>14d no fire; missing≠0; PAM16 anomaly range-filtered with provenance flags.
+
+## Results (frozen config, no post-hoc tune)
+
+| | RW0 | RW1 | RW2 |
+|---|---|---|---|
+| Events | 87 | 90 | 84 |
+| +obs / −obs | 36/33 | 49/23 | 38/28 |
+| Env notices | 18 | 18 | 18 (identical days) |
+| First growth | d7 | d7 | d19 |
+| IMPROVING* / DETERIORATING* | Y/Y | Y/Y | Y/Y |
+| Reversal pattern | Y | Y | Y |
+| Material changes | 3 | 3 | 5 |
+
+## Headlines
+
+- Positive development: **YES**
+- Deterioration: **YES**
+- Recovery/reversal: **YES**
+- Async handled: **YES**
+- Fourth-domain portability: **SUPPORTED**
+- Core modification justified: **NO**
+
+## Gates
+
+- `tsc --noEmit` PASS
+- Algae tests 14/14; full suite re-run after eval
+- Core hashes **38/38** post-integrity
+- Milling / C-MAPSS / SEUS untouched
+
+---
+
+# ADDENDUM — VISUAL LAB v1 (local browser testing platform)
+
+Added after the algae v1 evaluation. **No PENOCH core change.** Core hashes
+verified 38/38 against `artifacts/penoch-core-hashes-post-integrity.txt` after
+the work. `src/handoff/`, `src/adapters/` and `domains/` are unchanged except
+for one hardening line noted below.
+
+## What it is
+
+`visual-console/` — a local, browser-based testing platform for looking at
+longitudinal PENOCH runs and recording real human judgment against the evidence
+that produced them. Loopback only, no cloud, no auth, no DB, no deployment.
+
+```bash
+npm run lab     # -> http://127.0.0.1:4173/   (LAB_PORT to override)
+```
+
+Full operating manual: `visual-console/README.md`.
+
+## Architectural position
+
+The lab is a **projection layer**, not a second implementation. Every screen is
+built from `ComputeStateResult` objects produced by the shipped pipelines.
+
+```
+Dataset -> Manifest -> Adapter/Evidence -> Candidate Observations
+  -> Human Confirmation -> PENOCH -> Decision Candidate
+  -> Human Decision Review -> ApprovedDecisionContext -> SEUS Eligibility
+```
+
+Enforced, not just documented:
+
+- **No PENOCH logic in the UI.** Signals, metrics, phase, phase confidence,
+  Direction of Travel, material changes and decision candidates are read out of
+  the engine result. Effective impacts are read from
+  `SignalState.explanation.impacts` — the engine's own ledger — never recomputed
+  from confidence multipliers.
+- **Integrity assertion per checkpoint.** `bridge/normalize.ts` re-hashes the
+  confirmed set and compares it to `snapshot.observationSetHash`. Mismatch
+  throws rather than rendering a believable lie.
+- **Bridge fidelity is a test, not a claim.** `tests/lab/bridge.test.ts` compares
+  each benchmark run field-for-field with `runMillingLongitudinalV4`,
+  `runLongitudinal` and `runAlgaeRaceway`.
+- **Ingestion ≠ semantics.** A user-added dataset is always `UNMAPPED`: it
+  offers no pipelines and both run routes refuse it. Making a dataset runnable
+  requires authoring a domain + adapter, i.e. a code change.
+- **One approval path.** The Decision screen calls the existing Milestone-5
+  `humanGate`. `ApprovedDecisionContext` is still only producible by `approve()`;
+  a frontend lookalike is rejected by `assertApprovedContext`.
+- **No manufacturing SEUS scorer was written.** After approval the lab calls
+  `evaluateManufacturingEligibility()` and displays its answer, refusals
+  included. Algae is refused as out-of-domain rather than routed through it.
+
+## Ground-truth separation
+
+Evaluation data is hidden until `REVEAL EVALUATION DATA`, then banner-labelled
+`EVALUATION ONLY — NOT AVAILABLE TO PENOCH`.
+
+- Milling `VB`; C-MAPSS `end_of_life_cycle` / `remaining_useful_life` (derived
+  post-hoc inside `evaluation()` only); user datasets whatever was declared.
+- **Algae has no evaluation data and none was invented** — the screen states
+  `NO EVALUATION DATA EXISTS FOR THIS DATASET`.
+- Evaluation columns are excluded from every inspection, raw-series and run
+  payload; min/max and sample values are withheld.
+- Reveal state is **server-authoritative** (`evaluation-reveals.jsonl`), so every
+  recorded judgment carries a trustworthy `groundTruthRevealed` flag.
+
+## Human evidence review — both modes are real
+
+- **OBSERVE MODE** (default): judgment recorded; the benchmark run is never
+  rewritten or re-scored. Historical benchmark outputs stay intact.
+- **HUMAN-RUN MODE**: implemented, not stubbed. A separate replay in which only
+  human-CONFIRMED observations reach the engine, driven through the same
+  `driveCheckpoints` + adapter policy as the benchmark. It refuses to start
+  until every candidate observation carries an explicit judgment — defaulting
+  them would invent a judgment nobody made. `UNSURE` is explicit and means
+  "do not confirm".
+
+Feasible because all three adapters' cumulative candidate sets are
+reconstructible, and both milling post-confirmation policies
+(`applyWearDependencePolicy`, `applyDependenceThenPersistK2`) are pure functions
+of the confirmed set, so they replay identically.
+
+## Notable finding
+
+The **eligible path was exercised for the first time.** Prior passdown notes
+recorded that no benchmark case reached `evaluable: true`. It does when a human
+supplies all five `REQUIRED_MANUFACTURING_DECISION_VARIABLES` as constraints:
+`evaluable: true`, `missing: []`, `refusalReason: null`, distinct payload hash —
+and the structural limitations are still reported, with
+`structuralEvidenceIndependentlyValidated` architecturally `false`. Eligibility
+is not endorsement, and the boundary says so.
+
+## Persistence
+
+`visual-console/data/` (git-ignored, created on demand): `manifests/*.json`,
+`evidence-reviews.jsonl`, `decision-reviews.jsonl`, `evaluation-reveals.jsonl`.
+Append-only; latest judgment wins in the projection, history stays on disk. Raw
+datasets are referenced by path, never copied in.
+
+## Files
+
+- Added: `visual-console/**` (shared/server/client/samples + README),
+  `tests/lab/manifest.test.ts`, `tests/lab/bridge.test.ts`,
+  `tsconfig.client.json`.
+- Modified: `package.json` (`lab` script, `esbuild` devDependency, `typecheck`
+  now runs both tsconfigs), `tsconfig.json` (include server + shared),
+  `.gitignore` (`visual-console/data/`).
+- **One product hardening**, outside the core:
+  `src/adapters/manufacturing/…` untouched, but
+  `visual-console/server/bridge/cmapss.ts` now requires the canonical
+  zero-padded system id (`cmapss-fd001-u039`). A near-miss like `u39` previously
+  parsed and would have stamped a non-canonical `systemId` onto every snapshot.
+  Refused instead.
+
+## Gates
+
+- `tsc --noEmit` PASS (server/tests) and `tsc -p tsconfig.client.json` PASS
+- Full suite **243/243 in 25 files** (was 169/169 in 23 before this work);
+  `tests/lab` contributes 74
+- Core hashes **38/38**, `src/penoch/` unchanged, 38 files present
+- Milling / C-MAPSS / algae / SEUS behaviour unchanged — proven by the
+  field-for-field bridge fidelity tests
+
+## Known limitations (v1)
+
+CSV/JSON ingestion only (no MAT in Add Dataset); user datasets can never run
+PENOCH from the UI, by design; Human-Run Mode needs 100% judgment coverage;
+run cache is in-memory per process; single free-text actor with no identity or
+signing; no side-by-side benchmark/human comparison view; hand-rolled SVG charts
+(no zoom/pan/export); SEUS eligibility is manufacturing-only; the server is not
+hardened and must not be exposed.
+
+---
+
+# ADDENDUM — VISUAL LAB UX REFINEMENT PASS 1
+
+Presentation and navigation only. No PENOCH core, domain, adapter, candidate,
+threshold, evidence-semantics, benchmark-output, human-review, ground-truth or
+SEUS/handoff change. Core hashes verified 38/38 after the work. Only three
+files touched, all client-side (plus one README/PASSDOWN update):
+`visual-console/client/ui.ts`, `visual-console/client/views/run.ts`,
+`visual-console/client/styles.css`.
+
+## What changed
+
+1. **Checkpoint navigation** — the per-checkpoint button grid (unusable for a
+   ~130-day algae run) is replaced by `← Previous | <unit> N | Next →` plus a
+   compact jump dropdown annotated with `· change`/`· decision`. Works
+   generically off `run.checkpoints`/`run.chronologyUnit`; no dataset-specific
+   code. Clicking the chart to select a checkpoint was already supported and
+   is unchanged.
+2. **Chart series visibility** — signals/metrics on the Timeline chart can be
+   individually shown/hidden via a clickable legend row. Colours are assigned
+   from the full (unfiltered) series list so they stay stable as items are
+   toggled. Defaults to everything visible, matching the prior view exactly.
+   Implemented as module-scoped state in `run.ts`, reset when the run key
+   changes; `ui.ts` gained one opt-in `showLegend` flag on `lineChart()` (default
+   unchanged) so Run can supply its own interactive legend without touching the
+   other two call sites (ground truth, inspector raw chart).
+3. **Timeline marker filtering** — toggle chips for exactly the marker kinds
+   the current run's markers actually contain (evidence / material changes /
+   phase changes / direction changes / decisions) — no invented categories.
+4. **Human-readable structural explanation** — a plain-language "Direction: X
+   / <what moved, from-to>" line, built only from each signal/metric's own
+   `deltaFromPrevious` and `value` (already-computed engine output; no new
+   reasoning, no causal inference). The exact existing engine explanation is
+   preserved verbatim under a collapsible **Technical reasoning ▸**.
+5. **Material change cards** — default view now leads with the human-authored
+   rule label, a before→after value pair, and severity/support-count/
+   experimental-rule status. Before→after is read from `deltaFromPrevious` for
+   breach rules and from the adjacent checkpoint's phase label for
+   `PHASE_TRANSITION`. All existing audit detail (change kind, rule id parsed
+   back out of the engine's own explanation string, threshold provenance,
+   domain/model version, full supporting-observation id list, and the exact
+   verbatim explanation) is preserved under **Technical details ▸** — nothing
+   removed, only re-ordered behind progressive disclosure.
+
+**Evidence dependence semantics were explicitly left untouched**, per
+instruction — the "same source event" grouping and warning text in the
+Evidence panel are unchanged, pending a separate provenance/dependence
+classification pass.
+
+## Verification
+
+- `tsc -p tsconfig.client.json --noEmit` and `tsc --noEmit` — PASS
+- `tests/lab` — **74/74** (unaffected; no server/shared files changed)
+- Core hashes — **38/38**, `src/penoch/` untouched
+- Manually exercised in-browser: milling case 14 (checkpoint nav, series/marker
+  toggles persisting across navigation, direction summary, breach-type
+  material change with full technical details) and algae raceway 0 (128-day
+  dropdown nav, phase-transition material change before→after). No console
+  errors.

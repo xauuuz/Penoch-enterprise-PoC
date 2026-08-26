@@ -68,10 +68,24 @@ export function computeState(input: ComputeStateInput): ComputeStateResult {
       throw new PenochInputError(`Duplicate confirmed observation id '${obs.id}'`);
     }
     seenIds.add(obs.id);
+    // Integrity: every confirmed observation must belong to the system being computed.
+    if (obs.systemId !== systemId) {
+      throw new PenochInputError(
+        `Confirmed observation '${obs.id}' has systemId '${obs.systemId}', ` +
+          `which does not match ComputeStateInput.systemId '${systemId}'`
+      );
+    }
   }
 
   const previous = input.previousSnapshot ?? null;
-  const compatibility = checkSnapshotCompatibility(previous, domain.hash, domain.model.version);
+  // Integrity: a previousSnapshot from a different systemId is incompatible —
+  // direction and material-change comparison must not cross systems.
+  const compatibility = checkSnapshotCompatibility(
+    previous,
+    domain.hash,
+    domain.model.version,
+    systemId
+  );
   const comparable = compatibility.compatible && previous !== null;
   const previousSignals = comparable ? previous.signals : null;
   const previousMetrics = comparable ? previous.metrics : null;
@@ -80,7 +94,15 @@ export function computeState(input: ComputeStateInput): ComputeStateResult {
   const signalStates = computeSignals(observations, domain, previousSignals);
   const metricStates = computeMetrics(signalStates, domain, previousMetrics);
   const phaseState = evaluatePhase(observations, signalStates, metricStates, domain);
-  const directionState = computeDirection(signalStates, metricStates, domain, previous);
+  // Pass systemId so direction reports SYSTEM_ID_MISMATCH rather than silently
+  // treating a foreign previousSnapshot as "no previous".
+  const directionState = computeDirection(
+    signalStates,
+    metricStates,
+    domain,
+    previous,
+    systemId
+  );
 
   const now = input.now ?? new Date().toISOString();
   const idGen = input.generateId ?? createDefaultIdGenerator('snapshot');
@@ -99,7 +121,8 @@ export function computeState(input: ComputeStateInput): ComputeStateResult {
     metrics: metricStates,
     phase: phaseState,
     direction: directionState,
-    previousSnapshotId: previous?.id ?? null,
+    // Only link a previous snapshot when it is comparable (incl. same systemId).
+    previousSnapshotId: comparable ? previous!.id : null,
     createdAt: now
   });
 

@@ -18,6 +18,7 @@ import type { DecisionCandidate } from '../penoch/types/decisions.js';
 import type { ConfirmedObservation, ConfidenceLevel } from '../penoch/types/observations.js';
 import type { MaterialChange } from '../penoch/types/changes.js';
 import type { IdGenerator } from '../penoch/core/ids.js';
+import { observationSetHash } from '../penoch/snapshots/observationSetHash.js';
 import type { ValidatedDomainBranded } from '../penoch/types/domain.js';
 import type {
   DecisionContextSnapshot,
@@ -189,6 +190,36 @@ export function buildDecisionContext(input: BuildDecisionContextInput): Decision
     throw new Error(
       `HANDOFF BUILD ERROR: decision candidate '${decisionCandidate.id}' was raised against snapshot ` +
         `'${decisionCandidate.snapshotId}', not the supplied snapshot '${computeResult.snapshot.id}'.`
+    );
+  }
+
+  // Integrity: supplied confirmedObservations must be the exact set that produced the snapshot.
+  const suppliedObsHash = observationSetHash(confirmedObservations);
+  if (suppliedObsHash !== computeResult.snapshot.observationSetHash) {
+    throw new Error(
+      `HANDOFF BUILD ERROR: confirmedObservations hash '${suppliedObsHash}' does not match ` +
+        `snapshot.observationSetHash '${computeResult.snapshot.observationSetHash}'. ` +
+        `The supplied observations are not the set that produced this structural state.`
+    );
+  }
+
+  // Integrity: supplied domain must be the exact model that produced the snapshot.
+  if (domain.model.id !== computeResult.snapshot.domainModelId) {
+    throw new Error(
+      `HANDOFF BUILD ERROR: domain id '${domain.model.id}' does not match ` +
+        `snapshot.domainModelId '${computeResult.snapshot.domainModelId}'.`
+    );
+  }
+  if (domain.model.version !== computeResult.snapshot.domainModelVersion) {
+    throw new Error(
+      `HANDOFF BUILD ERROR: domain version '${domain.model.version}' does not match ` +
+        `snapshot.domainModelVersion '${computeResult.snapshot.domainModelVersion}'.`
+    );
+  }
+  if (domain.hash !== computeResult.snapshot.domainModelHash) {
+    throw new Error(
+      `HANDOFF BUILD ERROR: domain hash '${domain.hash}' does not match ` +
+        `snapshot.domainModelHash '${computeResult.snapshot.domainModelHash}'.`
     );
   }
 

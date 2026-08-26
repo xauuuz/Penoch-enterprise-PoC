@@ -8,16 +8,18 @@
     "node": ">=18"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json",
     "test": "vitest run",
     "demo": "tsx examples/penoch-demo/demo.ts",
     "demo:mfg": "tsx examples/manufacturing-demo/demo.ts",
     "demo:m5": "tsx examples/milestone5-demo/demo.ts",
     "profile:mfg": "tsx tools/profile-cmapss.ts",
-    "eval:mfg": "tsx tools/evaluate-manufacturing.ts"
+    "eval:mfg": "tsx tools/evaluate-manufacturing.ts",
+    "lab": "tsx visual-console/server/index.ts"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
+    "esbuild": "^0.28.2",
     "tsx": "^4.19.0",
     "typescript": "^5.5.4",
     "vitest": "^2.1.1"

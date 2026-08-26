@@ -1,0 +1,2699 @@
+{
+  "algae_ts": [
+    {
+      "idx": 0,
+      "fields": [
+        "irradiance",
+        "temperature",
+        "density",
+        "phosphate",
+        "nitrate",
+        "PhosphateVsChloride",
+        "NitrateVsChloride",
+        "chlorophyll_a",
+        "oxygen",
+        "DIC",
+        "DICVsChloride",
+        "pH",
+        "salinity",
+        "PAM0",
+        "PAM8",
+        "PAM16",
+        "delta_pH",
+        "delta_nitrate",
+        "delta_phosphate",
+        "delta_density",
+        "irradiance_amount",
+        "irradiance_amount_smooth",
+        "time_day",
+        "temperature_mean_day",
+        "temperature_mean_day_smooth",
+        "temperature_mean_night"
+      ],
+      "irradiance": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[3.5741e+02 2.8705e+02 1.5761e-04]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "temperature": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[24.968 17.011 14.625]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "density": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[0.00118667 0.00237333 0.00356   ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "phosphate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[1.58895815 1.5935286  1.59787594]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "nitrate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[34.75508598 34.68276775 34.61438765]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PhosphateVsChloride": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[1.67623083 1.67711637 1.6777457 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "NitrateVsChloride": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[34.67668095 34.6003268  34.52357647]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "chlorophyll_a": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            253
+          ],
+          "dtype": "float64",
+          "preview": "[0.05147222 0.03351314 0.01821045]"
+        },
+        "time_num": {
+          "shape": [
+            253
+          ],
+          "dtype": "uint8",
+          "preview": "[1 2 3]"
+        }
+      },
+      "oxygen": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[313.56804147 308.43074753 304.03023556]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "DIC": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[75.47298003 75.47298003 75.47298003]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "DICVsChloride": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[75.47298003 76.19596424 74.74369382]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "pH": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[9.29589007 9.31980934 9.3434211 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "salinity": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[9.52423715 9.6203916  9.72038195]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM0": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM8": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM16": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_pH": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[0.02391927 0.02361176 0.02329848]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_nitrate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[-0.07635415 -0.07675033 -0.07713424]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_phosphate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[0.00088554 0.00062934 0.00037274]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_density": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[0.00118667 0.00118667 0.00118667]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "irradiance_amount": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[31231.6602 26295.156  37925.2948]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "irradiance_amount_smooth": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[31558.65317002 31053.79976661 30561.21112481]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "time_day": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[10.69012095 10.71336233 10.73727666]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "temperature_mean_day": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[21.18051695 21.340625   25.52870543]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "temperature_mean_day_smooth": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[22.31933593 22.28501133 22.25511268]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "temperature_mean_night": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[17.3203     16.6862125  16.77996855]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      }
+    },
+    {
+      "idx": 1,
+      "fields": [
+        "irradiance",
+        "temperature",
+        "density",
+        "phosphate",
+        "nitrate",
+        "PhosphateVsChloride",
+        "NitrateVsChloride",
+        "chlorophyll_a",
+        "oxygen",
+        "DIC",
+        "DICVsChloride",
+        "pH",
+        "salinity",
+        "PAM0",
+        "PAM8",
+        "PAM16",
+        "delta_pH",
+        "delta_nitrate",
+        "delta_phosphate",
+        "delta_density",
+        "irradiance_amount",
+        "irradiance_amount_smooth",
+        "time_day",
+        "temperature_mean_day",
+        "temperature_mean_day_smooth",
+        "temperature_mean_night"
+      ],
+      "irradiance": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[3.5741e+02 2.8705e+02 1.5761e-04]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "temperature": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[24.219 16.153 14.29 ]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "density": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[0.0025 0.005  0.0075]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "phosphate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[1.35782515 1.37264424 1.38713605]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "nitrate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[38.5876664  38.3568771  38.13746666]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PhosphateVsChloride": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[1.81762405 1.80643024 1.7953166 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "NitrateVsChloride": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[38.36050419 38.25112843 38.14231232]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "chlorophyll_a": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            253
+          ],
+          "dtype": "float64",
+          "preview": "[0.15847776 0.10451005 0.0568399 ]"
+        },
+        "time_num": {
+          "shape": [
+            253
+          ],
+          "dtype": "uint8",
+          "preview": "[1 2 3]"
+        }
+      },
+      "oxygen": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[320.57348627 314.25351735 308.79855725]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "DIC": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[74.5546926  75.86186294 77.71580682]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "DICVsChloride": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[74.5546926  76.86717086 77.2492155 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "pH": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[9.29309979 9.31424049 9.3355077 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "salinity": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[11.51050108 11.33506301 11.18272096]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM0": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM8": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM16": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_pH": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[0.02114071 0.0212672  0.02137824]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_nitrate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[-0.10937575 -0.10881611 -0.10824335]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_phosphate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[-0.01119381 -0.01111364 -0.01103354]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_density": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[0.0025 0.0025 0.0025]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "irradiance_amount": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[31231.6602 26295.156  37925.2948]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "irradiance_amount_smooth": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[31558.65317002 31053.79976661 30561.21112481]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "time_day": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[10.69012095 10.71336233 10.73727666]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "temperature_mean_day": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[20.84588136 20.90007813 23.3950155 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "temperature_mean_day_smooth": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[21.60510058 21.51734467 21.43645018]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "temperature_mean_night": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[17.38053529 16.74731875 16.86216981]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      }
+    },
+    {
+      "idx": 2,
+      "fields": [
+        "irradiance",
+        "temperature",
+        "density",
+        "phosphate",
+        "nitrate",
+        "PhosphateVsChloride",
+        "NitrateVsChloride",
+        "chlorophyll_a",
+        "oxygen",
+        "DIC",
+        "DICVsChloride",
+        "pH",
+        "salinity",
+        "PAM0",
+        "PAM8",
+        "PAM16",
+        "delta_pH",
+        "delta_nitrate",
+        "delta_phosphate",
+        "delta_density",
+        "irradiance_amount",
+        "irradiance_amount_smooth",
+        "time_day",
+        "temperature_mean_day",
+        "temperature_mean_day_smooth",
+        "temperature_mean_night"
+      ],
+      "irradiance": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[3.5741e+02 2.8705e+02 1.5761e-04]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "temperature": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[21.462 16.439 14.816]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "density": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[0.00128947 0.00257895 0.00386842]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "phosphate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[1.64556945 1.63978185 1.63394762]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "nitrate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[39.16177024 38.87867685 38.60713027]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PhosphateVsChloride": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[1.75832067 1.75197347 1.74537386]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "NitrateVsChloride": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[38.59342107 38.52280809 38.45103794]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "chlorophyll_a": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            253
+          ],
+          "dtype": "float64",
+          "preview": "[0.09520884 0.0657247  0.03940758]"
+        },
+        "time_num": {
+          "shape": [
+            253
+          ],
+          "dtype": "uint8",
+          "preview": "[1 2 3]"
+        }
+      },
+      "oxygen": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[324.23926795 318.07043095 312.5849785 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "DIC": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[89.77985903 91.50704343 90.49696816]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "DICVsChloride": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[89.77985903 92.67029515 90.1411014 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "pH": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[9.30799758 9.32632373 9.34463565]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "salinity": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[11.08420988 11.08683343 11.101033  ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM0": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM8": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM16": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_pH": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[0.01832615 0.01831192 0.01829126]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_nitrate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[-0.07061298 -0.07177015 -0.07293372]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_phosphate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[-0.0063472  -0.00659961 -0.00684656]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "delta_density": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            353
+          ],
+          "dtype": "float64",
+          "preview": "[0.00128947 0.00128947 0.00128947]"
+        },
+        "time_num": {
+          "shape": [
+            353
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "irradiance_amount": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[31231.6602 26295.156  37925.2948]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "irradiance_amount_smooth": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[31558.65317002 31053.79976661 30561.21112481]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "time_day": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[10.69012095 10.71336233 10.73727666]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "temperature_mean_day": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[25.0165678  20.81105469 23.87048837]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "temperature_mean_day_smooth": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[22.36651275 22.19913886 22.04148848]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "temperature_mean_night": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[14.68842353 16.5962     16.8067673 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      }
+    }
+  ],
+  "algae_kg": [
+    {
+      "idx": 0,
+      "fields": [
+        "irradiance",
+        "temperature",
+        "pH",
+        "oxygen",
+        "DIC",
+        "nitrate",
+        "phosphate",
+        "chlorophyll_a",
+        "density",
+        "salinity",
+        "PAM0",
+        "PAM8",
+        "PAM16",
+        "comments"
+      ],
+      "irradiance": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[3.5741e+02 2.8705e+02 1.5761e-04]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "temperature": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[24.968 17.011 14.625]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "pH": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[9.29589007 9.31980934 9.3434211 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "oxygen": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[313.56804147 308.43074753 304.03023556]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "DIC": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[75.47298003 75.47298003 75.47298003]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "nitrate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[34.75508598 34.68276775 34.61438765]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "phosphate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[1.58895815 1.5935286  1.59787594]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "chlorophyll_a": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            253
+          ],
+          "dtype": "float64",
+          "preview": "[0.05147222 0.03351314 0.01821045]"
+        },
+        "time_num": {
+          "shape": [
+            253
+          ],
+          "dtype": "uint8",
+          "preview": "[1 2 3]"
+        }
+      },
+      "density": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[0.00118667 0.00237333 0.00356   ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "salinity": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[9.52423715 9.6203916  9.72038195]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM0": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM8": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM16": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "comments": {
+        "type": "mat_struct",
+        "subfields": [
+          "txt",
+          "time_num"
+        ],
+        "txt": {
+          "shape": [
+            24
+          ],
+          "dtype": "object",
+          "preview": "['DI H20 added' '15L of Tap H20 added' 'brownish look']"
+        },
+        "time_num": {
+          "shape": [
+            24
+          ],
+          "dtype": "uint8",
+          "preview": "[ 7 25 35]"
+        }
+      }
+    },
+    {
+      "idx": 1,
+      "fields": [
+        "irradiance",
+        "temperature",
+        "pH",
+        "oxygen",
+        "DIC",
+        "nitrate",
+        "phosphate",
+        "chlorophyll_a",
+        "density",
+        "salinity",
+        "PAM0",
+        "PAM8",
+        "PAM16",
+        "comments"
+      ],
+      "irradiance": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[3.5741e+02 2.8705e+02 1.5761e-04]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "temperature": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[24.219 16.153 14.29 ]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "pH": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[9.29309979 9.31424049 9.3355077 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "oxygen": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[320.57348627 314.25351735 308.79855725]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "DIC": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[74.5546926  75.86186294 77.71580682]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "nitrate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[38.5876664  38.3568771  38.13746666]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "phosphate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[1.35782515 1.37264424 1.38713605]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "chlorophyll_a": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            253
+          ],
+          "dtype": "float64",
+          "preview": "[0.15847776 0.10451005 0.0568399 ]"
+        },
+        "time_num": {
+          "shape": [
+            253
+          ],
+          "dtype": "uint8",
+          "preview": "[1 2 3]"
+        }
+      },
+      "density": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[0.0025 0.005  0.0075]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "salinity": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[11.51050108 11.33506301 11.18272096]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM0": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM8": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM16": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "comments": {
+        "type": "mat_struct",
+        "subfields": [
+          "txt",
+          "time_num"
+        ],
+        "txt": {
+          "shape": [
+            24
+          ],
+          "dtype": "object",
+          "preview": "['DI H20 added' '15L of Tap H20 added' array([], dtype='<U1')]"
+        },
+        "time_num": {
+          "shape": [
+            24
+          ],
+          "dtype": "uint8",
+          "preview": "[ 7 25 35]"
+        }
+      }
+    },
+    {
+      "idx": 2,
+      "fields": [
+        "irradiance",
+        "temperature",
+        "pH",
+        "oxygen",
+        "DIC",
+        "nitrate",
+        "phosphate",
+        "chlorophyll_a",
+        "density",
+        "salinity",
+        "PAM0",
+        "PAM8",
+        "PAM16",
+        "comments"
+      ],
+      "irradiance": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[3.5741e+02 2.8705e+02 1.5761e-04]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "temperature": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[21.462 16.439 14.816]"
+        },
+        "time_num": {
+          "shape": [
+            106082
+          ],
+          "dtype": "float64",
+          "preview": "[-12.44097222 -12.4375     -12.43402778]"
+        }
+      },
+      "pH": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[9.30799758 9.32632373 9.34463565]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "oxygen": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[324.23926795 318.07043095 312.5849785 ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "DIC": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[89.77985903 91.50704343 90.49696816]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "nitrate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[39.16177024 38.87867685 38.60713027]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "phosphate": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[1.64556945 1.63978185 1.63394762]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "chlorophyll_a": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            253
+          ],
+          "dtype": "float64",
+          "preview": "[0.09520884 0.0657247  0.03940758]"
+        },
+        "time_num": {
+          "shape": [
+            253
+          ],
+          "dtype": "uint8",
+          "preview": "[1 2 3]"
+        }
+      },
+      "density": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[0.00128947 0.00257895 0.00386842]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "salinity": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[11.08420988 11.08683343 11.101033  ]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM0": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM8": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "PAM16": {
+        "type": "mat_struct",
+        "subfields": [
+          "data",
+          "time_num"
+        ],
+        "data": {
+          "shape": [
+            354
+          ],
+          "dtype": "float64",
+          "preview": "[nan nan nan]"
+        },
+        "time_num": {
+          "shape": [
+            354
+          ],
+          "dtype": "uint16",
+          "preview": "[1 2 3]"
+        }
+      },
+      "comments": {
+        "type": "mat_struct",
+        "subfields": [
+          "txt",
+          "time_num"
+        ],
+        "txt": {
+          "shape": [
+            24
+          ],
+          "dtype": "object",
+          "preview": "['DI H20 added' '15L of Tap H20 added' array([], dtype='<U1')]"
+        },
+        "time_num": {
+          "shape": [
+            24
+          ],
+          "dtype": "uint8",
+          "preview": "[ 7 25 35]"
+        }
+      }
+    }
+  ],
+  "comments": {
+    "RW0": [
+      {
+        "time": "['2/8/2010' '2/26/2010' '3/8/2010']",
+        "txt": "['DI H20 added' '15L of Tap H20 added' 'brownish look']",
+        "time_num": "[ 7 25 35]"
+      }
+    ],
+    "RW1": [
+      {
+        "time": "['2/8/2010' '2/26/2010' '3/8/2010']",
+        "txt": "['DI H20 added' '15L of Tap H20 added' array([], dtype='<U1')]",
+        "time_num": "[ 7 25 35]"
+      }
+    ],
+    "RW2": [
+      {
+        "time": "['2/8/2010' '2/26/2010' '3/8/2010']",
+        "txt": "['DI H20 added' '15L of Tap H20 added' array([], dtype='<U1')]",
+        "time_num": "[ 7 25 35]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3347 @@
+{
+  "config": {
+    "windowSamples": 5,
+    "relChangeMin": 0.08,
+    "densityAbsMin": 0.03,
+    "nitrateAbsMin": 0.8,
+    "pamAbsMin": 0.04,
+    "staleDays": 14,
+    "cooldownDays": 10,
+    "pamMin": 0,
+    "pamMax": 1.2,
+    "irradianceDayMeanHigh": 250,
+    "checkpointStrideDays": 2,
+    "firstCheckpointDay": 5,
+    "lastCheckpointDay": 260
+  },
+  "reports": [
+    {
+      "raceway": 0,
+      "systemId": "algae-rw0",
+      "checkpoints": 128,
+      "totalEvents": 87,
+      "eventsByKind": {
+        "biomass_growth": 16,
+        "nutrient_depletion": 12,
+        "nutrient_relief": 11,
+        "photo_recovery": 9,
+        "env_context_notice": 18,
+        "photo_stress": 12,
+        "biomass_decline": 9
+      },
+      "positiveObs": 36,
+      "negativeObs": 33,
+      "envNotices": 18,
+      "directionSequence": [
+        {
+          "day": 5,
+          "dir": "UNKNOWN",
+          "phase": "insufficient_data",
+          "vitality": 56,
+          "biomass": 20
+        },
+        {
+          "day": 7,
+          "dir": "IMPROVING",
+          "phase": "insufficient_data",
+          "vitality": 60.75,
+          "biomass": 30
+        },
+        {
+          "day": 9,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 60.75,
+          "biomass": 30
+        },
+        {
+          "day": 11,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 60.75,
+          "biomass": 30
+        },
+        {
+          "day": 13,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 60.75,
+          "biomass": 30
+        },
+        {
+          "day": 15,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 60.75,
+          "biomass": 30
+        },
+        {
+          "day": 17,
+          "dir": "IMPROVING",
+          "phase": "insufficient_data",
+          "vitality": 66.85,
+          "biomass": 40
+        },
+        {
+          "day": 19,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 66.85,
+          "biomass": 40
+        },
+        {
+          "day": 21,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 66.85,
+          "biomass": 40
+        },
+        {
+          "day": 23,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 66.85,
+          "biomass": 40
+        },
+        {
+          "day": 25,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 66.85,
+          "biomass": 40
+        },
+        {
+          "day": 27,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 72.5,
+          "biomass": 50
+        },
+        {
+          "day": 29,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 72.5,
+          "biomass": 50
+        },
+        {
+          "day": 31,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 72.5,
+          "biomass": 50
+        },
+        {
+          "day": 33,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 72.5,
+          "biomass": 50
+        },
+        {
+          "day": 35,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 72.5,
+          "biomass": 50
+        },
+        {
+          "day": 37,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 78,
+          "biomass": 60
+        },
+        {
+          "day": 39,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78,
+          "biomass": 60
+        },
+        {
+          "day": 41,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78,
+          "biomass": 60
+        },
+        {
+          "day": 43,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78,
+          "biomass": 60
+        },
+        {
+          "day": 45,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76,
+          "biomass": 60
+        },
+        {
+          "day": 47,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 81.5,
+          "biomass": 70
+        },
+        {
+          "day": 49,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.5,
+          "biomass": 70
+        },
+        {
+          "day": 51,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.5,
+          "biomass": 70
+        },
+        {
+          "day": 53,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.5,
+          "biomass": 70
+        },
+        {
+          "day": 55,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.5,
+          "biomass": 70
+        },
+        {
+          "day": 57,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 79.5,
+          "biomass": 70
+        },
+        {
+          "day": 59,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 82.8,
+          "biomass": 76
+        },
+        {
+          "day": 61,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.8,
+          "biomass": 76
+        },
+        {
+          "day": 63,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.8,
+          "biomass": 76
+        },
+        {
+          "day": 65,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.8,
+          "biomass": 76
+        },
+        {
+          "day": 67,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.8,
+          "biomass": 76
+        },
+        {
+          "day": 69,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.45,
+          "biomass": 79
+        },
+        {
+          "day": 71,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.45,
+          "biomass": 79
+        },
+        {
+          "day": 73,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.45,
+          "biomass": 79
+        },
+        {
+          "day": 75,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.45,
+          "biomass": 79
+        },
+        {
+          "day": 77,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.45,
+          "biomass": 79
+        },
+        {
+          "day": 79,
+          "dir": "SLIGHTLY_DETERIORATING",
+          "phase": "developing",
+          "vitality": 76.49,
+          "biomass": 71.8
+        },
+        {
+          "day": 81,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.49,
+          "biomass": 71.8
+        },
+        {
+          "day": 83,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.49,
+          "biomass": 71.8
+        },
+        {
+          "day": 85,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.49,
+          "biomass": 71.8
+        },
+        {
+          "day": 87,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.49,
+          "biomass": 71.8
+        },
+        {
+          "day": 89,
+          "dir": "DETERIORATING",
+          "phase": "developing",
+          "vitality": 71.89,
+          "biomass": 59.8
+        },
+        {
+          "day": 91,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.89,
+          "biomass": 59.8
+        },
+        {
+          "day": 93,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.89,
+          "biomass": 59.8
+        },
+        {
+          "day": 95,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.89,
+          "biomass": 59.8
+        },
+        {
+          "day": 97,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.89,
+          "biomass": 59.8
+        },
+        {
+          "day": 99,
+          "dir": "DETERIORATING",
+          "phase": "developing",
+          "vitality": 64.69,
+          "biomass": 47.8
+        },
+        {
+          "day": 101,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 64.69,
+          "biomass": 47.8
+        },
+        {
+          "day": 103,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 64.69,
+          "biomass": 47.8
+        },
+        {
+          "day": 105,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 64.69,
+          "biomass": 47.8
+        },
+        {
+          "day": 107,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 64.69,
+          "biomass": 47.8
+        },
+        {
+          "day": 109,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 64.69,
+          "biomass": 47.8
+        },
+        {
+          "day": 111,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 64.69,
+          "biomass": 47.8
+        },
+        {
+          "day": 113,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 68.99,
+          "biomass": 57.8
+        },
+        {
+          "day": 115,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.99,
+          "biomass": 57.8
+        },
+        {
+          "day": 117,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.99,
+          "biomass": 57.8
+        },
+        {
+          "day": 119,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.99,
+          "biomass": 57.8
+        },
+        {
+          "day": 121,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.99,
+          "biomass": 57.8
+        },
+        {
+          "day": 123,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 74.49,
+          "biomass": 67.8
+        },
+        {
+          "day": 125,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.49,
+          "biomass": 67.8
+        },
+        {
+          "day": 127,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.49,
+          "biomass": 67.8
+        },
+        {
+          "day": 129,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.89,
+          "biomass": 67.8
+        },
+        {
+          "day": 131,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.89,
+          "biomass": 67.8
+        },
+        {
+          "day": 133,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 79.39,
+          "biomass": 77.8
+        },
+        {
+          "day": 135,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 79.39,
+          "biomass": 77.8
+        },
+        {
+          "day": 137,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 79.39,
+          "biomass": 77.8
+        },
+        {
+          "day": 139,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78.19,
+          "biomass": 77.8
+        },
+        {
+          "day": 141,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78.19,
+          "biomass": 77.8
+        },
+        {
+          "day": 143,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.89,
+          "biomass": 83.8
+        },
+        {
+          "day": 145,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.89,
+          "biomass": 83.8
+        },
+        {
+          "day": 147,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.89,
+          "biomass": 83.8
+        },
+        {
+          "day": 149,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.09,
+          "biomass": 83.8
+        },
+        {
+          "day": 151,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.09,
+          "biomass": 83.8
+        },
+        {
+          "day": 153,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.99,
+          "biomass": 86.8
+        },
+        {
+          "day": 155,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.99,
+          "biomass": 86.8
+        },
+        {
+          "day": 157,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.99,
+          "biomass": 86.8
+        },
+        {
+          "day": 159,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.59,
+          "biomass": 86.8
+        },
+        {
+          "day": 161,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.59,
+          "biomass": 86.8
+        },
+        {
+          "day": 163,
+          "dir": "SLIGHTLY_DETERIORATING",
+          "phase": "developing",
+          "vitality": 78.13,
+          "biomass": 79.6
+        },
+        {
+          "day": 165,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78.13,
+          "biomass": 79.6
+        },
+        {
+          "day": 167,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78.13,
+          "biomass": 79.6
+        },
+        {
+          "day": 169,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 79.33,
+          "biomass": 79.6
+        },
+        {
+          "day": 171,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 79.33,
+          "biomass": 79.6
+        },
+        {
+          "day": 173,
+          "dir": "SLIGHTLY_DETERIORATING",
+          "phase": "developing",
+          "vitality": 75.97,
+          "biomass": 72.4
+        },
+        {
+          "day": 175,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.97,
+          "biomass": 72.4
+        },
+        {
+          "day": 177,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.97,
+          "biomass": 72.4
+        },
+        {
+          "day": 179,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.97,
+          "biomass": 72.4
+        },
+        {
+          "day": 181,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.97,
+          "biomass": 72.4
+        },
+        {
+          "day": 183,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 77.27,
+          "biomass": 78.4
+        },
+        {
+          "day": 185,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.52,
+          "biomass": 78.4
+        },
+        {
+          "day": 187,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.52,
+          "biomass": 78.4
+        },
+        {
+          "day": 189,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78.52,
+          "biomass": 78.4
+        },
+        {
+          "day": 191,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78.52,
+          "biomass": 78.4
+        },
+        {
+          "day": 193,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.17,
+          "biomass": 81.4
+        },
+        {
+          "day": 195,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 79.42,
+          "biomass": 81.4
+        },
+        {
+          "day": 197,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 79.42,
+          "biomass": 81.4
+        },
+        {
+          "day": 199,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.42,
+          "biomass": 81.4
+        },
+        {
+          "day": 201,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.42,
+          "biomass": 81.4
+        },
+        {
+          "day": 203,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.07,
+          "biomass": 84.4
+        },
+        {
+          "day": 205,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.32,
+          "biomass": 84.4
+        },
+        {
+          "day": 207,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 82.32,
+          "biomass": 84.4
+        },
+        {
+          "day": 209,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.52,
+          "biomass": 84.4
+        },
+        {
+          "day": 211,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.52,
+          "biomass": 84.4
+        },
+        {
+          "day": 213,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.54,
+          "biomass": 80.8
+        },
+        {
+          "day": 215,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.54,
+          "biomass": 80.8
+        },
+        {
+          "day": 217,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.54,
+          "biomass": 80.8
+        },
+        {
+          "day": 219,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.54,
+          "biomass": 80.8
+        },
+        {
+          "day": 221,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.54,
+          "biomass": 80.8
+        },
+        {
+          "day": 223,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.19,
+          "biomass": 83.8
+        },
+        {
+          "day": 225,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.04,
+          "biomass": 83.8
+        },
+        {
+          "day": 227,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.04,
+          "biomass": 83.8
+        },
+        {
+          "day": 229,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.04,
+          "biomass": 83.8
+        },
+        {
+          "day": 231,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.04,
+          "biomass": 83.8
+        },
+        {
+          "day": 233,
+          "dir": "DETERIORATING",
+          "phase": "developing",
+          "vitality": 76.44,
+          "biomass": 71.8
+        },
+        {
+          "day": 235,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.44,
+          "biomass": 71.8
+        },
+        {
+          "day": 237,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.44,
+          "biomass": 71.8
+        },
+        {
+          "day": 239,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.24,
+          "biomass": 71.8
+        },
+        {
+          "day": 241,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.24,
+          "biomass": 71.8
+        },
+        {
+          "day": 243,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.26,
+          "biomass": 68.2
+        },
+        {
+          "day": 245,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.26,
+          "biomass": 68.2
+        },
+        {
+          "day": 247,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.86,
+          "biomass": 68.2
+        },
+        {
+          "day": 249,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.86,
+          "biomass": 68.2
+        },
+        {
+          "day": 251,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.86,
+          "biomass": 68.2
+        },
+        {
+          "day": 253,
+          "dir": "SLIGHTLY_DETERIORATING",
+          "phase": "developing",
+          "vitality": 68.7,
+          "biomass": 61
+        },
+        {
+          "day": 255,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.7,
+          "biomass": 61
+        },
+        {
+          "day": 257,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 69.3,
+          "biomass": 61
+        },
+        {
+          "day": 259,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 69.3,
+          "biomass": 61
+        }
+      ],
+      "directionTransitions": [
+        {
+          "day": 7,
+          "from": "UNKNOWN",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 9,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 17,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 19,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 27,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 29,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 37,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 39,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 47,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 49,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 59,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 61,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 79,
+          "from": "STABLE",
+          "to": "SLIGHTLY_DETERIORATING"
+        },
+        {
+          "day": 81,
+          "from": "SLIGHTLY_DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 89,
+          "from": "STABLE",
+          "to": "DETERIORATING"
+        },
+        {
+          "day": 91,
+          "from": "DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 99,
+          "from": "STABLE",
+          "to": "DETERIORATING"
+        },
+        {
+          "day": 101,
+          "from": "DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 113,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 115,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 123,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 125,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 133,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 135,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 163,
+          "from": "STABLE",
+          "to": "SLIGHTLY_DETERIORATING"
+        },
+        {
+          "day": 165,
+          "from": "SLIGHTLY_DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 173,
+          "from": "STABLE",
+          "to": "SLIGHTLY_DETERIORATING"
+        },
+        {
+          "day": 175,
+          "from": "SLIGHTLY_DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 183,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 185,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 233,
+          "from": "STABLE",
+          "to": "DETERIORATING"
+        },
+        {
+          "day": 235,
+          "from": "DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 253,
+          "from": "STABLE",
+          "to": "SLIGHTLY_DETERIORATING"
+        },
+        {
+          "day": 255,
+          "from": "SLIGHTLY_DETERIORATING",
+          "to": "STABLE"
+        }
+      ],
+      "phaseTransitions": [
+        {
+          "day": 25,
+          "from": "insufficient_data",
+          "to": "stable"
+        },
+        {
+          "day": 27,
+          "from": "stable",
+          "to": "developing"
+        }
+      ],
+      "materialChanges": 3,
+      "decisions": 1,
+      "firstGrowthDay": 7,
+      "firstDeclineDay": 79,
+      "firstDepletionDay": 7,
+      "firstPhotoStressDay": 35,
+      "firstPhotoRecoveryDay": 25,
+      "sawPositiveDir": true,
+      "sawNegativeDir": true,
+      "sawReversal": true,
+      "reversalExamples": [
+        "day 79: deterioration after improvement (SLIGHTLY_DETERIORATING)",
+        "day 89: deterioration after improvement (DETERIORATING)",
+        "day 99: deterioration after improvement (DETERIORATING)",
+        "day 113: recovery/improvement after deterioration (IMPROVING)",
+        "day 123: recovery/improvement after deterioration (IMPROVING)",
+        "day 133: recovery/improvement after deterioration (IMPROVING)",
+        "day 163: deterioration after improvement (SLIGHTLY_DETERIORATING)",
+        "day 173: deterioration after improvement (SLIGHTLY_DETERIORATING)"
+      ],
+      "sparseUncertainDays": 10
+    },
+    {
+      "raceway": 1,
+      "systemId": "algae-rw1",
+      "checkpoints": 128,
+      "totalEvents": 90,
+      "eventsByKind": {
+        "biomass_growth": 22,
+        "nutrient_depletion": 11,
+        "nutrient_relief": 13,
+        "photo_recovery": 14,
+        "env_context_notice": 18,
+        "photo_stress": 9,
+        "biomass_decline": 3
+      },
+      "positiveObs": 49,
+      "negativeObs": 23,
+      "envNotices": 18,
+      "directionSequence": [
+        {
+          "day": 5,
+          "dir": "UNKNOWN",
+          "phase": "insufficient_data",
+          "vitality": 56,
+          "biomass": 20
+        },
+        {
+          "day": 7,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 58.55,
+          "biomass": 26
+        },
+        {
+          "day": 9,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 58.55,
+          "biomass": 26
+        },
+        {
+          "day": 11,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 58.55,
+          "biomass": 26
+        },
+        {
+          "day": 13,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 58.55,
+          "biomass": 26
+        },
+        {
+          "day": 15,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 58.55,
+          "biomass": 26
+        },
+        {
+          "day": 17,
+          "dir": "IMPROVING",
+          "phase": "insufficient_data",
+          "vitality": 64.65,
+          "biomass": 36
+        },
+        {
+          "day": 19,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 64.65,
+          "biomass": 36
+        },
+        {
+          "day": 21,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 64.65,
+          "biomass": 36
+        },
+        {
+          "day": 23,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 64.65,
+          "biomass": 36
+        },
+        {
+          "day": 25,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 64.65,
+          "biomass": 36
+        },
+        {
+          "day": 27,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 70.3,
+          "biomass": 46
+        },
+        {
+          "day": 29,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.3,
+          "biomass": 46
+        },
+        {
+          "day": 31,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.3,
+          "biomass": 46
+        },
+        {
+          "day": 33,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.3,
+          "biomass": 46
+        },
+        {
+          "day": 35,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.3,
+          "biomass": 46
+        },
+        {
+          "day": 37,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 75.8,
+          "biomass": 56
+        },
+        {
+          "day": 39,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.8,
+          "biomass": 56
+        },
+        {
+          "day": 41,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.8,
+          "biomass": 56
+        },
+        {
+          "day": 43,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.8,
+          "biomass": 56
+        },
+        {
+          "day": 45,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.6,
+          "biomass": 56
+        },
+        {
+          "day": 47,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.6,
+          "biomass": 56
+        },
+        {
+          "day": 49,
+          "dir": "SLIGHTLY_DETERIORATING",
+          "phase": "developing",
+          "vitality": 70.64,
+          "biomass": 48.8
+        },
+        {
+          "day": 51,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.64,
+          "biomass": 48.8
+        },
+        {
+          "day": 53,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.64,
+          "biomass": 48.8
+        },
+        {
+          "day": 55,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.84,
+          "biomass": 48.8
+        },
+        {
+          "day": 57,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.84,
+          "biomass": 48.8
+        },
+        {
+          "day": 59,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.84,
+          "biomass": 48.8
+        },
+        {
+          "day": 61,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 77.34,
+          "biomass": 58.8
+        },
+        {
+          "day": 63,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 77.34,
+          "biomass": 58.8
+        },
+        {
+          "day": 65,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.14,
+          "biomass": 58.8
+        },
+        {
+          "day": 67,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.14,
+          "biomass": 58.8
+        },
+        {
+          "day": 69,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 76.14,
+          "biomass": 58.8
+        },
+        {
+          "day": 71,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 81.64,
+          "biomass": 68.8
+        },
+        {
+          "day": 73,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.64,
+          "biomass": 68.8
+        },
+        {
+          "day": 75,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.44,
+          "biomass": 68.8
+        },
+        {
+          "day": 77,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.44,
+          "biomass": 68.8
+        },
+        {
+          "day": 79,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.44,
+          "biomass": 68.8
+        },
+        {
+          "day": 81,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 85.94,
+          "biomass": 78.8
+        },
+        {
+          "day": 83,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 85.94,
+          "biomass": 78.8
+        },
+        {
+          "day": 85,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.94,
+          "biomass": 78.8
+        },
+        {
+          "day": 87,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.94,
+          "biomass": 78.8
+        },
+        {
+          "day": 89,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.94,
+          "biomass": 78.8
+        },
+        {
+          "day": 91,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 87.24,
+          "biomass": 84.8
+        },
+        {
+          "day": 93,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 87.24,
+          "biomass": 84.8
+        },
+        {
+          "day": 95,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 87.24,
+          "biomass": 84.8
+        },
+        {
+          "day": 97,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 87.09,
+          "biomass": 84.8
+        },
+        {
+          "day": 99,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 89.09,
+          "biomass": 84.8
+        },
+        {
+          "day": 101,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 90.74,
+          "biomass": 87.8
+        },
+        {
+          "day": 103,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 90.74,
+          "biomass": 87.8
+        },
+        {
+          "day": 105,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 90.74,
+          "biomass": 87.8
+        },
+        {
+          "day": 107,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 90.89,
+          "biomass": 87.8
+        },
+        {
+          "day": 109,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 92.89,
+          "biomass": 87.8
+        },
+        {
+          "day": 111,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 96.19,
+          "biomass": 93.8
+        },
+        {
+          "day": 113,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.19,
+          "biomass": 93.8
+        },
+        {
+          "day": 115,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.19,
+          "biomass": 93.8
+        },
+        {
+          "day": 117,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 95.89,
+          "biomass": 93.8
+        },
+        {
+          "day": 119,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.29,
+          "biomass": 93.8
+        },
+        {
+          "day": 121,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 99.59,
+          "biomass": 99.8
+        },
+        {
+          "day": 123,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 99.59,
+          "biomass": 99.8
+        },
+        {
+          "day": 125,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 99.59,
+          "biomass": 99.8
+        },
+        {
+          "day": 127,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.84,
+          "biomass": 99.8
+        },
+        {
+          "day": 129,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.44,
+          "biomass": 99.8
+        },
+        {
+          "day": 131,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.55,
+          "biomass": 100
+        },
+        {
+          "day": 133,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.55,
+          "biomass": 100
+        },
+        {
+          "day": 135,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.55,
+          "biomass": 100
+        },
+        {
+          "day": 137,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 99.6,
+          "biomass": 100
+        },
+        {
+          "day": 139,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.4,
+          "biomass": 100
+        },
+        {
+          "day": 141,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.4,
+          "biomass": 100
+        },
+        {
+          "day": 143,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.4,
+          "biomass": 100
+        },
+        {
+          "day": 145,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.4,
+          "biomass": 100
+        },
+        {
+          "day": 147,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.05,
+          "biomass": 100
+        },
+        {
+          "day": 149,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.25,
+          "biomass": 100
+        },
+        {
+          "day": 151,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.25,
+          "biomass": 100
+        },
+        {
+          "day": 153,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.25,
+          "biomass": 100
+        },
+        {
+          "day": 155,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.25,
+          "biomass": 100
+        },
+        {
+          "day": 157,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.5,
+          "biomass": 100
+        },
+        {
+          "day": 159,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.5,
+          "biomass": 100
+        },
+        {
+          "day": 161,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.5,
+          "biomass": 100
+        },
+        {
+          "day": 163,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.3,
+          "biomass": 100
+        },
+        {
+          "day": 165,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.3,
+          "biomass": 100
+        },
+        {
+          "day": 167,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 95.55,
+          "biomass": 100
+        },
+        {
+          "day": 169,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 95.55,
+          "biomass": 100
+        },
+        {
+          "day": 171,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 95.55,
+          "biomass": 100
+        },
+        {
+          "day": 173,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.15,
+          "biomass": 100
+        },
+        {
+          "day": 175,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.15,
+          "biomass": 100
+        },
+        {
+          "day": 177,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.75,
+          "biomass": 100
+        },
+        {
+          "day": 179,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.75,
+          "biomass": 100
+        },
+        {
+          "day": 181,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.75,
+          "biomass": 100
+        },
+        {
+          "day": 183,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.95,
+          "biomass": 100
+        },
+        {
+          "day": 185,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.95,
+          "biomass": 100
+        },
+        {
+          "day": 187,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.55,
+          "biomass": 100
+        },
+        {
+          "day": 189,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.55,
+          "biomass": 100
+        },
+        {
+          "day": 191,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.55,
+          "biomass": 100
+        },
+        {
+          "day": 193,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.35,
+          "biomass": 100
+        },
+        {
+          "day": 195,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.35,
+          "biomass": 100
+        },
+        {
+          "day": 197,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.95,
+          "biomass": 100
+        },
+        {
+          "day": 199,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.95,
+          "biomass": 100
+        },
+        {
+          "day": 201,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.95,
+          "biomass": 100
+        },
+        {
+          "day": 203,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.95,
+          "biomass": 100
+        },
+        {
+          "day": 205,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 98.95,
+          "biomass": 100
+        },
+        {
+          "day": 207,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.45,
+          "biomass": 100
+        },
+        {
+          "day": 209,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.45,
+          "biomass": 100
+        },
+        {
+          "day": 211,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.45,
+          "biomass": 100
+        },
+        {
+          "day": 213,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.45,
+          "biomass": 100
+        },
+        {
+          "day": 215,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.45,
+          "biomass": 100
+        },
+        {
+          "day": 217,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.45,
+          "biomass": 100
+        },
+        {
+          "day": 219,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.45,
+          "biomass": 100
+        },
+        {
+          "day": 221,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.45,
+          "biomass": 100
+        },
+        {
+          "day": 223,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.45,
+          "biomass": 100
+        },
+        {
+          "day": 225,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.7,
+          "biomass": 100
+        },
+        {
+          "day": 227,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.7,
+          "biomass": 100
+        },
+        {
+          "day": 229,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.7,
+          "biomass": 100
+        },
+        {
+          "day": 231,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.7,
+          "biomass": 100
+        },
+        {
+          "day": 233,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.7,
+          "biomass": 100
+        },
+        {
+          "day": 235,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.7,
+          "biomass": 100
+        },
+        {
+          "day": 237,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 96.7,
+          "biomass": 100
+        },
+        {
+          "day": 239,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.3,
+          "biomass": 100
+        },
+        {
+          "day": 241,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.3,
+          "biomass": 100
+        },
+        {
+          "day": 243,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.3,
+          "biomass": 100
+        },
+        {
+          "day": 245,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.3,
+          "biomass": 100
+        },
+        {
+          "day": 247,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.3,
+          "biomass": 100
+        },
+        {
+          "day": 249,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.3,
+          "biomass": 100
+        },
+        {
+          "day": 251,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.3,
+          "biomass": 100
+        },
+        {
+          "day": 253,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.9,
+          "biomass": 100
+        },
+        {
+          "day": 255,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.9,
+          "biomass": 100
+        },
+        {
+          "day": 257,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.9,
+          "biomass": 100
+        },
+        {
+          "day": 259,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 97.9,
+          "biomass": 100
+        }
+      ],
+      "directionTransitions": [
+        {
+          "day": 7,
+          "from": "UNKNOWN",
+          "to": "STABLE"
+        },
+        {
+          "day": 17,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 19,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 27,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 29,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 37,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 39,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 49,
+          "from": "STABLE",
+          "to": "SLIGHTLY_DETERIORATING"
+        },
+        {
+          "day": 51,
+          "from": "SLIGHTLY_DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 61,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 63,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 71,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 73,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 81,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 83,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 91,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 93,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 111,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 113,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 121,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 123,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        }
+      ],
+      "phaseTransitions": [
+        {
+          "day": 25,
+          "from": "insufficient_data",
+          "to": "stable"
+        },
+        {
+          "day": 27,
+          "from": "stable",
+          "to": "developing"
+        }
+      ],
+      "materialChanges": 3,
+      "decisions": 1,
+      "firstGrowthDay": 7,
+      "firstDeclineDay": 49,
+      "firstDepletionDay": 7,
+      "firstPhotoStressDay": 35,
+      "firstPhotoRecoveryDay": 25,
+      "sawPositiveDir": true,
+      "sawNegativeDir": true,
+      "sawReversal": true,
+      "reversalExamples": [
+        "day 49: deterioration after improvement (SLIGHTLY_DETERIORATING)",
+        "day 61: recovery/improvement after deterioration (IMPROVING)",
+        "day 71: recovery/improvement after deterioration (IMPROVING)",
+        "day 81: recovery/improvement after deterioration (IMPROVING)",
+        "day 91: recovery/improvement after deterioration (SLIGHTLY_IMPROVING)",
+        "day 111: recovery/improvement after deterioration (SLIGHTLY_IMPROVING)",
+        "day 121: recovery/improvement after deterioration (SLIGHTLY_IMPROVING)",
+        "biomass_growth@7 then biomass_decline@49"
+      ],
+      "sparseUncertainDays": 10
+    },
+    {
+      "raceway": 2,
+      "systemId": "algae-rw2",
+      "checkpoints": 128,
+      "totalEvents": 84,
+      "eventsByKind": {
+        "nutrient_depletion": 10,
+        "biomass_decline": 9,
+        "nutrient_relief": 11,
+        "biomass_growth": 15,
+        "photo_recovery": 12,
+        "env_context_notice": 18,
+        "photo_stress": 9
+      },
+      "positiveObs": 38,
+      "negativeObs": 28,
+      "envNotices": 18,
+      "directionSequence": [
+        {
+          "day": 5,
+          "dir": "UNKNOWN",
+          "phase": "insufficient_data",
+          "vitality": 56,
+          "biomass": 20
+        },
+        {
+          "day": 7,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 55.25,
+          "biomass": 20
+        },
+        {
+          "day": 9,
+          "dir": "DETERIORATING",
+          "phase": "insufficient_data",
+          "vitality": 48.65,
+          "biomass": 8
+        },
+        {
+          "day": 11,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 48.65,
+          "biomass": 8
+        },
+        {
+          "day": 13,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 48.65,
+          "biomass": 8
+        },
+        {
+          "day": 15,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 48.65,
+          "biomass": 8
+        },
+        {
+          "day": 17,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 49.25,
+          "biomass": 8
+        },
+        {
+          "day": 19,
+          "dir": "IMPROVING",
+          "phase": "insufficient_data",
+          "vitality": 54.75,
+          "biomass": 18
+        },
+        {
+          "day": 21,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 54.75,
+          "biomass": 18
+        },
+        {
+          "day": 23,
+          "dir": "STABLE",
+          "phase": "insufficient_data",
+          "vitality": 54.75,
+          "biomass": 18
+        },
+        {
+          "day": 25,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 54.75,
+          "biomass": 18
+        },
+        {
+          "day": 27,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 54.9,
+          "biomass": 18
+        },
+        {
+          "day": 29,
+          "dir": "IMPROVING",
+          "phase": "stable",
+          "vitality": 60.4,
+          "biomass": 28
+        },
+        {
+          "day": 31,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 60.4,
+          "biomass": 28
+        },
+        {
+          "day": 33,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 60.4,
+          "biomass": 28
+        },
+        {
+          "day": 35,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 60.4,
+          "biomass": 28
+        },
+        {
+          "day": 37,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 60.4,
+          "biomass": 28
+        },
+        {
+          "day": 39,
+          "dir": "IMPROVING",
+          "phase": "stable",
+          "vitality": 65.9,
+          "biomass": 38
+        },
+        {
+          "day": 41,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 65.9,
+          "biomass": 38
+        },
+        {
+          "day": 43,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 65.9,
+          "biomass": 38
+        },
+        {
+          "day": 45,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 65.9,
+          "biomass": 38
+        },
+        {
+          "day": 47,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 65.9,
+          "biomass": 38
+        },
+        {
+          "day": 49,
+          "dir": "IMPROVING",
+          "phase": "developing",
+          "vitality": 71.4,
+          "biomass": 48
+        },
+        {
+          "day": 51,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.4,
+          "biomass": 48
+        },
+        {
+          "day": 53,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.4,
+          "biomass": 48
+        },
+        {
+          "day": 55,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.4,
+          "biomass": 48
+        },
+        {
+          "day": 57,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.4,
+          "biomass": 48
+        },
+        {
+          "day": 59,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 74.7,
+          "biomass": 54
+        },
+        {
+          "day": 61,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.7,
+          "biomass": 54
+        },
+        {
+          "day": 63,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.7,
+          "biomass": 54
+        },
+        {
+          "day": 65,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.7,
+          "biomass": 54
+        },
+        {
+          "day": 67,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.7,
+          "biomass": 54
+        },
+        {
+          "day": 69,
+          "dir": "SLIGHTLY_DETERIORATING",
+          "phase": "developing",
+          "vitality": 70.74,
+          "biomass": 46.8
+        },
+        {
+          "day": 71,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.74,
+          "biomass": 46.8
+        },
+        {
+          "day": 73,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.74,
+          "biomass": 46.8
+        },
+        {
+          "day": 75,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.74,
+          "biomass": 46.8
+        },
+        {
+          "day": 77,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.74,
+          "biomass": 46.8
+        },
+        {
+          "day": 79,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 68.76,
+          "biomass": 43.2
+        },
+        {
+          "day": 81,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 68.76,
+          "biomass": 43.2
+        },
+        {
+          "day": 83,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 68.76,
+          "biomass": 43.2
+        },
+        {
+          "day": 85,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 68.76,
+          "biomass": 43.2
+        },
+        {
+          "day": 87,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 66.76,
+          "biomass": 43.2
+        },
+        {
+          "day": 89,
+          "dir": "DETERIORATING",
+          "phase": "stable",
+          "vitality": 60.16,
+          "biomass": 31.2
+        },
+        {
+          "day": 91,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 60.16,
+          "biomass": 31.2
+        },
+        {
+          "day": 93,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 60.16,
+          "biomass": 31.2
+        },
+        {
+          "day": 95,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 60.16,
+          "biomass": 31.2
+        },
+        {
+          "day": 97,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 58.16,
+          "biomass": 31.2
+        },
+        {
+          "day": 99,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 58.16,
+          "biomass": 31.2
+        },
+        {
+          "day": 101,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 58.16,
+          "biomass": 31.2
+        },
+        {
+          "day": 103,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 58.16,
+          "biomass": 31.2
+        },
+        {
+          "day": 105,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "stable",
+          "vitality": 61.46,
+          "biomass": 37.2
+        },
+        {
+          "day": 107,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 63.46,
+          "biomass": 37.2
+        },
+        {
+          "day": 109,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 63.46,
+          "biomass": 37.2
+        },
+        {
+          "day": 111,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 63.46,
+          "biomass": 37.2
+        },
+        {
+          "day": 113,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 63.46,
+          "biomass": 37.2
+        },
+        {
+          "day": 115,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 65.11,
+          "biomass": 40.2
+        },
+        {
+          "day": 117,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 67.11,
+          "biomass": 40.2
+        },
+        {
+          "day": 119,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 67.11,
+          "biomass": 40.2
+        },
+        {
+          "day": 121,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 67.11,
+          "biomass": 40.2
+        },
+        {
+          "day": 123,
+          "dir": "STABLE",
+          "phase": "stable",
+          "vitality": 67.11,
+          "biomass": 40.2
+        },
+        {
+          "day": 125,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 70.41,
+          "biomass": 46.2
+        },
+        {
+          "day": 127,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.41,
+          "biomass": 46.2
+        },
+        {
+          "day": 129,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 69.81,
+          "biomass": 46.2
+        },
+        {
+          "day": 131,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 69.81,
+          "biomass": 46.2
+        },
+        {
+          "day": 133,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 69.81,
+          "biomass": 46.2
+        },
+        {
+          "day": 135,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 73.11,
+          "biomass": 52.2
+        },
+        {
+          "day": 137,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.11,
+          "biomass": 52.2
+        },
+        {
+          "day": 139,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.11,
+          "biomass": 52.2
+        },
+        {
+          "day": 141,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 72.51,
+          "biomass": 52.2
+        },
+        {
+          "day": 143,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 72.51,
+          "biomass": 52.2
+        },
+        {
+          "day": 145,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 72.51,
+          "biomass": 52.2
+        },
+        {
+          "day": 147,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.16,
+          "biomass": 55.2
+        },
+        {
+          "day": 149,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.16,
+          "biomass": 55.2
+        },
+        {
+          "day": 151,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.36,
+          "biomass": 55.2
+        },
+        {
+          "day": 153,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.36,
+          "biomass": 55.2
+        },
+        {
+          "day": 155,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 75.36,
+          "biomass": 55.2
+        },
+        {
+          "day": 157,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.38,
+          "biomass": 51.6
+        },
+        {
+          "day": 159,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.38,
+          "biomass": 51.6
+        },
+        {
+          "day": 161,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.38,
+          "biomass": 51.6
+        },
+        {
+          "day": 163,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.38,
+          "biomass": 51.6
+        },
+        {
+          "day": 165,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.38,
+          "biomass": 51.6
+        },
+        {
+          "day": 167,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 73.38,
+          "biomass": 51.6
+        },
+        {
+          "day": 169,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.43,
+          "biomass": 54.6
+        },
+        {
+          "day": 171,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.43,
+          "biomass": 54.6
+        },
+        {
+          "day": 173,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.43,
+          "biomass": 54.6
+        },
+        {
+          "day": 175,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.43,
+          "biomass": 54.6
+        },
+        {
+          "day": 177,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.43,
+          "biomass": 54.6
+        },
+        {
+          "day": 179,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 77.73,
+          "biomass": 60.6
+        },
+        {
+          "day": 181,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 77.73,
+          "biomass": 60.6
+        },
+        {
+          "day": 183,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78.33,
+          "biomass": 60.6
+        },
+        {
+          "day": 185,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78.33,
+          "biomass": 60.6
+        },
+        {
+          "day": 187,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 78.33,
+          "biomass": 60.6
+        },
+        {
+          "day": 189,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 81.63,
+          "biomass": 66.6
+        },
+        {
+          "day": 191,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 81.63,
+          "biomass": 66.6
+        },
+        {
+          "day": 193,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.88,
+          "biomass": 66.6
+        },
+        {
+          "day": 195,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.88,
+          "biomass": 66.6
+        },
+        {
+          "day": 197,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 80.88,
+          "biomass": 66.6
+        },
+        {
+          "day": 199,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 84.18,
+          "biomass": 72.6
+        },
+        {
+          "day": 201,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 84.18,
+          "biomass": 72.6
+        },
+        {
+          "day": 203,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.43,
+          "biomass": 72.6
+        },
+        {
+          "day": 205,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.43,
+          "biomass": 72.6
+        },
+        {
+          "day": 207,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 83.43,
+          "biomass": 72.6
+        },
+        {
+          "day": 209,
+          "dir": "SLIGHTLY_DETERIORATING",
+          "phase": "developing",
+          "vitality": 79.47,
+          "biomass": 65.4
+        },
+        {
+          "day": 211,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 79.47,
+          "biomass": 65.4
+        },
+        {
+          "day": 213,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 77.97,
+          "biomass": 65.4
+        },
+        {
+          "day": 215,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 77.97,
+          "biomass": 65.4
+        },
+        {
+          "day": 217,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 77.97,
+          "biomass": 65.4
+        },
+        {
+          "day": 219,
+          "dir": "SLIGHTLY_DETERIORATING",
+          "phase": "developing",
+          "vitality": 74.01,
+          "biomass": 58.2
+        },
+        {
+          "day": 221,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.01,
+          "biomass": 58.2
+        },
+        {
+          "day": 223,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.01,
+          "biomass": 58.2
+        },
+        {
+          "day": 225,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.01,
+          "biomass": 58.2
+        },
+        {
+          "day": 227,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 74.01,
+          "biomass": 58.2
+        },
+        {
+          "day": 229,
+          "dir": "SLIGHTLY_DETERIORATING",
+          "phase": "developing",
+          "vitality": 70.05,
+          "biomass": 51
+        },
+        {
+          "day": 231,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.05,
+          "biomass": 51
+        },
+        {
+          "day": 233,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.05,
+          "biomass": 51
+        },
+        {
+          "day": 235,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.05,
+          "biomass": 51
+        },
+        {
+          "day": 237,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 70.05,
+          "biomass": 51
+        },
+        {
+          "day": 239,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.07,
+          "biomass": 47.4
+        },
+        {
+          "day": 241,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.07,
+          "biomass": 47.4
+        },
+        {
+          "day": 243,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.07,
+          "biomass": 47.4
+        },
+        {
+          "day": 245,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.07,
+          "biomass": 47.4
+        },
+        {
+          "day": 247,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 68.07,
+          "biomass": 47.4
+        },
+        {
+          "day": 249,
+          "dir": "SLIGHTLY_IMPROVING",
+          "phase": "developing",
+          "vitality": 71.37,
+          "biomass": 53.4
+        },
+        {
+          "day": 251,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.37,
+          "biomass": 53.4
+        },
+        {
+          "day": 253,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.97,
+          "biomass": 53.4
+        },
+        {
+          "day": 255,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.97,
+          "biomass": 53.4
+        },
+        {
+          "day": 257,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.97,
+          "biomass": 53.4
+        },
+        {
+          "day": 259,
+          "dir": "STABLE",
+          "phase": "developing",
+          "vitality": 71.97,
+          "biomass": 53.4
+        }
+      ],
+      "directionTransitions": [
+        {
+          "day": 7,
+          "from": "UNKNOWN",
+          "to": "STABLE"
+        },
+        {
+          "day": 9,
+          "from": "STABLE",
+          "to": "DETERIORATING"
+        },
+        {
+          "day": 11,
+          "from": "DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 19,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 21,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 29,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 31,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 39,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 41,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 49,
+          "from": "STABLE",
+          "to": "IMPROVING"
+        },
+        {
+          "day": 51,
+          "from": "IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 59,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 61,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 69,
+          "from": "STABLE",
+          "to": "SLIGHTLY_DETERIORATING"
+        },
+        {
+          "day": 71,
+          "from": "SLIGHTLY_DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 89,
+          "from": "STABLE",
+          "to": "DETERIORATING"
+        },
+        {
+          "day": 91,
+          "from": "DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 105,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 107,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 125,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 127,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 135,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 137,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 179,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 181,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 189,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 191,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 199,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 201,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        },
+        {
+          "day": 209,
+          "from": "STABLE",
+          "to": "SLIGHTLY_DETERIORATING"
+        },
+        {
+          "day": 211,
+          "from": "SLIGHTLY_DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 219,
+          "from": "STABLE",
+          "to": "SLIGHTLY_DETERIORATING"
+        },
+        {
+          "day": 221,
+          "from": "SLIGHTLY_DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 229,
+          "from": "STABLE",
+          "to": "SLIGHTLY_DETERIORATING"
+        },
+        {
+          "day": 231,
+          "from": "SLIGHTLY_DETERIORATING",
+          "to": "STABLE"
+        },
+        {
+          "day": 249,
+          "from": "STABLE",
+          "to": "SLIGHTLY_IMPROVING"
+        },
+        {
+          "day": 251,
+          "from": "SLIGHTLY_IMPROVING",
+          "to": "STABLE"
+        }
+      ],
+      "phaseTransitions": [
+        {
+          "day": 25,
+          "from": "insufficient_data",
+          "to": "stable"
+        },
+        {
+          "day": 49,
+          "from": "stable",
+          "to": "developing"
+        },
+        {
+          "day": 79,
+          "from": "developing",
+          "to": "stable"
+        },
+        {
+          "day": 125,
+          "from": "stable",
+          "to": "developing"
+        }
+      ],
+      "materialChanges": 5,
+      "decisions": 3,
+      "firstGrowthDay": 19,
+      "firstDeclineDay": 9,
+      "firstDepletionDay": 7,
+      "firstPhotoStressDay": 35,
+      "firstPhotoRecoveryDay": 25,
+      "sawPositiveDir": true,
+      "sawNegativeDir": true,
+      "sawReversal": true,
+      "reversalExamples": [
+        "day 19: recovery/improvement after deterioration (IMPROVING)",
+        "day 29: recovery/improvement after deterioration (IMPROVING)",
+        "day 39: recovery/improvement after deterioration (IMPROVING)",
+        "day 49: recovery/improvement after deterioration (IMPROVING)",
+        "day 59: recovery/improvement after deterioration (SLIGHTLY_IMPROVING)",
+        "day 69: deterioration after improvement (SLIGHTLY_DETERIORATING)",
+        "day 89: deterioration after improvement (DETERIORATING)",
+        "day 105: recovery/improvement after deterioration (SLIGHTLY_IMPROVING)"
+      ],
+      "sparseUncertainDays": 10
+    }
+  ],
+  "envIdentical": true,
+  "positiveDevelopment": true,
+  "deterioration": true,
+  "recovery": true,
+  "portability": "SUPPORTED"
+}

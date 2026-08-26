@@ -20,6 +20,8 @@
     "tests/**/*.ts",
     "examples/**/*.ts",
     "tools/**/*.ts",
+    "visual-console/server/**/*.ts",
+    "visual-console/shared/**/*.ts",
     "vitest.config.ts"
   ]
 }

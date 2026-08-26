@@ -1,12 +1,15 @@
 /**
- * MANUFACTURING ADAPTER — longitudinal pipeline (Milestone 2).
+ * MANUFACTURING ADAPTER — longitudinal pipeline (Milestone 2 + FD001–FD004 robustness).
  *
- * Wires the frozen PENOCH core end-to-end over a real C-MAPSS engine:
- *   rows -> evidence events -> candidates -> SIMULATED human confirmation
- *   -> computeState (chained snapshots at every checkpoint).
+ * Wires the frozen PENOCH core end-to-end over a C-MAPSS engine:
+ *   rows -> (optional multi-regime residualization) -> evidence events
+ *   -> candidates -> SIMULATED human confirmation -> computeState.
  *
- * The confirmation step uses the real Layer C factory with an explicit
- * simulated-human reviewer identity. Nothing bypasses the boundary.
+ * Confirmation uses the real Layer C factory with an explicit simulated-human
+ * reviewer identity. Nothing bypasses the boundary.
+ *
+ * Default options reproduce the Milestone-2 FD001 path bit-for-bit
+ * (single-regime residualization is a no-op; systemId remains cmapss-fd001-uNNN).
  */
 import { confirmCandidate } from '../../penoch/observations/confirmation.js';
 import type {
@@ -27,9 +30,22 @@ import {
   type EvidenceEvent
 } from './features.js';
 import { buildCandidates } from './candidates.js';
+import { residualizeByRegime, countRegimes } from './regime.js';
 
 export const DEMO_NOW = '2026-01-15T09:00:00.000Z';
 export const SIMULATED_REVIEWER = 'AUTO-CONFIRMED FOR DEMONSTRATION (simulated human review)';
+
+export type CmapssSubsetId = 'FD001' | 'FD002' | 'FD003' | 'FD004';
+
+export interface LongitudinalOptions {
+  readonly subset?: CmapssSubsetId;
+  readonly sourceFile?: string;
+  /**
+   * When true (default), multi-regime units are residualized before evidence.
+   * Single-regime units are unchanged (FD001/FD003 identity path).
+   */
+  readonly residualizeRegimes?: boolean;
+}
 
 /** Explicit pass through the mandatory human boundary — simulated, visibly. */
 export function simulateHumanConfirmation(
@@ -42,8 +58,8 @@ export function simulateHumanConfirmation(
   }));
 }
 
-export function systemIdFor(unit: number): string {
-  return `cmapss-fd001-u${String(unit).padStart(3, '0')}`;
+export function systemIdFor(unit: number, subset: CmapssSubsetId = 'FD001'): string {
+  return `cmapss-${subset.toLowerCase()}-u${String(unit).padStart(3, '0')}`;
 }
 
 export interface EngineSelection {
@@ -85,36 +101,69 @@ export interface LongitudinalRun {
   readonly lastCycle: number;
   readonly domain: ValidatedDomainBranded;
   readonly checkpoints: readonly LongitudinalCheckpoint[];
+  readonly subset: CmapssSubsetId;
+  readonly regimesInUnit: number;
+  readonly residualized: boolean;
 }
 
 /**
  * Progressive recomputation across the engine life. Each checkpoint N calls
  * extractEvidence(..., upToCycle = N): knowledge at N uses only cycles <= N.
+ *
+ * Chronology contract: rowsForUnit sorts ascending by cycle; extractEvidence
+ * also sorts. Shuffled input cannot invent reverse-time Direction of Travel.
  */
 export function runLongitudinal(
   rows: readonly CmapssRow[],
   unit: number,
   cfg: CohortConfig = DEFAULT_COHORT_CONFIG,
-  now: string = DEMO_NOW
+  now: string = DEMO_NOW,
+  options: LongitudinalOptions = {}
 ): LongitudinalRun {
+  const subset = options.subset ?? 'FD001';
+  const sourceFile = options.sourceFile ?? `DATA_TEST/train_${subset}.txt`;
+  const doResidualize = options.residualizeRegimes !== false;
+
   const engineRows = rowsForUnit(rows, unit);
   if (engineRows.length === 0) throw new Error(`no rows for unit ${unit}`);
+
+  // Chronology assertion: after rowsForUnit, cycles must be strictly ascending +1.
+  for (let i = 1; i < engineRows.length; i++) {
+    if (engineRows[i].cycle !== engineRows[i - 1].cycle + 1) {
+      throw new Error(
+        `chronology violation unit ${unit}: cycle ${engineRows[i].cycle} after ${engineRows[i - 1].cycle}`
+      );
+    }
+  }
+
+  const regimesInUnit = countRegimes(engineRows);
+  const residualized = doResidualize && regimesInUnit >= 2;
+
   const domain = prepareManufacturingDomain();
   const lastCycle = engineRows[engineRows.length - 1].cycle;
+  const systemId = systemIdFor(unit, subset);
 
   const checkpoints: LongitudinalCheckpoint[] = [];
   let prevSnapshot: ComputeStateResult['snapshot'] | null = null;
   let snapshotIdx = 1;
 
   for (let n = cfg.baseCycles + cfg.window; n <= lastCycle; n += cfg.stride) {
-    const evidence = extractEvidence(engineRows, cfg, n);
-    const candidates = buildCandidates(unit, evidence.events, now);
+    // Leakage-safe residualization at cutoff n: only cycles <= n contribute to
+    // per-regime stats and residuals. Single-regime => identity.
+    const gated = engineRows.filter((r) => r.cycle <= n);
+    const seriesForEvidence = residualized ? residualizeByRegime(gated) : gated;
+    const evidence = extractEvidence(seriesForEvidence, cfg, n);
+    const candidates = buildCandidates(unit, evidence.events, now, sourceFile).map((c) => ({
+      ...c,
+      // Keep candidate systemId aligned with subset (buildCandidates defaults FD001).
+      systemId
+    }));
     const previousCount = checkpoints.at(-1)?.confirmedTotal ?? 0;
     const confirmedPairs = simulateHumanConfirmation(candidates, now);
     const confirmed = confirmedPairs.map((p) => p.confirmed);
 
     const result = computeState({
-      systemId: systemIdFor(unit),
+      systemId,
       domain,
       confirmedObservations: confirmed,
       previousSnapshot: prevSnapshot,
@@ -135,5 +184,17 @@ export function runLongitudinal(
     });
   }
 
-  return { unit, systemId: systemIdFor(unit), lastCycle, domain, checkpoints };
+  return {
+    unit,
+    systemId,
+    lastCycle,
+    domain,
+    checkpoints,
+    subset,
+    regimesInUnit,
+    residualized
+  };
 }
+
+// Re-export evidence type for evaluators.
+export type { EvidenceEvent, CheckpointTrace };

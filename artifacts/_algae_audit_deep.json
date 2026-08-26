@@ -1,0 +1,2866 @@
+{
+  "num_raceways": 3,
+  "containers": {
+    "algae": [
+      {
+        "idx": 0,
+        "fields": [
+          "irradiance",
+          "temperature",
+          "pH",
+          "oxygen",
+          "DIC",
+          "DICVsChloride",
+          "nitrate",
+          "NitrateVsChloride",
+          "phosphate",
+          "PhosphateVsChloride",
+          "chlorophyll_a",
+          "density",
+          "salinity",
+          "PAM0",
+          "PAM8",
+          "PAM16",
+          "comments"
+        ],
+        "series": {
+          "irradiance": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 76135,
+              "n_finite_t": 76135,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 5.000000037252903,
+              "dt_min_min": 4.9999998696148396,
+              "dt_max_h": 171.24999999906868,
+              "n_gaps_5x": 4,
+              "largest_gap_h": 171.24999999906868,
+              "t0": "2010-01-15 14:54:59.999998",
+              "t1": "2010-10-15 12:59:59.999997",
+              "span_d": 272.92013888887595,
+              "n_fin_v": 76134,
+              "miss": 1.3134563604078053e-05,
+              "vmin": -0.45787,
+              "vmax": 1782.8,
+              "vmean": 252.1277730233081,
+              "vstd": 380.5703938613818,
+              "near_const": false,
+              "d3": 106.84788776747644,
+              "slope": 0.0019602448412932953,
+              "sign_chg": 25039,
+              "drawdown": 1783.25787,
+              "recovery": 1782.885923,
+              "peak_frac": 0.4594985091878686,
+              "out_iqr3": 127
+            }
+          },
+          "temperature": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 77427,
+              "n_finite_t": 77427,
+              "dup_t": 1,
+              "n_nonpos_dt": 1,
+              "strict_inc": false,
+              "dt_med_min": 5.000000037252903,
+              "dt_min_min": 4.9999998696148396,
+              "dt_max_h": 1.416666666045785,
+              "n_gaps_5x": 3,
+              "largest_gap_h": 1.416666666045785,
+              "t0": "2010-01-19 13:24:59.999998",
+              "t1": "2010-10-15 14:00:00.000003",
+              "span_d": 269.02430555562023,
+              "n_fin_v": 77427,
+              "miss": 0.0,
+              "vmin": 8.444,
+              "vmax": 48.106,
+              "vmean": 22.48080293695998,
+              "vstd": 6.955742877921465,
+              "near_const": false,
+              "d3": 1.9590904723158573,
+              "slope": 3.929944493229915e-05,
+              "sign_chg": 15616,
+              "drawdown": 36.081,
+              "recovery": 39.662,
+              "peak_frac": 0.5347557667966832,
+              "out_iqr3": 0
+            }
+          },
+          "pH": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 123,
+              "n_finite_t": 123,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 259.0,
+              "n_fin_v": 123,
+              "miss": 0.0,
+              "vmin": 9.37,
+              "vmax": 10.45,
+              "vmean": 9.949593495934959,
+              "vstd": 0.23408148943804702,
+              "near_const": false,
+              "d3": 0.3136585365853648,
+              "slope": 0.0034508132230978224,
+              "sign_chg": 44,
+              "drawdown": 0.7599999999999998,
+              "recovery": 1.08,
+              "peak_frac": 0.7131147540983607,
+              "out_iqr3": 0
+            }
+          },
+          "oxygen": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 114,
+              "n_finite_t": 114,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 504.0,
+              "n_gaps_5x": 2,
+              "largest_gap_h": 504.0,
+              "t0": "2010-02-01 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 260.0,
+              "n_fin_v": 114,
+              "miss": 0.0,
+              "vmin": 274.0,
+              "vmax": 873.0,
+              "vmean": 487.82848145654845,
+              "vstd": 138.66089183589045,
+              "near_const": false,
+              "d3": 135.53145629625675,
+              "slope": 1.6196158468148503,
+              "sign_chg": 70,
+              "drawdown": 514.7317073170732,
+              "recovery": 599.0,
+              "peak_frac": 0.7079646017699115,
+              "out_iqr3": 0
+            }
+          },
+          "DIC": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 79,
+              "n_finite_t": 79,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 1440.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 96.0,
+              "n_gaps_5x": 0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-06-07 00:00:00",
+              "span_d": 125.0,
+              "n_fin_v": 79,
+              "miss": 0.0,
+              "vmin": 53.35418200847619,
+              "vmax": 98.21058633706163,
+              "vmean": 75.26519690133625,
+              "vstd": 8.234303223074669,
+              "near_const": false,
+              "d3": 7.638441406611946,
+              "slope": 0.14095620723263685,
+              "sign_chg": 52,
+              "drawdown": 31.342398286478087,
+              "recovery": 44.85640432858544,
+              "peak_frac": 0.7692307692307693,
+              "out_iqr3": 0
+            }
+          },
+          "DICVsChloride": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 79,
+              "n_finite_t": 79,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 1440.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 96.0,
+              "n_gaps_5x": 0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-06-07 00:00:00",
+              "span_d": 125.0,
+              "n_fin_v": 79,
+              "miss": 0.0,
+              "vmin": 50.391631976221724,
+              "vmax": 90.48883329668739,
+              "vmean": 65.59110031306383,
+              "vstd": 8.213571405022309,
+              "near_const": false,
+              "d3": -11.740555200471775,
+              "slope": -0.22570707154883446,
+              "sign_chg": 53,
+              "drawdown": 40.097201320465665,
+              "recovery": 24.44392723313272,
+              "peak_frac": 0.10256410256410256,
+              "out_iqr3": 0
+            }
+          },
+          "nitrate": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 123,
+              "n_finite_t": 123,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 123,
+              "miss": 0.0,
+              "vmin": 21.337241091909355,
+              "vmax": 41.868588233342685,
+              "vmean": 30.801655106424803,
+              "vstd": 4.887920357112744,
+              "near_const": false,
+              "d3": -7.925648492419747,
+              "slope": -0.09945896778838696,
+              "sign_chg": 59,
+              "drawdown": 20.53134714143333,
+              "recovery": 13.184693569825896,
+              "peak_frac": 0.47540983606557374,
+              "out_iqr3": 0
+            }
+          },
+          "NitrateVsChloride": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 123,
+              "n_finite_t": 123,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 122,
+              "miss": 0.008130081300813052,
+              "vmin": 17.801648898433793,
+              "vmax": 35.01869435053593,
+              "vmean": 27.390354145909406,
+              "vstd": 5.357385546022228,
+              "near_const": false,
+              "d3": -12.206822378252362,
+              "slope": -0.14656051100494305,
+              "sign_chg": 40,
+              "drawdown": 17.217045452102138,
+              "recovery": 2.4599206022210716,
+              "peak_frac": 0.0,
+              "out_iqr3": 0
+            }
+          },
+          "phosphate": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 89,
+              "n_finite_t": 89,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 89,
+              "miss": 0.0,
+              "vmin": 0.6149973147153597,
+              "vmax": 2.2951356407857806,
+              "vmean": 1.2797884455141726,
+              "vstd": 0.3505250598879569,
+              "near_const": false,
+              "d3": -0.6087354914453342,
+              "slope": -0.009844691042473557,
+              "sign_chg": 55,
+              "drawdown": 1.6801383260704208,
+              "recovery": 1.1583971806974844,
+              "peak_frac": 0.03409090909090909,
+              "out_iqr3": 0
+            }
+          },
+          "PhosphateVsChloride": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 89,
+              "n_finite_t": 89,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 88,
+              "miss": 0.011235955056179803,
+              "vmin": 0.47435724447184985,
+              "vmax": 2.2163080414148792,
+              "vmean": 0.9981169575305354,
+              "vstd": 0.3501847543606531,
+              "near_const": false,
+              "d3": -0.6328210069141322,
+              "slope": -0.01115419369978263,
+              "sign_chg": 55,
+              "drawdown": 1.7419507969430295,
+              "recovery": 0.7205207272587217,
+              "peak_frac": 0.034482758620689655,
+              "out_iqr3": 0
+            }
+          },
+          "chlorophyll_a": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 115,
+              "n_finite_t": 115,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 114,
+              "miss": 0.008695652173912993,
+              "vmin": 0.006667513335026672,
+              "vmax": 8.039116078232157,
+              "vmean": 2.9325010360592625,
+              "vstd": 2.680763437406007,
+              "near_const": false,
+              "d3": 5.657732644412136,
+              "slope": 0.07160629775186084,
+              "sign_chg": 64,
+              "drawdown": 3.619507239014478,
+              "recovery": 8.03244856489713,
+              "peak_frac": 0.7522123893805309,
+              "out_iqr3": 0
+            }
+          },
+          "density": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 122,
+              "n_finite_t": 122,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 259.0,
+              "n_fin_v": 122,
+              "miss": 0.0,
+              "vmin": 0.005,
+              "vmax": 2.0100000000000002,
+              "vmean": 0.7820909836065574,
+              "vstd": 0.6118195359669678,
+              "near_const": false,
+              "d3": 1.3725450000000001,
+              "slope": 0.015870279656732354,
+              "sign_chg": 59,
+              "drawdown": 0.7500000000000002,
+              "recovery": 2.0050000000000003,
+              "peak_frac": 0.8925619834710744,
+              "out_iqr3": 0
+            }
+          },
+          "salinity": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 119,
+              "n_finite_t": 119,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 259.0,
+              "n_fin_v": 119,
+              "miss": 0.0,
+              "vmin": 5.0,
+              "vmax": 21.0,
+              "vmean": 13.07563025210084,
+              "vstd": 2.928158465271351,
+              "near_const": false,
+              "d3": 3.6923076923076916,
+              "slope": 0.04322746047571571,
+              "sign_chg": 55,
+              "drawdown": 12.0,
+              "recovery": 16.0,
+              "peak_frac": 0.5338983050847458,
+              "out_iqr3": 0
+            }
+          },
+          "PAM0": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 99,
+              "n_finite_t": 99,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-22 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 239.0,
+              "n_fin_v": 99,
+              "miss": 0.0,
+              "vmin": 0.016,
+              "vmax": 0.559,
+              "vmean": 0.27841414141414145,
+              "vstd": 0.14676794093700807,
+              "near_const": false,
+              "d3": 0.23015151515151513,
+              "slope": 0.0032883611626468774,
+              "sign_chg": 60,
+              "drawdown": 0.502,
+              "recovery": 0.543,
+              "peak_frac": 1.0,
+              "out_iqr3": 0
+            }
+          },
+          "PAM8": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 99,
+              "n_finite_t": 99,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-22 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 239.0,
+              "n_fin_v": 99,
+              "miss": 0.0,
+              "vmin": 0.169,
+              "vmax": 0.595,
+              "vmean": 0.3780909090909091,
+              "vstd": 0.0974140481965627,
+              "near_const": false,
+              "d3": 0.06345454545454543,
+              "slope": 0.0012366110080395793,
+              "sign_chg": 62,
+              "drawdown": 0.382,
+              "recovery": 0.42599999999999993,
+              "peak_frac": 1.0,
+              "out_iqr3": 0
+            }
+          },
+          "PAM16": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 99,
+              "n_finite_t": 99,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-22 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 239.0,
+              "n_fin_v": 99,
+              "miss": 0.0,
+              "vmin": 0.088,
+              "vmax": 0.608,
+              "vmean": 0.40449494949494946,
+              "vstd": 0.1060374789599855,
+              "near_const": false,
+              "d3": 0.003666666666666707,
+              "slope": 0.00040709956709956724,
+              "sign_chg": 64,
+              "drawdown": 0.52,
+              "recovery": 0.511,
+              "peak_frac": 0.04081632653061224,
+              "out_iqr3": 0
+            }
+          }
+        },
+        "comments": [
+          "<scipy.io.matlab._mio5_params.mat_struct object at 0x000001211ECAAE60>"
+        ],
+        "comments_n": 1,
+        "n_grids": 11,
+        "grids": [
+          {
+            "n": 76135,
+            "fields": [
+              "irradiance"
+            ],
+            "dt_med_min": 5.000000037252903,
+            "t0": "2010-01-15 14:54:59.999998",
+            "t1": "2010-10-15 12:59:59.999997",
+            "span": 272.92013888887595
+          },
+          {
+            "n": 77427,
+            "fields": [
+              "temperature"
+            ],
+            "dt_med_min": 5.000000037252903,
+            "t0": "2010-01-19 13:24:59.999998",
+            "t1": "2010-10-15 14:00:00.000003",
+            "span": 269.02430555562023
+          },
+          {
+            "n": 123,
+            "fields": [
+              "pH"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 259.0
+          },
+          {
+            "n": 114,
+            "fields": [
+              "oxygen"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-01 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 260.0
+          },
+          {
+            "n": 79,
+            "fields": [
+              "DIC",
+              "DICVsChloride"
+            ],
+            "dt_med_min": 1440.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-06-07 00:00:00",
+            "span": 125.0
+          },
+          {
+            "n": 123,
+            "fields": [
+              "nitrate",
+              "NitrateVsChloride"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-12 00:00:00",
+            "span": 252.0
+          },
+          {
+            "n": 89,
+            "fields": [
+              "phosphate",
+              "PhosphateVsChloride"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-12 00:00:00",
+            "span": 252.0
+          },
+          {
+            "n": 115,
+            "fields": [
+              "chlorophyll_a"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-12 00:00:00",
+            "span": 252.0
+          },
+          {
+            "n": 122,
+            "fields": [
+              "density"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 259.0
+          },
+          {
+            "n": 119,
+            "fields": [
+              "salinity"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 259.0
+          },
+          {
+            "n": 99,
+            "fields": [
+              "PAM0",
+              "PAM8",
+              "PAM16"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-22 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 239.0
+          }
+        ],
+        "t0": "2010-01-15 14:54:59.999998",
+        "t1": "2010-10-19 00:00:00",
+        "span": 272.92013888887595
+      },
+      {
+        "idx": 1,
+        "fields": [
+          "irradiance",
+          "temperature",
+          "pH",
+          "oxygen",
+          "DIC",
+          "DICVsChloride",
+          "nitrate",
+          "NitrateVsChloride",
+          "phosphate",
+          "PhosphateVsChloride",
+          "chlorophyll_a",
+          "density",
+          "salinity",
+          "PAM0",
+          "PAM8",
+          "PAM16",
+          "comments"
+        ],
+        "series": {
+          "irradiance": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 76135,
+              "n_finite_t": 76135,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 5.000000037252903,
+              "dt_min_min": 4.9999998696148396,
+              "dt_max_h": 171.24999999906868,
+              "n_gaps_5x": 4,
+              "largest_gap_h": 171.24999999906868,
+              "t0": "2010-01-15 14:54:59.999998",
+              "t1": "2010-10-15 12:59:59.999997",
+              "span_d": 272.92013888887595,
+              "n_fin_v": 76134,
+              "miss": 1.3134563604078053e-05,
+              "vmin": -0.45787,
+              "vmax": 1782.8,
+              "vmean": 252.1277730233081,
+              "vstd": 380.5703938613818,
+              "near_const": false,
+              "d3": 106.84788776747644,
+              "slope": 0.0019602448412932953,
+              "sign_chg": 25039,
+              "drawdown": 1783.25787,
+              "recovery": 1782.885923,
+              "peak_frac": 0.4594985091878686,
+              "out_iqr3": 127
+            }
+          },
+          "temperature": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 77427,
+              "n_finite_t": 77427,
+              "dup_t": 1,
+              "n_nonpos_dt": 1,
+              "strict_inc": false,
+              "dt_med_min": 5.000000037252903,
+              "dt_min_min": 4.9999998696148396,
+              "dt_max_h": 1.416666666045785,
+              "n_gaps_5x": 3,
+              "largest_gap_h": 1.416666666045785,
+              "t0": "2010-01-19 13:24:59.999998",
+              "t1": "2010-10-15 14:00:00.000003",
+              "span_d": 269.02430555562023,
+              "n_fin_v": 77427,
+              "miss": 0.0,
+              "vmin": 8.444,
+              "vmax": 48.106,
+              "vmean": 22.48080293695998,
+              "vstd": 6.955742877921465,
+              "near_const": false,
+              "d3": 1.9590904723158573,
+              "slope": 3.929944493229915e-05,
+              "sign_chg": 15616,
+              "drawdown": 36.081,
+              "recovery": 39.662,
+              "peak_frac": 0.5347557667966832,
+              "out_iqr3": 0
+            }
+          },
+          "pH": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 123,
+              "n_finite_t": 123,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 259.0,
+              "n_fin_v": 123,
+              "miss": 0.0,
+              "vmin": 9.33,
+              "vmax": 10.28,
+              "vmean": 9.964308943089431,
+              "vstd": 0.21706497959637702,
+              "near_const": false,
+              "d3": 0.25073170731707073,
+              "slope": 0.00313487508222514,
+              "sign_chg": 59,
+              "drawdown": 0.5299999999999994,
+              "recovery": 0.9499999999999993,
+              "peak_frac": 0.7704918032786885,
+              "out_iqr3": 0
+            }
+          },
+          "oxygen": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 114,
+              "n_finite_t": 114,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 504.0,
+              "n_gaps_5x": 2,
+              "largest_gap_h": 504.0,
+              "t0": "2010-02-01 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 260.0,
+              "n_fin_v": 114,
+              "miss": 0.0,
+              "vmin": 292.0,
+              "vmax": 754.0,
+              "vmean": 461.39395292882693,
+              "vstd": 103.8690571425711,
+              "near_const": false,
+              "d3": 73.1142031465609,
+              "slope": 0.9123678170297864,
+              "sign_chg": 74,
+              "drawdown": 447.8223495702005,
+              "recovery": 462.0,
+              "peak_frac": 0.7079646017699115,
+              "out_iqr3": 0
+            }
+          },
+          "DIC": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 79,
+              "n_finite_t": 79,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 1440.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 96.0,
+              "n_gaps_5x": 0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-06-07 00:00:00",
+              "span_d": 125.0,
+              "n_fin_v": 79,
+              "miss": 0.0,
+              "vmin": 51.51717431754731,
+              "vmax": 94.63399998008026,
+              "vmean": 74.01634132406474,
+              "vstd": 8.407545462318403,
+              "near_const": false,
+              "d3": 9.122567839198268,
+              "slope": 0.17027857792518505,
+              "sign_chg": 45,
+              "drawdown": 34.858908440907605,
+              "recovery": 43.11682566253295,
+              "peak_frac": 0.7692307692307693,
+              "out_iqr3": 0
+            }
+          },
+          "DICVsChloride": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 79,
+              "n_finite_t": 79,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 1440.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 96.0,
+              "n_gaps_5x": 0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-06-07 00:00:00",
+              "span_d": 125.0,
+              "n_fin_v": 79,
+              "miss": 0.0,
+              "vmin": 47.304692065834125,
+              "vmax": 87.1966001306209,
+              "vmean": 64.46968234685416,
+              "vstd": 8.419459345546226,
+              "near_const": false,
+              "d3": -13.066363401393588,
+              "slope": -0.2412711426888411,
+              "sign_chg": 46,
+              "drawdown": 39.89190806478677,
+              "recovery": 24.263116748332187,
+              "peak_frac": 0.05128205128205128,
+              "out_iqr3": 0
+            }
+          },
+          "nitrate": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 123,
+              "n_finite_t": 123,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 123,
+              "miss": 0.0,
+              "vmin": 24.80289051963575,
+              "vmax": 43.668878077909085,
+              "vmean": 33.71073129231564,
+              "vstd": 4.536443206390671,
+              "near_const": false,
+              "d3": -7.248982817482819,
+              "slope": -0.0899869606628919,
+              "sign_chg": 69,
+              "drawdown": 18.865987558273336,
+              "recovery": 11.539028722095402,
+              "peak_frac": 0.47540983606557374,
+              "out_iqr3": 0
+            }
+          },
+          "NitrateVsChloride": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 123,
+              "n_finite_t": 123,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 123,
+              "miss": 0.0,
+              "vmin": 20.714462856335825,
+              "vmax": 38.577237005538635,
+              "vmean": 29.920902678512217,
+              "vstd": 5.35589422044505,
+              "near_const": false,
+              "d3": -12.427396393460054,
+              "slope": -0.1485555047208865,
+              "sign_chg": 34,
+              "drawdown": 17.86277414920281,
+              "recovery": 4.071794980498765,
+              "peak_frac": 0.0,
+              "out_iqr3": 0
+            }
+          },
+          "phosphate": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 89,
+              "n_finite_t": 89,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 89,
+              "miss": 0.0,
+              "vmin": 0.48968214345148925,
+              "vmax": 2.2390084190832553,
+              "vmean": 1.2443384911020727,
+              "vstd": 0.369573157332723,
+              "near_const": false,
+              "d3": -0.6260634371701782,
+              "slope": -0.010045393149295425,
+              "sign_chg": 48,
+              "drawdown": 1.749326275631766,
+              "recovery": 1.1670342744589584,
+              "peak_frac": 0.03409090909090909,
+              "out_iqr3": 0
+            }
+          },
+          "PhosphateVsChloride": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 89,
+              "n_finite_t": 89,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 89,
+              "miss": 0.0,
+              "vmin": 0.34942822037550003,
+              "vmax": 2.2493296550681463,
+              "vmean": 0.9737893288794922,
+              "vstd": 0.369448830696882,
+              "near_const": false,
+              "d3": -0.6266684449118066,
+              "slope": -0.010773954243630148,
+              "sign_chg": 50,
+              "drawdown": 1.8999014346926462,
+              "recovery": 0.8785693078471025,
+              "peak_frac": 0.03409090909090909,
+              "out_iqr3": 0
+            }
+          },
+          "chlorophyll_a": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 115,
+              "n_finite_t": 115,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 115,
+              "miss": 0.0,
+              "vmin": 0.006350012700025401,
+              "vmax": 12.725425450850903,
+              "vmean": 3.763344413639478,
+              "vstd": 3.3709080135671528,
+              "near_const": false,
+              "d3": 6.931453283959198,
+              "slope": 0.08786524598605636,
+              "sign_chg": 64,
+              "drawdown": 7.315214630429263,
+              "recovery": 12.719075438150877,
+              "peak_frac": 0.8771929824561403,
+              "out_iqr3": 0
+            }
+          },
+          "density": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 122,
+              "n_finite_t": 122,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 259.0,
+              "n_fin_v": 122,
+              "miss": 0.0,
+              "vmin": 0.005,
+              "vmax": 2.13,
+              "vmean": 0.791867213114754,
+              "vstd": 0.5933190989571423,
+              "near_const": false,
+              "d3": 1.248655,
+              "slope": 0.01539846408544021,
+              "sign_chg": 63,
+              "drawdown": 0.7571999999999999,
+              "recovery": 2.125,
+              "peak_frac": 0.9834710743801653,
+              "out_iqr3": 0
+            }
+          },
+          "salinity": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 119,
+              "n_finite_t": 119,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 259.0,
+              "n_fin_v": 119,
+              "miss": 0.0,
+              "vmin": 8.0,
+              "vmax": 21.0,
+              "vmean": 13.46218487394958,
+              "vstd": 2.815891028635404,
+              "near_const": false,
+              "d3": 3.666666666666668,
+              "slope": 0.04445235721407208,
+              "sign_chg": 53,
+              "drawdown": 11.0,
+              "recovery": 13.0,
+              "peak_frac": 0.5338983050847458,
+              "out_iqr3": 0
+            }
+          },
+          "PAM0": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 99,
+              "n_finite_t": 99,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-22 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 239.0,
+              "n_fin_v": 99,
+              "miss": 0.0,
+              "vmin": 0.035,
+              "vmax": 0.598,
+              "vmean": 0.26052525252525255,
+              "vstd": 0.13074783683509814,
+              "near_const": false,
+              "d3": 0.03239393939393942,
+              "slope": 0.0006944094001236853,
+              "sign_chg": 63,
+              "drawdown": 0.563,
+              "recovery": 0.525,
+              "peak_frac": 0.25510204081632654,
+              "out_iqr3": 0
+            }
+          },
+          "PAM8": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 99,
+              "n_finite_t": 99,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-22 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 239.0,
+              "n_fin_v": 99,
+              "miss": 0.0,
+              "vmin": 0.137,
+              "vmax": 0.641,
+              "vmean": 0.3433333333333334,
+              "vstd": 0.1268971587108588,
+              "near_const": false,
+              "d3": -0.14287878787878783,
+              "slope": -0.0018097340754483625,
+              "sign_chg": 59,
+              "drawdown": 0.504,
+              "recovery": 0.406,
+              "peak_frac": 0.04081632653061224,
+              "out_iqr3": 0
+            }
+          },
+          "PAM16": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 99,
+              "n_finite_t": 99,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-22 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 239.0,
+              "n_fin_v": 99,
+              "miss": 0.0,
+              "vmin": 0.15,
+              "vmax": 0.689,
+              "vmean": 0.3771919191919192,
+              "vstd": 0.13330929152698925,
+              "near_const": false,
+              "d3": -0.2172424242424244,
+              "slope": -0.0028360915275201033,
+              "sign_chg": 54,
+              "drawdown": 0.5389999999999999,
+              "recovery": 0.397,
+              "peak_frac": 0.3163265306122449,
+              "out_iqr3": 0
+            }
+          }
+        },
+        "comments": [
+          "<scipy.io.matlab._mio5_params.mat_struct object at 0x000001211ECABAC0>"
+        ],
+        "comments_n": 1,
+        "n_grids": 11,
+        "grids": [
+          {
+            "n": 76135,
+            "fields": [
+              "irradiance"
+            ],
+            "dt_med_min": 5.000000037252903,
+            "t0": "2010-01-15 14:54:59.999998",
+            "t1": "2010-10-15 12:59:59.999997",
+            "span": 272.92013888887595
+          },
+          {
+            "n": 77427,
+            "fields": [
+              "temperature"
+            ],
+            "dt_med_min": 5.000000037252903,
+            "t0": "2010-01-19 13:24:59.999998",
+            "t1": "2010-10-15 14:00:00.000003",
+            "span": 269.02430555562023
+          },
+          {
+            "n": 123,
+            "fields": [
+              "pH"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 259.0
+          },
+          {
+            "n": 114,
+            "fields": [
+              "oxygen"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-01 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 260.0
+          },
+          {
+            "n": 79,
+            "fields": [
+              "DIC",
+              "DICVsChloride"
+            ],
+            "dt_med_min": 1440.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-06-07 00:00:00",
+            "span": 125.0
+          },
+          {
+            "n": 123,
+            "fields": [
+              "nitrate",
+              "NitrateVsChloride"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-12 00:00:00",
+            "span": 252.0
+          },
+          {
+            "n": 89,
+            "fields": [
+              "phosphate",
+              "PhosphateVsChloride"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-12 00:00:00",
+            "span": 252.0
+          },
+          {
+            "n": 115,
+            "fields": [
+              "chlorophyll_a"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-12 00:00:00",
+            "span": 252.0
+          },
+          {
+            "n": 122,
+            "fields": [
+              "density"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 259.0
+          },
+          {
+            "n": 119,
+            "fields": [
+              "salinity"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 259.0
+          },
+          {
+            "n": 99,
+            "fields": [
+              "PAM0",
+              "PAM8",
+              "PAM16"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-22 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 239.0
+          }
+        ],
+        "t0": "2010-01-15 14:54:59.999998",
+        "t1": "2010-10-19 00:00:00",
+        "span": 272.92013888887595
+      },
+      {
+        "idx": 2,
+        "fields": [
+          "irradiance",
+          "temperature",
+          "pH",
+          "oxygen",
+          "DIC",
+          "DICVsChloride",
+          "nitrate",
+          "NitrateVsChloride",
+          "phosphate",
+          "PhosphateVsChloride",
+          "chlorophyll_a",
+          "density",
+          "salinity",
+          "PAM0",
+          "PAM8",
+          "PAM16",
+          "comments"
+        ],
+        "series": {
+          "irradiance": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 76135,
+              "n_finite_t": 76135,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 5.000000037252903,
+              "dt_min_min": 4.9999998696148396,
+              "dt_max_h": 171.24999999906868,
+              "n_gaps_5x": 4,
+              "largest_gap_h": 171.24999999906868,
+              "t0": "2010-01-15 14:54:59.999998",
+              "t1": "2010-10-15 12:59:59.999997",
+              "span_d": 272.92013888887595,
+              "n_fin_v": 76134,
+              "miss": 1.3134563604078053e-05,
+              "vmin": -0.45787,
+              "vmax": 1782.8,
+              "vmean": 252.1277730233081,
+              "vstd": 380.5703938613818,
+              "near_const": false,
+              "d3": 106.84788776747644,
+              "slope": 0.0019602448412932953,
+              "sign_chg": 25039,
+              "drawdown": 1783.25787,
+              "recovery": 1782.885923,
+              "peak_frac": 0.4594985091878686,
+              "out_iqr3": 127
+            }
+          },
+          "temperature": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 77427,
+              "n_finite_t": 77427,
+              "dup_t": 1,
+              "n_nonpos_dt": 1,
+              "strict_inc": false,
+              "dt_med_min": 5.000000037252903,
+              "dt_min_min": 4.9999998696148396,
+              "dt_max_h": 1.416666666045785,
+              "n_gaps_5x": 3,
+              "largest_gap_h": 1.416666666045785,
+              "t0": "2010-01-19 13:24:59.999998",
+              "t1": "2010-10-15 14:00:00.000003",
+              "span_d": 269.02430555562023,
+              "n_fin_v": 77427,
+              "miss": 0.0,
+              "vmin": 8.444,
+              "vmax": 48.106,
+              "vmean": 22.48080293695998,
+              "vstd": 6.955742877921465,
+              "near_const": false,
+              "d3": 1.9590904723158573,
+              "slope": 3.929944493229915e-05,
+              "sign_chg": 15616,
+              "drawdown": 36.081,
+              "recovery": 39.662,
+              "peak_frac": 0.5347557667966832,
+              "out_iqr3": 0
+            }
+          },
+          "pH": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 123,
+              "n_finite_t": 123,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 259.0,
+              "n_fin_v": 123,
+              "miss": 0.0,
+              "vmin": 9.32,
+              "vmax": 10.35,
+              "vmean": 9.981138211382115,
+              "vstd": 0.24532773252277923,
+              "near_const": false,
+              "d3": 0.27853658536585435,
+              "slope": 0.0034409462021642596,
+              "sign_chg": 57,
+              "drawdown": 0.6999999999999993,
+              "recovery": 1.0299999999999994,
+              "peak_frac": 0.7131147540983607,
+              "out_iqr3": 0
+            }
+          },
+          "oxygen": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 114,
+              "n_finite_t": 114,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 504.0,
+              "n_gaps_5x": 2,
+              "largest_gap_h": 504.0,
+              "t0": "2010-02-01 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 260.0,
+              "n_fin_v": 114,
+              "miss": 0.0,
+              "vmin": 293.0,
+              "vmax": 827.0,
+              "vmean": 489.9635255826245,
+              "vstd": 129.108074213947,
+              "near_const": false,
+              "d3": 53.28010562902671,
+              "slope": 0.7943825968614955,
+              "sign_chg": 69,
+              "drawdown": 531.0,
+              "recovery": 534.0,
+              "peak_frac": 0.7079646017699115,
+              "out_iqr3": 0
+            }
+          },
+          "DIC": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 79,
+              "n_finite_t": 79,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 1440.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 96.0,
+              "n_gaps_5x": 0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-06-07 00:00:00",
+              "span_d": 125.0,
+              "n_fin_v": 79,
+              "miss": 0.0,
+              "vmin": 59.253364242216406,
+              "vmax": 106.81478641076461,
+              "vmean": 84.81488563265353,
+              "vstd": 9.482958186387929,
+              "near_const": false,
+              "d3": 7.877726360101121,
+              "slope": 0.12504752904995323,
+              "sign_chg": 51,
+              "drawdown": 37.1466357577836,
+              "recovery": 47.561422168548205,
+              "peak_frac": 0.7692307692307693,
+              "out_iqr3": 0
+            }
+          },
+          "DICVsChloride": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 79,
+              "n_finite_t": 79,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 1440.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 96.0,
+              "n_gaps_5x": 0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-06-07 00:00:00",
+              "span_d": 125.0,
+              "n_fin_v": 79,
+              "miss": 0.0,
+              "vmin": 51.082658592236314,
+              "vmax": 107.91989577314419,
+              "vmean": 74.16726985675714,
+              "vstd": 11.367664960090778,
+              "near_const": false,
+              "d3": -17.587042212698478,
+              "slope": -0.3400291659438316,
+              "sign_chg": 45,
+              "drawdown": 56.83723718090788,
+              "recovery": 28.255121837459228,
+              "peak_frac": 0.08974358974358974,
+              "out_iqr3": 0
+            }
+          },
+          "nitrate": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 123,
+              "n_finite_t": 123,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 123,
+              "miss": 0.0,
+              "vmin": 21.956787074468334,
+              "vmax": 44.60073757394323,
+              "vmean": 33.24772244277643,
+              "vstd": 5.6603627689075955,
+              "near_const": false,
+              "d3": -9.730476440632042,
+              "slope": -0.11861241183540508,
+              "sign_chg": 65,
+              "drawdown": 22.643950499474894,
+              "recovery": 11.754987411834755,
+              "peak_frac": 0.47540983606557374,
+              "out_iqr3": 0
+            }
+          },
+          "NitrateVsChloride": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 123,
+              "n_finite_t": 123,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 123,
+              "miss": 0.0,
+              "vmin": 19.430112586654303,
+              "vmax": 38.911927570893404,
+              "vmean": 29.806938911282366,
+              "vstd": 6.033466424528825,
+              "near_const": false,
+              "d3": -13.835532484866157,
+              "slope": -0.16608156282549763,
+              "sign_chg": 41,
+              "drawdown": 19.4818149842391,
+              "recovery": 5.0660125593032,
+              "peak_frac": 0.0,
+              "out_iqr3": 0
+            }
+          },
+          "phosphate": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 89,
+              "n_finite_t": 89,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 89,
+              "miss": 0.0,
+              "vmin": 0.5535030787152603,
+              "vmax": 1.8126361655773422,
+              "vmean": 1.2783068152080583,
+              "vstd": 0.26660424107936315,
+              "near_const": false,
+              "d3": -0.34565668475097144,
+              "slope": -0.005586510642756648,
+              "sign_chg": 50,
+              "drawdown": 1.2591330868620818,
+              "recovery": 0.948984483473794,
+              "peak_frac": 0.45454545454545453,
+              "out_iqr3": 0
+            }
+          },
+          "PhosphateVsChloride": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 89,
+              "n_finite_t": 89,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 89,
+              "miss": 0.0,
+              "vmin": 0.4235339772847706,
+              "vmax": 1.881046601611975,
+              "vmean": 1.0069075973633719,
+              "vstd": 0.2692945306044204,
+              "near_const": false,
+              "d3": -0.3705678545086257,
+              "slope": -0.0066787012014307215,
+              "sign_chg": 56,
+              "drawdown": 1.4575126243272043,
+              "recovery": 0.7440460011880188,
+              "peak_frac": 0.022727272727272728,
+              "out_iqr3": 0
+            }
+          },
+          "chlorophyll_a": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 115,
+              "n_finite_t": 115,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-12 00:00:00",
+              "span_d": 252.0,
+              "n_fin_v": 114,
+              "miss": 0.008695652173912993,
+              "vmin": 0.005524511049022098,
+              "vmax": 9.906019812039625,
+              "vmean": 3.830742639558124,
+              "vstd": 2.9240594519692276,
+              "near_const": false,
+              "d3": 6.065222985709129,
+              "slope": 0.07638095178384137,
+              "sign_chg": 59,
+              "drawdown": 5.448310896621794,
+              "recovery": 9.900495300990602,
+              "peak_frac": 0.8849557522123894,
+              "out_iqr3": 0
+            }
+          },
+          "density": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 122,
+              "n_finite_t": 122,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 259.0,
+              "n_fin_v": 122,
+              "miss": 0.0,
+              "vmin": 0.004,
+              "vmax": 2.464,
+              "vmean": 1.0075409836065574,
+              "vstd": 0.6750757300267606,
+              "near_const": false,
+              "d3": 1.5185374999999999,
+              "slope": 0.017711033933534032,
+              "sign_chg": 53,
+              "drawdown": 1.1641000000000001,
+              "recovery": 2.46,
+              "peak_frac": 0.8842975206611571,
+              "out_iqr3": 0
+            }
+          },
+          "salinity": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 119,
+              "n_finite_t": 119,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-02 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 259.0,
+              "n_fin_v": 119,
+              "miss": 0.0,
+              "vmin": 8.0,
+              "vmax": 22.0,
+              "vmean": 14.714285714285714,
+              "vstd": 2.8672091579342682,
+              "near_const": false,
+              "d3": 3.8205128205128194,
+              "slope": 0.04678820680814692,
+              "sign_chg": 53,
+              "drawdown": 10.0,
+              "recovery": 14.0,
+              "peak_frac": 0.5338983050847458,
+              "out_iqr3": 0
+            }
+          },
+          "PAM0": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 99,
+              "n_finite_t": 99,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-22 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 239.0,
+              "n_fin_v": 99,
+              "miss": 0.0,
+              "vmin": 0.076,
+              "vmax": 0.547,
+              "vmean": 0.3655555555555556,
+              "vstd": 0.12321699855037073,
+              "near_const": false,
+              "d3": 0.13227272727272732,
+              "slope": 0.001904069264069265,
+              "sign_chg": 63,
+              "drawdown": 0.41300000000000003,
+              "recovery": 0.47100000000000003,
+              "peak_frac": 0.9081632653061225,
+              "out_iqr3": 0
+            }
+          },
+          "PAM8": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 99,
+              "n_finite_t": 99,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-22 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 239.0,
+              "n_fin_v": 99,
+              "miss": 0.0,
+              "vmin": 0.142,
+              "vmax": 0.555,
+              "vmean": 0.4446161616161616,
+              "vstd": 0.07592310132337679,
+              "near_const": false,
+              "d3": 0.0011515151515151256,
+              "slope": 0.00022962275819418733,
+              "sign_chg": 62,
+              "drawdown": 0.30600000000000005,
+              "recovery": 0.41300000000000003,
+              "peak_frac": 0.23469387755102042,
+              "out_iqr3": 0
+            }
+          },
+          "PAM16": {
+            "tf": "time",
+            "vf": "data",
+            "ch": {
+              "n": 99,
+              "n_finite_t": 99,
+              "dup_t": 0,
+              "n_nonpos_dt": 0,
+              "strict_inc": true,
+              "dt_med_min": 2880.0,
+              "dt_min_min": 1440.0,
+              "dt_max_h": 264.0,
+              "n_gaps_5x": 1,
+              "largest_gap_h": 264.0,
+              "t0": "2010-02-22 00:00:00",
+              "t1": "2010-10-19 00:00:00",
+              "span_d": 239.0,
+              "n_fin_v": 99,
+              "miss": 0.0,
+              "vmin": 0.187,
+              "vmax": 457.0,
+              "vmean": 5.065212121212121,
+              "vstd": 45.65236783602591,
+              "near_const": false,
+              "d3": 13.822787878787876,
+              "slope": 0.1920747433518863,
+              "sign_chg": 54,
+              "drawdown": 456.662,
+              "recovery": 456.813,
+              "peak_frac": 0.8469387755102041,
+              "out_iqr3": 1
+            }
+          }
+        },
+        "comments": [
+          "<scipy.io.matlab._mio5_params.mat_struct object at 0x0000012121A5C7E0>"
+        ],
+        "comments_n": 1,
+        "n_grids": 11,
+        "grids": [
+          {
+            "n": 76135,
+            "fields": [
+              "irradiance"
+            ],
+            "dt_med_min": 5.000000037252903,
+            "t0": "2010-01-15 14:54:59.999998",
+            "t1": "2010-10-15 12:59:59.999997",
+            "span": 272.92013888887595
+          },
+          {
+            "n": 77427,
+            "fields": [
+              "temperature"
+            ],
+            "dt_med_min": 5.000000037252903,
+            "t0": "2010-01-19 13:24:59.999998",
+            "t1": "2010-10-15 14:00:00.000003",
+            "span": 269.02430555562023
+          },
+          {
+            "n": 123,
+            "fields": [
+              "pH"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 259.0
+          },
+          {
+            "n": 114,
+            "fields": [
+              "oxygen"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-01 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 260.0
+          },
+          {
+            "n": 79,
+            "fields": [
+              "DIC",
+              "DICVsChloride"
+            ],
+            "dt_med_min": 1440.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-06-07 00:00:00",
+            "span": 125.0
+          },
+          {
+            "n": 123,
+            "fields": [
+              "nitrate",
+              "NitrateVsChloride"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-12 00:00:00",
+            "span": 252.0
+          },
+          {
+            "n": 89,
+            "fields": [
+              "phosphate",
+              "PhosphateVsChloride"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-12 00:00:00",
+            "span": 252.0
+          },
+          {
+            "n": 115,
+            "fields": [
+              "chlorophyll_a"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-12 00:00:00",
+            "span": 252.0
+          },
+          {
+            "n": 122,
+            "fields": [
+              "density"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 259.0
+          },
+          {
+            "n": 119,
+            "fields": [
+              "salinity"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-02 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 259.0
+          },
+          {
+            "n": 99,
+            "fields": [
+              "PAM0",
+              "PAM8",
+              "PAM16"
+            ],
+            "dt_med_min": 2880.0,
+            "t0": "2010-02-22 00:00:00",
+            "t1": "2010-10-19 00:00:00",
+            "span": 239.0
+          }
+        ],
+        "t0": "2010-01-15 14:54:59.999998",
+        "t1": "2010-10-19 00:00:00",
+        "span": 272.92013888887595
+      }
+    ],
+    "algae_ts": [
+      {
+        "idx": 0,
+        "fields": [
+          "irradiance",
+          "temperature",
+          "density",
+          "phosphate",
+          "nitrate",
+          "PhosphateVsChloride",
+          "NitrateVsChloride",
+          "chlorophyll_a",
+          "oxygen",
+          "DIC",
+          "DICVsChloride",
+          "pH",
+          "salinity",
+          "PAM0",
+          "PAM8",
+          "PAM16",
+          "delta_pH",
+          "delta_nitrate",
+          "delta_phosphate",
+          "delta_density",
+          "irradiance_amount",
+          "irradiance_amount_smooth",
+          "time_day",
+          "temperature_mean_day",
+          "temperature_mean_day_smooth",
+          "temperature_mean_night"
+        ],
+        "series": {
+          "irradiance": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "density": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "phosphate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "nitrate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PhosphateVsChloride": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "NitrateVsChloride": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "chlorophyll_a": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "oxygen": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "DIC": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "DICVsChloride": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "pH": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "salinity": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM0": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM8": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM16": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_pH": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_nitrate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_phosphate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_density": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "irradiance_amount": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "irradiance_amount_smooth": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "time_day": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature_mean_day": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature_mean_day_smooth": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature_mean_night": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          }
+        },
+        "n_grids": 0,
+        "grids": []
+      },
+      {
+        "idx": 1,
+        "fields": [
+          "irradiance",
+          "temperature",
+          "density",
+          "phosphate",
+          "nitrate",
+          "PhosphateVsChloride",
+          "NitrateVsChloride",
+          "chlorophyll_a",
+          "oxygen",
+          "DIC",
+          "DICVsChloride",
+          "pH",
+          "salinity",
+          "PAM0",
+          "PAM8",
+          "PAM16",
+          "delta_pH",
+          "delta_nitrate",
+          "delta_phosphate",
+          "delta_density",
+          "irradiance_amount",
+          "irradiance_amount_smooth",
+          "time_day",
+          "temperature_mean_day",
+          "temperature_mean_day_smooth",
+          "temperature_mean_night"
+        ],
+        "series": {
+          "irradiance": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "density": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "phosphate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "nitrate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PhosphateVsChloride": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "NitrateVsChloride": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "chlorophyll_a": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "oxygen": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "DIC": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "DICVsChloride": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "pH": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "salinity": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM0": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM8": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM16": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_pH": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_nitrate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_phosphate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_density": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "irradiance_amount": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "irradiance_amount_smooth": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "time_day": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature_mean_day": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature_mean_day_smooth": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature_mean_night": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          }
+        },
+        "n_grids": 0,
+        "grids": []
+      },
+      {
+        "idx": 2,
+        "fields": [
+          "irradiance",
+          "temperature",
+          "density",
+          "phosphate",
+          "nitrate",
+          "PhosphateVsChloride",
+          "NitrateVsChloride",
+          "chlorophyll_a",
+          "oxygen",
+          "DIC",
+          "DICVsChloride",
+          "pH",
+          "salinity",
+          "PAM0",
+          "PAM8",
+          "PAM16",
+          "delta_pH",
+          "delta_nitrate",
+          "delta_phosphate",
+          "delta_density",
+          "irradiance_amount",
+          "irradiance_amount_smooth",
+          "time_day",
+          "temperature_mean_day",
+          "temperature_mean_day_smooth",
+          "temperature_mean_night"
+        ],
+        "series": {
+          "irradiance": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "density": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "phosphate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "nitrate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PhosphateVsChloride": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "NitrateVsChloride": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "chlorophyll_a": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "oxygen": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "DIC": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "DICVsChloride": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "pH": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "salinity": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM0": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM8": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM16": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_pH": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_nitrate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_phosphate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "delta_density": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "irradiance_amount": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "irradiance_amount_smooth": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "time_day": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature_mean_day": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature_mean_day_smooth": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature_mean_night": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          }
+        },
+        "n_grids": 0,
+        "grids": []
+      }
+    ],
+    "algae_kg": [
+      {
+        "idx": 0,
+        "fields": [
+          "irradiance",
+          "temperature",
+          "pH",
+          "oxygen",
+          "DIC",
+          "nitrate",
+          "phosphate",
+          "chlorophyll_a",
+          "density",
+          "salinity",
+          "PAM0",
+          "PAM8",
+          "PAM16",
+          "comments"
+        ],
+        "series": {
+          "irradiance": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "pH": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "oxygen": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "DIC": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "nitrate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "phosphate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "chlorophyll_a": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "density": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "salinity": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM0": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM8": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM16": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          }
+        },
+        "comments": [
+          "<scipy.io.matlab._mio5_params.mat_struct object at 0x0000012121A5D230>"
+        ],
+        "comments_n": 1,
+        "n_grids": 0,
+        "grids": []
+      },
+      {
+        "idx": 1,
+        "fields": [
+          "irradiance",
+          "temperature",
+          "pH",
+          "oxygen",
+          "DIC",
+          "nitrate",
+          "phosphate",
+          "chlorophyll_a",
+          "density",
+          "salinity",
+          "PAM0",
+          "PAM8",
+          "PAM16",
+          "comments"
+        ],
+        "series": {
+          "irradiance": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "pH": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "oxygen": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "DIC": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "nitrate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "phosphate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "chlorophyll_a": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "density": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "salinity": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM0": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM8": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM16": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          }
+        },
+        "comments": [
+          "<scipy.io.matlab._mio5_params.mat_struct object at 0x0000012121A5DC80>"
+        ],
+        "comments_n": 1,
+        "n_grids": 0,
+        "grids": []
+      },
+      {
+        "idx": 2,
+        "fields": [
+          "irradiance",
+          "temperature",
+          "pH",
+          "oxygen",
+          "DIC",
+          "nitrate",
+          "phosphate",
+          "chlorophyll_a",
+          "density",
+          "salinity",
+          "PAM0",
+          "PAM8",
+          "PAM16",
+          "comments"
+        ],
+        "series": {
+          "irradiance": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "temperature": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "pH": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "oxygen": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "DIC": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "nitrate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "phosphate": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "chlorophyll_a": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "density": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "salinity": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM0": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM8": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          },
+          "PAM16": {
+            "tf": null,
+            "vf": "data",
+            "val_n": 1
+          }
+        },
+        "comments": [
+          "<scipy.io.matlab._mio5_params.mat_struct object at 0x0000012121A5E6D0>"
+        ],
+        "comments_n": 1,
+        "n_grids": 0,
+        "grids": []
+      }
+    ]
+  },
+  "ans": {
+    "fields": [
+      "time",
+      "txt",
+      "time_num"
+    ],
+    "time_num": [
+      7,
+      25,
+      35,
+      38,
+      39,
+      60,
+      64,
+      67,
+      21,
+      28,
+      29,
+      30,
+      31,
+      32,
+      32,
+      35,
+      42,
+      45,
+      57,
+      60,
+      109,
+      116,
+      116,
+      116
+    ],
+    "time_cells": [
+      "2/8/2010",
+      "2/26/2010",
+      "3/8/2010",
+      "3/11/2010",
+      "3/12/2010",
+      "4/2/2010",
+      "4/6/2010",
+      "4/9/2010",
+      "2/22/2010",
+      "3/1/2010",
+      "3/2/2010",
+      "3/3/2010",
+      "3/4/2010",
+      "3/5/2010",
+      "3/5/2010",
+      "3/8/2010",
+      "3/15/2010",
+      "3/18/2010",
+      "3/30/2010",
+      "4/2/2010",
+      "5/21/2010",
+      "5/28/2010",
+      "5/28/2010",
+      "5/28/2010"
+    ]
+  }
+}

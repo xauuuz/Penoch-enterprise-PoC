@@ -27,14 +27,16 @@ export function computeDirection(
   signalStates: readonly SignalState[],
   metricStates: readonly MetricState[],
   domain: ValidatedDomainBranded,
-  previous: StateSnapshot | null | undefined
+  previous: StateSnapshot | null | undefined,
+  currentSystemId?: string
 ): DirectionState {
   const rules = domain.model.directionRules as readonly DirectionRule[];
 
   const compatibility = checkSnapshotCompatibility(
     previous,
     domain.hash,
-    domain.model.version
+    domain.model.version,
+    currentSystemId
   );
 
   if (!previous || !compatibility.compatible) {
