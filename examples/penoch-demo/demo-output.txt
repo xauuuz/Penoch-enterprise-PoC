@@ -1,0 +1,95 @@
+
+==============================================================================
+PENOCH v0.1.0 — structural-state intelligence (deterministic core)
+==============================================================================
+domain      : penoch-test-domain @ test-domain-v1
+content hash: cb97bfaaf35fb651 (FNV-1a64 over canonical JSON)
+system      : test-system-01   clock: 2026-08-25T12:00:00.000Z (injected)
+
+==============================================================================
+LAYER B/C — adapter proposes, human disposes (audit chain intact)
+==============================================================================
+candidate      : cand_901 "Synthetic negative_event #901 (candidate)" [HIGH] status=PENDING
+evidence       : csv://synthetic_events.csv#row:1301
+confirmed as   : confirmed_cand_901 (originalCandidateId=cand_901)
+
+==============================================================================
+SNAPSHOT 1 — snapshot_1 (previous=none)
+==============================================================================
+inputs: 5 confirmed | obsSetHash=d036da37641359ae
+signal signal_health    value=73.6    (baseline 60, Σeff 13.6)
+   · obs_001 positive_event x1: 4 -> 4
+   · obs_002 positive_event x0.6: 4 -> 2.4
+   · obs_003 positive_event x0.6: 4 -> 2.4
+   · … 2 more impact steps
+signal signal_pressure  value=29.8    (baseline 40, Σeff -10.2)
+   · obs_001 positive_event x1: -3 -> -3
+   · obs_002 positive_event x0.6: -3 -> -1.8
+   · obs_003 positive_event x0.6: -3 -> -1.8
+   · … 2 more impact steps
+metric system_stability value=72.24  = signal_health(73.6->73.6)x0.6 + signal_pressure⁻¹(29.8->70.2)x0.4 (denominator 1)
+phase : NOMINAL [[SYNTHETIC] Nominal] confidence=MEDIUM (PROVISIONAL_EVIDENCE_MIX_V1)
+trace : 1 rule(s) matched [nominal]; resolved by priority: 1. nominal (priority=10, tieBreaker=10); selected 'nominal'
+travel: UNKNOWN (policy WORST_CASE_WINS_V1, prev=none)
+   reasons: NO_PREVIOUS_SNAPSHOT
+
+==============================================================================
+SNAPSHOT 2 — snapshot_2 (previous=snapshot_1)
+==============================================================================
+inputs: 8 confirmed | obsSetHash=57c9a61c0c829b1d
+signal signal_health    value=58      (baseline 60, Σeff -2) Δprev=-15.6
+   · obs_001 positive_event x1: 4 -> 4
+   · obs_002 positive_event x0.6: 4 -> 2.4
+   · obs_003 positive_event x0.6: 4 -> 2.4
+   · … 5 more impact steps
+signal signal_pressure  value=41.2    (baseline 40, Σeff 1.2) Δprev=11.4
+   · obs_001 positive_event x1: -3 -> -3
+   · obs_002 positive_event x0.6: -3 -> -1.8
+   · obs_003 positive_event x0.6: -3 -> -1.8
+   · … 5 more impact steps
+metric system_stability value=58.32  = signal_health(58->58)x0.6 + signal_pressure⁻¹(41.2->58.8)x0.4 (denominator 1)
+phase : TRANSITIONAL [[SYNTHETIC] Transitional] confidence=MEDIUM (PROVISIONAL_EVIDENCE_MIX_V1)
+trace : no conditional rule matched; default phase 'transitional' selected
+travel: DETERIORATING (policy WORST_CASE_WINS_V1, prev=snapshot_1)
+   · metric:system_stability 72.24->58.32 adjΔ=-13.919999999999995 => DETERIORATING
+   · signal:signal_health 73.6->58 adjΔ=-15.599999999999994 => DETERIORATING
+   · signal:signal_pressure 29.8->41.2 adjΔ=-11.400000000000002 => DETERIORATING
+CHANGE [WARNING] PHASE_TRANSITION: Structural phase transition detected: 'nominal' -> 'transitional' (rule mcr_phase_transition, severity WARNING). Resolution: no conditional rule matched; default phase 'transitional' selected.
+DECISION CANDIDATE decision_1 (dtr_intervention_review, status=PENDING)
+  Q: Structural phase changed to TRANSITIONAL for test-system-01 (PHASE_TRANSITION). Should intervention be evaluated?
+  evidence: 8 observations, 8 evidence refs -> snapshot snapshot_2
+
+==============================================================================
+SNAPSHOT 3 — snapshot_3 (previous=snapshot_2)
+==============================================================================
+inputs: 11 confirmed | obsSetHash=7248c0b6863e29d1
+signal signal_health    value=22      (baseline 60, Σeff -38) Δprev=-36
+   · obs_001 positive_event x1: 4 -> 4
+   · obs_002 positive_event x0.6: 4 -> 2.4
+   · obs_003 positive_event x0.6: 4 -> 2.4
+   · … 8 more impact steps
+signal signal_pressure  value=59.2    (baseline 40, Σeff 19.2) Δprev=18
+   · obs_001 positive_event x1: -3 -> -3
+   · obs_002 positive_event x0.6: -3 -> -1.8
+   · obs_003 positive_event x0.6: -3 -> -1.8
+   · … 8 more impact steps
+metric system_stability value=29.52  = signal_health(22->22)x0.6 + signal_pressure⁻¹(59.2->40.8)x0.4 (denominator 1)
+phase : STRESSED [[SYNTHETIC] Stressed] confidence=HIGH (PROVISIONAL_EVIDENCE_MIX_V1)
+trace : 1 rule(s) matched [stressed]; resolved by priority: 1. stressed (priority=20, tieBreaker=20); selected 'stressed'
+travel: DETERIORATING (policy WORST_CASE_WINS_V1, prev=snapshot_2)
+   · metric:system_stability 58.32->29.52 adjΔ=-28.8 => DETERIORATING
+   · signal:signal_health 58->22 adjΔ=-36 => DETERIORATING
+   · signal:signal_pressure 41.2->59.2 adjΔ=-18 => DETERIORATING
+CHANGE [WARNING] PHASE_TRANSITION: Structural phase transition detected: 'transitional' -> 'stressed' (rule mcr_phase_transition, severity WARNING). Resolution: 1 rule(s) matched [stressed]; resolved by priority: 1. stressed (priority=20, tieBreaker=20); selected 'stressed'.
+CHANGE [CRITICAL] SIGNAL_THRESHOLD_BREACH: Signal 'signal_pressure' breached ABOVE threshold 55: 41.2 -> 59.2 (edge-triggered; was within bounds previously). Rule mcr_pressure_critical, severity CRITICAL, threshold provenance: experimental=true, basis="Synthetic value used only to verify engine behavior.", modelVersion=test-domain-v1.
+DECISION CANDIDATE decision_1 (dtr_intervention_review, status=PENDING)
+  Q: Structural phase changed to STRESSED for test-system-01 (PHASE_TRANSITION). Should intervention be evaluated?
+  evidence: 11 observations, 11 evidence refs -> snapshot snapshot_3
+
+==============================================================================
+DETERMINISM ECHO — same inputs, fresh injected ids/clock
+==============================================================================
+byte-identical recomputation of SNAPSHOT 3: YES
+observationSetHash stable: true
+
+Boundary: PENOCH proposes questions over material changes; decisions and execution stay human.

@@ -1,0 +1,199 @@
+﻿
+==============================================================================
+PENOCH MILLING DEMO v4 ΓÇö NASA Milling / Tool Wear (windowed evidence)
+==============================================================================
+data        : DATA_TEST2/mill.mat (167 runs, 16 tools)
+evidence    : v4 ΓÇö 10-window RMS/HF/kurtosis + persistence + asymmetric burst
+confirmation: AUTO-CONFIRMED FOR DEMONSTRATION (simulated human review)
+leakage     : state after run N uses runs <= N only; VB labels post-hoc only
+
+==============================================================================
+CASE 13 ΓÇö 15 runs (system milling-case-13)
+==============================================================================
+------------------------------------------------------------------------------
+RUN 4
+evidence : no fired windows
+confirmed: 0 total
+signal   : signal_tool_wear_evidence = 0.0 (╬öprev=0.0)
+signal   : signal_process_stability = 100.0 (╬öprev=0.0)
+integrity: 100.0 | phase=insufficient_data | direction=UNKNOWN
+------------------------------------------------------------------------------
+RUN 5
+evidence : no fired windows
+confirmed: 0 total
+signal   : signal_tool_wear_evidence = 0.0 (╬öprev=0.0)
+signal   : signal_process_stability = 100.0 (╬öprev=0.0)
+integrity: 100.0 | phase=insufficient_data | direction=STABLE
+------------------------------------------------------------------------------
+RUN 6
+evidence : last fired window reason=spectral_shift_evidence k=1/4
+candidate: [PENDING] (MEDIUM) spectral_shift_evidence
+           "Spectral shift during run 6: channel AE_spindle HF energy-proxy rose 1.892├ù baseline across 6 windows."
+confirmed: 1 total
+signal   : signal_tool_wear_evidence = 7.2 (╬öprev=7.2)
+signal   : signal_process_stability = 100.0 (╬öprev=0.0)
+integrity: 95.0 | phase=insufficient_data | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 7
+evidence : last fired window reason=spectral_shift_evidence k=1/4
+confirmed: 1 total
+signal   : signal_tool_wear_evidence = 7.2 (╬öprev=0.0)
+signal   : signal_process_stability = 100.0 (╬öprev=0.0)
+integrity: 95.0 | phase=insufficient_data | direction=STABLE
+------------------------------------------------------------------------------
+RUN 8
+evidence : last fired window reason=wear_coherent_drift k=3/4
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Wear evidence window during runs 6-8: 3/4 channels ratio 1.3269, worst vib_table 1.6803."
+confirmed: 2 total
+signal   : signal_tool_wear_evidence = 13.2 (╬öprev=6.0)
+signal   : signal_process_stability = 100.0 (╬öprev=0.0)
+integrity: 90.8 | phase=insufficient_data | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 9
+evidence : last fired window reason=spectral_shift_evidence k=3/4
+candidate: [PENDING] (MEDIUM) spectral_shift_evidence
+           "Spectral shift during run 9: channel AE_spindle HF energy-proxy rose 2.8013├ù baseline across 8 windows."
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Wear evidence window during runs 7-9: 3/4 channels ratio 1.3965, worst vib_table 1.5836."
+confirmed: 4 total
+signal   : signal_tool_wear_evidence = 26.4 (╬öprev=13.2)
+signal   : signal_process_stability = 100.0 (╬öprev=0.0)
+integrity: 81.5 | phase=insufficient_data | direction=DETERIORATING
+CHANGE   : [WARNING] SIGNAL_THRESHOLD_BREACH ΓÇö Signal 'signal_tool_wear_evidence' breached ABOVE threshold 25: 13.2 -> 26.4 (edge-triggered; was within bound...
+DECISION : [PENDING] rule=dtr_wear_escalation obs=4
+           Q: Wear evidence breached a critical bound for case/tool milling-case-13 (SIGNAL_THRESHOLD_BREACH). Should machining be stopped?
+------------------------------------------------------------------------------
+RUN 10
+evidence : last fired window reason=spectral_shift_evidence k=3/4
+candidate: [PENDING] (MEDIUM) spectral_shift_evidence
+           "Spectral shift during run 10: channel AE_spindle HF energy-proxy rose 2.8305├ù baseline across 8 windows."
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Wear evidence window during runs 8-10: 3/4 channels ratio 1.5847, worst vib_table 2.1786."
+candidate: [PENDING] (MEDIUM) process_instability
+           "Process instability during run 10: table/spindle ratio gap 1.2873 (table 2.1786, spindle 0.8913)."
+confirmed: 7 total
+signal   : signal_tool_wear_evidence = 39.6 (╬öprev=13.2)
+signal   : signal_process_stability = 89.2 (╬öprev=-10.8)
+integrity: 69.0 | phase=serviceable | direction=DETERIORATING
+------------------------------------------------------------------------------
+RUN 11
+evidence : last fired window reason=wear_coherent_drift k=3/4
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Wear evidence window during runs 9-11: 3/4 channels ratio 1.487, worst vib_table 1.9277."
+candidate: [PENDING] (MEDIUM) process_instability
+           "Process instability during run 11: table/spindle ratio gap 1.0266 (table 1.9277, spindle 0.9011)."
+confirmed: 9 total
+signal   : signal_tool_wear_evidence = 45.6 (╬öprev=6.0)
+signal   : signal_process_stability = 78.4 (╬öprev=-10.8)
+integrity: 61.6 | phase=serviceable | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 12
+evidence : last fired window reason=transient_burst_evidence k=3/4
+candidate: [PENDING] (HIGH) transient_burst_evidence
+           "Transient burst during run 12: channel AE_spindle exceeded baseline in 10 windows (max excursion 1.9311, burst density 0.2)."
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Wear evidence window during runs 10-12: 3/4 channels ratio 1.5228, worst vib_table 1.7228."
+confirmed: 11 total
+signal   : signal_tool_wear_evidence = 63.6 (╬öprev=18.0)
+signal   : signal_process_stability = 78.4 (╬öprev=0.0)
+integrity: 49.0 | phase=serviceable | direction=DETERIORATING
+------------------------------------------------------------------------------
+RUN 13
+evidence : last fired window reason=spectral_shift_evidence k=3/4
+candidate: [PENDING] (MEDIUM) spectral_shift_evidence
+           "Spectral shift during run 13: channel AE_spindle HF energy-proxy rose 2.851├ù baseline across 9 windows."
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Wear evidence window during runs 11-13: 3/4 channels ratio 1.5671, worst AE_spindle 1.62."
+confirmed: 13 total
+signal   : signal_tool_wear_evidence = 76.8 (╬öprev=13.2)
+signal   : signal_process_stability = 78.4 (╬öprev=0.0)
+integrity: 39.8 | phase=worn_out | direction=DETERIORATING
+CHANGE   : [WARNING] PHASE_TRANSITION ΓÇö Structural phase transition detected: 'serviceable' -> 'worn_out' (rule mcr_phase_transition, severity WARNING...
+CHANGE   : [CRITICAL] SIGNAL_THRESHOLD_BREACH ΓÇö Signal 'signal_tool_wear_evidence' breached ABOVE threshold 65: 63.6 -> 76.8 (edge-triggered; was within bound...
+DECISION : [PENDING] rule=dtr_tool_inspection obs=13
+           Q: Tool integrity phase changed to WORN_OUT for case/tool milling-case-13 (PHASE_TRANSITION). Should the insert be inspected or replaced?
+DECISION : [PENDING] rule=dtr_wear_escalation obs=11
+           Q: Wear evidence breached a critical bound for case/tool milling-case-13 (SIGNAL_THRESHOLD_BREACH). Should machining be stopped?
+------------------------------------------------------------------------------
+RUN 14
+evidence : last fired window reason=spectral_shift_evidence k=3/4
+candidate: [PENDING] (MEDIUM) spectral_shift_evidence
+           "Spectral shift during run 14: channel AE_table HF energy-proxy rose 1.878├ù baseline across 8 windows."
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Wear evidence window during runs 12-14: 3/4 channels ratio 1.6699, worst vib_table 1.7682."
+confirmed: 15 total
+signal   : signal_tool_wear_evidence = 90.0 (╬öprev=13.2)
+signal   : signal_process_stability = 78.4 (╬öprev=0.0)
+integrity: 30.5 | phase=worn_out | direction=DETERIORATING
+------------------------------------------------------------------------------
+RUN 15
+evidence : last fired window reason=transient_burst_evidence k=2/4
+candidate: [PENDING] (HIGH) transient_burst_evidence
+           "Transient burst during run 15: channel AE_spindle exceeded baseline in 10 windows (max excursion 1.9694, burst density 0.2)."
+candidate: [PENDING] (MEDIUM) spectral_shift_evidence
+           "Spectral shift during run 15: channel vib_table HF energy-proxy rose 3.3051├ù baseline across 10 windows."
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Wear evidence window during runs 13-15: 2/4 channels ratio 1.4599, worst AE_table 1.6224."
+confirmed: 18 total
+signal   : signal_tool_wear_evidence = 100.0 (╬öprev=10.0)
+signal   : signal_process_stability = 78.4 (╬öprev=0.0)
+integrity: 23.5 | phase=worn_out | direction=SLIGHTLY_DETERIORATING
+
+==============================================================================
+CASE 14 ΓÇö 10 runs (system milling-case-14)
+==============================================================================
+------------------------------------------------------------------------------
+RUN 6
+integrity: 95.0 | phase=insufficient_data | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 8
+integrity: 77.3 | phase=insufficient_data | direction=DETERIORATING
+CHANGE   : [WARNING] SIGNAL_THRESHOLD_BREACH ΓÇö Signal 'signal_tool_wear_evidence' breached ABOVE threshold 25: 7.2 -> 32.4 (edge-triggered; was within bounds...
+DECISION : [PENDING] rule=dtr_wear_escalation obs=4
+           Q: Wear evidence breached a critical bound for case/tool milling-case-14 (SIGNAL_THRESHOLD_BREACH). Should machining be stopped?
+------------------------------------------------------------------------------
+RUN 9
+integrity: 59.7 | phase=serviceable | direction=DETERIORATING
+------------------------------------------------------------------------------
+RUN 10
+integrity: 50.4 | phase=serviceable | direction=DETERIORATING
+CHANGE   : [CRITICAL] SIGNAL_THRESHOLD_BREACH ΓÇö Signal 'signal_tool_wear_evidence' breached ABOVE threshold 65: 57.6 -> 70.8 (edge-triggered; was within bound...
+DECISION : [PENDING] rule=dtr_wear_escalation obs=9
+           Q: Wear evidence breached a critical bound for case/tool milling-case-14 (SIGNAL_THRESHOLD_BREACH). Should machining be stopped?
+
+==============================================================================
+CASE 2 ΓÇö 14 runs (system milling-case-02)
+==============================================================================
+------------------------------------------------------------------------------
+RUN 10
+integrity: 95.8 | phase=insufficient_data | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 11
+integrity: 91.6 | phase=insufficient_data | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 12
+integrity: 82.4 | phase=insufficient_data | direction=DETERIORATING
+CHANGE   : [WARNING] SIGNAL_THRESHOLD_BREACH ΓÇö Signal 'signal_tool_wear_evidence' breached ABOVE threshold 25: 12 -> 25.2 (edge-triggered; was within bounds ...
+DECISION : [PENDING] rule=dtr_wear_escalation obs=4
+           Q: Wear evidence breached a critical bound for case/tool milling-case-02 (SIGNAL_THRESHOLD_BREACH). Should machining be stopped?
+------------------------------------------------------------------------------
+RUN 13
+integrity: 78.2 | phase=serviceable | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 14
+integrity: 68.9 | phase=serviceable | direction=DETERIORATING
+
+==============================================================================
+CASE 6 ΓÇö 1 runs (system milling-case-06)
+==============================================================================
+
+==============================================================================
+POST-HOC SUMMARY (ground truth used HERE only)
+==============================================================================
+case 13 | 1st adverse r6 | 1st CHANGE r9 | 1st DECISION r9 | wear-at-decision: VB=0.56mm @run 9
+case 14 | 1st adverse r6 | 1st CHANGE r8 | 1st DECISION r8 | wear-at-decision: VB=0.60mm @run 8
+case  2 | 1st adverse r10 | 1st CHANGE r12 | 1st DECISION r12 | wear-at-decision: VB=0.43mm @run 12
+case  6 | 1st adverse r- | 1st CHANGE r- | 1st DECISION r- | wear-at-decision: n/a
+
+Wear information used only post-hoc: YES

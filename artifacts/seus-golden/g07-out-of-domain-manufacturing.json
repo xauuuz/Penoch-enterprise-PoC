@@ -1,0 +1,238 @@
+{
+  "source": "ORIGINAL D:\\ORSYN (read-only)",
+  "covers": "OUT-OF-DOMAIN CONTROL: a faithful description of the Milling case-14 decision. Records what UNMODIFIED market SEUS does with manufacturing input.",
+  "prompt": "Should we replace the milling tool insert on machine case 14? Sensor evidence shows persistent acoustic-emission bursts and rising high-frequency energy across 9 machining runs; wear evidence index 70.8 of 100, tool integrity 50.4, phase serviceable, direction deteriorating, one CRITICAL threshold breach.",
+  "expected": {
+    "engineVersion": "SEUS v1.1",
+    "subject": "Should we replace the milling tool insert on machine case 14",
+    "subjectType": "opportunity",
+    "reportDomain": "generic_business",
+    "decisionType": "general",
+    "decisionTypeLabel": "General Decision",
+    "promptIntent": {
+      "intent": "business_decision",
+      "decisionObject": "runs; wear evidence index 70",
+      "involvesCapital": false
+    },
+    "evidenceSourceCount": 0,
+    "scores": [
+      {
+        "id": "opportunity_window",
+        "name": "Opportunity Window",
+        "module": "opportunity",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 39,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "trend_longevity",
+        "name": "Trend Longevity",
+        "module": "opportunity",
+        "weight": 0.25,
+        "isAdverse": false,
+        "value": 38,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "saturation_index",
+        "name": "Market Openness",
+        "module": "opportunity",
+        "weight": 0.2,
+        "isAdverse": false,
+        "value": 43,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "competitive_density",
+        "name": "Competitive White Space",
+        "module": "opportunity",
+        "weight": 0.15,
+        "isAdverse": false,
+        "value": 41,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "positioning_advantage",
+        "name": "Positioning Advantage",
+        "module": "opportunity",
+        "weight": 0.1,
+        "isAdverse": false,
+        "value": 36,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "fragility_exposure",
+        "name": "Structural Stability",
+        "module": "risk",
+        "weight": 0.25,
+        "isAdverse": true,
+        "value": 43,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "platform_dependency",
+        "name": "Platform Independence",
+        "module": "risk",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 44,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "revenue_concentration_risk",
+        "name": "Revenue Diversification",
+        "module": "risk",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 35,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "supplier_dependency",
+        "name": "Supply Chain Resilience",
+        "module": "risk",
+        "weight": 0.15,
+        "isAdverse": true,
+        "value": 45,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "market_concentration_risk",
+        "name": "Market Diversification",
+        "module": "risk",
+        "weight": 0.1,
+        "isAdverse": true,
+        "value": 42,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "operational_complexity",
+        "name": "Operational Simplicity",
+        "module": "risk",
+        "weight": 0.1,
+        "isAdverse": true,
+        "value": 46,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "differentiation_strength",
+        "name": "Differentiation Strength",
+        "module": "positioning",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 34,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "competitive_moat",
+        "name": "Competitive Moat",
+        "module": "positioning",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 41,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "barrier_strength",
+        "name": "Barrier Strength",
+        "module": "positioning",
+        "weight": 0.2,
+        "isAdverse": false,
+        "value": 41,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "execution_difficulty",
+        "name": "Execution Feasibility",
+        "module": "positioning",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 37,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      }
+    ],
+    "moduleResults": {
+      "opportunity": {
+        "id": "opportunity",
+        "name": "Opportunity Intelligence",
+        "rawScore": 39.55,
+        "adjustedScore": 39.55,
+        "moduleWeight": 0.35,
+        "contribution": 13.842499999999998
+      },
+      "risk": {
+        "id": "risk",
+        "name": "Risk Intelligence",
+        "rawScore": 42.1,
+        "adjustedScore": 42.1,
+        "moduleWeight": 0.4,
+        "contribution": 16.84
+      },
+      "positioning": {
+        "id": "positioning",
+        "name": "Positioning Intelligence",
+        "rawScore": 38.1,
+        "adjustedScore": 38.1,
+        "moduleWeight": 0.25,
+        "contribution": 9.525
+      }
+    },
+    "overallScore": 40,
+    "verdict": "High Risk",
+    "verdictDriver": "Risk 42 is the constraint (opportunity 40).",
+    "activeOverrides": [],
+    "confidence": {
+      "score": 39,
+      "band": "Low",
+      "analysis": {
+        "score": 45,
+        "label": "Reasonable"
+      },
+      "evidence": {
+        "score": 2,
+        "label": "Exploratory"
+      },
+      "polarization": {
+        "spread": 4,
+        "label": "Low Polarization"
+      },
+      "drivers": {
+        "positive": [],
+        "negative": [
+          "No customer or revenue validation",
+          "No pricing validation",
+          "Limited external evidence",
+          "No market validation yet"
+        ]
+      },
+      "improve": [
+        "Add real customer or revenue numbers (e.g. \"40 paying customers\", \"$8k MRR\").",
+        "State your pricing model and price point (e.g. \"$49 per seat / month\").",
+        "Attach sources from your Research Vault, or name direct competitors / your market size so SEUS can ground the read in external data.",
+        "Gather demand proof — a waitlist, pre-orders, pilots, or LOIs — and include the numbers."
+      ]
+    },
+    "evidenceAttribution": {
+      "base": 2,
+      "attachedContribution": 0,
+      "attachedCount": 0,
+      "final": 2
+    }
+  }
+}

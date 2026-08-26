@@ -1,0 +1,96 @@
+{
+  "source": "ORIGINAL D:\\ORSYN (read-only) — engine-level",
+  "covers": "Analysis Confidence + Evidence Confidence formulas at their boundaries",
+  "expected": {
+    "analysis": [
+      {
+        "input": {
+          "contextRichness": 0,
+          "signalCoverage": 0
+        },
+        "out": {
+          "score": 20,
+          "label": "Thin"
+        }
+      },
+      {
+        "input": {
+          "contextRichness": 50,
+          "signalCoverage": 30
+        },
+        "out": {
+          "score": 53,
+          "label": "Reasonable"
+        }
+      },
+      {
+        "input": {
+          "contextRichness": 100,
+          "signalCoverage": 100
+        },
+        "out": {
+          "score": 95,
+          "label": "Well-formed"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "input": {
+          "externalCount": 0,
+          "userCount": 0,
+          "marketValidationCount": 0
+        },
+        "out": {
+          "score": 2,
+          "label": "Exploratory"
+        }
+      },
+      {
+        "input": {
+          "externalCount": 0,
+          "userCount": 5,
+          "marketValidationCount": 0
+        },
+        "out": {
+          "score": 15,
+          "label": "Exploratory"
+        }
+      },
+      {
+        "input": {
+          "externalCount": 3,
+          "userCount": 0,
+          "marketValidationCount": 1
+        },
+        "out": {
+          "score": 54,
+          "label": "Partially Validated"
+        }
+      },
+      {
+        "input": {
+          "externalCount": 3,
+          "userCount": 0,
+          "marketValidationCount": 2
+        },
+        "out": {
+          "score": 66,
+          "label": "Well Validated"
+        }
+      },
+      {
+        "input": {
+          "externalCount": 0,
+          "userCount": 0,
+          "marketValidationCount": 0,
+          "attachedCount": 2
+        },
+        "out": {
+          "score": 18,
+          "label": "Exploratory"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+
+==============================================================================
+PENOCH MILLING DEMO — NASA Milling / Tool Wear
+==============================================================================
+data        : DATA_TEST2/mill.mat (167 runs, 16 tools/cases)
+channels    : smcAC, smcDC, vib_table, vib_spindle, AE_table, AE_spindle
+selection   : condition corners {case 2, 16} + steep-wear corner {case 13} + longest life {case 11}
+confirmation: AUTO-CONFIRMED FOR DEMONSTRATION (simulated human review)
+leakage     : state after run N uses runs <= N only; VB labels post-hoc only
+
+==============================================================================
+CASE 13 — 15 runs (system milling-case-13)
+==============================================================================
+------------------------------------------------------------------------------
+RUN 4
+evidence : no fired windows yet
+confirmed: 0 total
+signal   : signal_tool_wear_evidence = 0 (Δprev=null)
+signal   : signal_process_stability = 100 (Δprev=null)
+integrity: 100.0 | phase=insufficient_data | direction=UNKNOWN
+------------------------------------------------------------------------------
+RUN 5
+evidence : no fired windows yet
+confirmed: 0 total
+signal   : signal_tool_wear_evidence = 0 (Δprev=0)
+signal   : signal_process_stability = 100 (Δprev=0)
+integrity: 100.0 | phase=insufficient_data | direction=STABLE
+------------------------------------------------------------------------------
+RUN 6
+evidence : last fired window k=3/4 medianRatio=1.2915
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Persistent wear evidence across 3/4 dynamic channels during runs 4-6 (median ratio 1.2915, worst vib_table 1.5503)."
+confirmed: 1 total
+signal   : signal_tool_wear_evidence = 6 (Δprev=6)
+signal   : signal_process_stability = 100 (Δprev=0)
+integrity: 95.8 | phase=insufficient_data | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 7
+evidence : last fired window k=3/4 medianRatio=1.2915
+confirmed: 1 total
+signal   : signal_tool_wear_evidence = 6 (Δprev=0)
+signal   : signal_process_stability = 100 (Δprev=0)
+integrity: 95.8 | phase=insufficient_data | direction=STABLE
+------------------------------------------------------------------------------
+RUN 8
+evidence : last fired window k=3/4 medianRatio=1.5561
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Persistent wear evidence across 3/4 dynamic channels during runs 6-8 (median ratio 1.5561, worst vib_table 1.5742)."
+confirmed: 2 total
+signal   : signal_tool_wear_evidence = 12 (Δprev=6)
+signal   : signal_process_stability = 100 (Δprev=0)
+integrity: 91.6 | phase=insufficient_data | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 9
+evidence : last fired window k=3/4 medianRatio=1.5561
+confirmed: 2 total
+signal   : signal_tool_wear_evidence = 12 (Δprev=0)
+signal   : signal_process_stability = 100 (Δprev=0)
+integrity: 91.6 | phase=insufficient_data | direction=STABLE
+------------------------------------------------------------------------------
+RUN 10
+evidence : last fired window k=3/4 medianRatio=1.5338
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Persistent wear evidence across 3/4 dynamic channels during runs 8-10 (median ratio 1.5338, worst vib_table 2.0331)."
+candidate: [PENDING] (MEDIUM) process_instability
+           "Process instability during run 10: table and spindle vibration ratios diverged by 1.1334 (table 2.0331, spindle 0.8997)."
+confirmed: 4 total
+signal   : signal_tool_wear_evidence = 18 (Δprev=6)
+signal   : signal_process_stability = 89.2 (Δprev=-10.8)
+integrity: 84.2 | phase=insufficient_data | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 11
+evidence : last fired window k=3/4 medianRatio=1.5338
+candidate: [PENDING] (MEDIUM) process_instability
+           "Process instability during run 11: table and spindle vibration ratios diverged by 0.9655 (table 1.8718, spindle 0.9063)."
+confirmed: 5 total
+signal   : signal_tool_wear_evidence = 18 (Δprev=0)
+signal   : signal_process_stability = 78.4 (Δprev=-10.8)
+integrity: 80.9 | phase=serviceable | direction=STABLE
+------------------------------------------------------------------------------
+RUN 12
+evidence : last fired window k=3/4 medianRatio=1.6837
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Persistent wear evidence across 3/4 dynamic channels during runs 10-12 (median ratio 1.6837, worst AE_spindle 1.7826)."
+confirmed: 6 total
+signal   : signal_tool_wear_evidence = 24 (Δprev=6)
+signal   : signal_process_stability = 78.4 (Δprev=0)
+integrity: 76.7 | phase=serviceable | direction=SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+RUN 13
+evidence : last fired window k=3/4 medianRatio=1.6837
+confirmed: 6 total
+signal   : signal_tool_wear_evidence = 24 (Δprev=0)
+signal   : signal_process_stability = 78.4 (Δprev=0)
+integrity: 76.7 | phase=serviceable | direction=STABLE
+------------------------------------------------------------------------------
+RUN 14
+evidence : last fired window k=3/4 medianRatio=1.6443
+candidate: [PENDING] (MEDIUM) wear_coherent_drift
+           "Persistent wear evidence across 3/4 dynamic channels during runs 12-14 (median ratio 1.6443, worst AE_table 1.7404)."
+candidate: [PENDING] (MEDIUM) efficiency_drift
+           "Efficiency drift during run 14: DC-current ratio 2.2823 vs vibration ratio 0.9011 while both elevated (gap 0.638)."
+confirmed: 8 total
+signal   : signal_tool_wear_evidence = 33.6 (Δprev=9.6)
+signal   : signal_process_stability = 72.4 (Δprev=-6)
+integrity: 68.2 | phase=serviceable | direction=SLIGHTLY_DETERIORATING
+CHANGE   : [WARNING] SIGNAL_THRESHOLD_BREACH — Signal 'signal_tool_wear_evidence' breached ABOVE threshold 25: 24 -> 33.6 (edge-triggered; was within bounds ...
+DECISION : [PENDING] rule=dtr_wear_escalation obs=6 refs=6
+           Q: Wear evidence breached a critical bound for case/tool milling-case-13 (SIGNAL_THRESHOLD_BREACH). Should machining be stopped?
+------------------------------------------------------------------------------
+RUN 15
+evidence : last fired window k=3/4 medianRatio=1.6443
+confirmed: 8 total
+signal   : signal_tool_wear_evidence = 33.6 (Δprev=0)
+signal   : signal_process_stability = 72.4 (Δprev=0)
+integrity: 68.2 | phase=serviceable | direction=STABLE
+
+==============================================================================
+CASE 2 — 14 runs (system milling-case-02)
+==============================================================================
+
+==============================================================================
+CASE 16 — 6 runs (system milling-case-16)
+==============================================================================
+
+==============================================================================
+CASE 11 — 23 runs (system milling-case-11)
+==============================================================================
+------------------------------------------------------------------------------
+RUN 23
+integrity: 95.8 | phase=insufficient_data | direction=SLIGHTLY_DETERIORATING
+
+==============================================================================
+POST-HOC SUMMARY (ground truth used HERE only)
+==============================================================================
+case 13 | 1st cand r6 | 1st adverse r6 | 1st change r14 | 1st decision r14 | wear-at-1st-decision: VB=1.30mm @run 14
+case  2 | 1st cand r- | 1st adverse r- | 1st change r- | 1st decision r- | wear-at-1st-decision: n/a
+case 16 | 1st cand r- | 1st adverse r- | 1st change r- | 1st decision r- | wear-at-1st-decision: n/a
+case 11 | 1st cand r23 | 1st adverse r23 | 1st change r- | 1st decision r- | wear-at-1st-decision: n/a
+
+Wear information used only post-hoc: YES

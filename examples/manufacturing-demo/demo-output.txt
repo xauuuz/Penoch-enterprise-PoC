@@ -1,0 +1,287 @@
+
+==============================================================================
+PENOCH MANUFACTURING DEMO — NASA C-MAPSS
+==============================================================================
+subset      : FD001 (ONE operating condition, ONE fault mode — verified)
+data        : DATA_TEST/train_FD001.txt (20631 rows parsed)
+engines     : 100 run-to-failure train trajectories
+selection   : lifetime quartiles -> shortest=u39 p25=u63 MEDIAN=u26 p75=u75 longest=u69
+confirmation: AUTO-CONFIRMED FOR DEMONSTRATION (simulated human review)
+leakage     : each checkpoint N uses only cycles <= N; test/RUL unread
+
+==============================================================================
+ENGINE u26 — lifecycle 199 cycles (system cmapss-fd001-u026)
+==============================================================================
+------------------------------------------------------------------------------
+CYCLE 35  (evidence windows evaluated: 1)
+evidence : latest window k=0/12 medZ=-0.0951 -> no event (coherence 0/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=null)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: UNKNOWN (policy WORST_CASE_WINS_V1, prev=none)
+------------------------------------------------------------------------------
+CYCLE 45  (evidence windows evaluated: 2)
+evidence : latest window k=1/12 medZ=-0.0552 -> no event (coherence 1/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_1)
+------------------------------------------------------------------------------
+CYCLE 55  (evidence windows evaluated: 3)
+evidence : latest window k=1/12 medZ=0.3564 -> no event (coherence 1/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_2)
+------------------------------------------------------------------------------
+CYCLE 65  (evidence windows evaluated: 4)
+evidence : latest window k=1/12 medZ=0.155 -> no event (coherence 1/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_3)
+------------------------------------------------------------------------------
+CYCLE 75  (evidence windows evaluated: 5)
+evidence : latest window k=1/12 medZ=0.2875 -> no event (coherence 1/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_4)
+------------------------------------------------------------------------------
+CYCLE 85  (evidence windows evaluated: 6)
+evidence : latest window k=1/12 medZ=0.4036 -> no event (coherence 1/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_5)
+------------------------------------------------------------------------------
+CYCLE 95  (evidence windows evaluated: 7)
+evidence : latest window k=3/12 medZ=0.4599 -> no event (coherence 3/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_6)
+------------------------------------------------------------------------------
+CYCLE 105  (evidence windows evaluated: 8)
+evidence : latest window k=1/12 medZ=0.3767 -> no event (coherence 1/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_7)
+------------------------------------------------------------------------------
+CYCLE 115  (evidence windows evaluated: 9)
+evidence : latest window k=2/12 medZ=0.4942 -> no event (coherence 2/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_8)
+------------------------------------------------------------------------------
+CYCLE 125  (evidence windows evaluated: 10)
+evidence : latest window k=4/12 medZ=0.6858 -> no event (coherence 4/12 < 7)
+candidate: (none new this checkpoint)
+confirmed: 0 total (simulated human review)
+signal   : signal_degradation_index = 0 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 100.00 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_9)
+------------------------------------------------------------------------------
+CYCLE 135  (evidence windows evaluated: 11)
+evidence : latest window k=7/12 medZ=0.7842 -> FIRED (drift tier)
+candidate: [PENDING] cand_u026_c0135_D (LOW)
+           "Persistent deterioration detected across 7/12 baseline-referenced cohort sensors (median z=0.78; worst s11 z=1.45) during cycles 121-135: persistent cohort drift."
+           provenance: rule=mfg-evidence-rules-v1 worst=s11 z=1.4465 k=7/12
+confirmed: 1 total (simulated human review)
+signal   : signal_degradation_index = 2.4 (baseline 0, Δprev=2.4)
+metric   : metric_structural_health = 97.60 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (1/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_10)
+------------------------------------------------------------------------------
+CYCLE 145  (evidence windows evaluated: 12)
+evidence : latest window k=7/12 medZ=0.7929 -> no event (cooldown (10 < 15))
+candidate: (none new this checkpoint)
+confirmed: 1 total (simulated human review)
+signal   : signal_degradation_index = 2.4 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 97.60 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (1/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_11)
+------------------------------------------------------------------------------
+CYCLE 155  (evidence windows evaluated: 13)
+evidence : latest window k=10/12 medZ=1.3196 -> FIRED (drift tier)
+candidate: [PENDING] cand_u026_c0155_D (MEDIUM)
+           "Persistent deterioration detected across 10/12 baseline-referenced cohort sensors (median z=1.32; worst s11 z=2.41) during cycles 141-155: persistent cohort drift."
+           provenance: rule=mfg-evidence-rules-v1 worst=s11 z=2.4073 k=10/12
+confirmed: 2 total (simulated human review)
+signal   : signal_degradation_index = 7.2 (baseline 0, Δprev=4.8)
+metric   : metric_structural_health = 92.80 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (2/5 confirmed observations)
+direction: SLIGHTLY_DETERIORATING (policy WORST_CASE_WINS_V1, prev=snapshot_12)
+           metric:metric_structural_health 97.6->92.8 => SLIGHTLY_DETERIORATING
+           signal:signal_degradation_index 2.4->7.2 => SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+CYCLE 165  (evidence windows evaluated: 14)
+evidence : latest window k=10/12 medZ=1.577 -> no event (cooldown (10 < 15))
+candidate: (none new this checkpoint)
+confirmed: 2 total (simulated human review)
+signal   : signal_degradation_index = 7.2 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 92.80 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (2/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_13)
+------------------------------------------------------------------------------
+CYCLE 175  (evidence windows evaluated: 15)
+evidence : latest window k=10/12 medZ=1.9917 -> FIRED (drift tier)
+candidate: [PENDING] cand_u026_c0175_D (HIGH)
+           "Persistent deterioration detected across 10/12 baseline-referenced cohort sensors (median z=1.99; worst s11 z=3.29) during cycles 161-175: persistent cohort drift."
+           provenance: rule=mfg-evidence-rules-v1 worst=s11 z=3.2898 k=10/12
+confirmed: 3 total (simulated human review)
+signal   : signal_degradation_index = 15.2 (baseline 0, Δprev=8)
+metric   : metric_structural_health = 84.80 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (3/5 confirmed observations)
+direction: SLIGHTLY_DETERIORATING (policy WORST_CASE_WINS_V1, prev=snapshot_14)
+           metric:metric_structural_health 92.8->84.8 => SLIGHTLY_DETERIORATING
+           signal:signal_degradation_index 7.2->15.2 => SLIGHTLY_DETERIORATING
+------------------------------------------------------------------------------
+CYCLE 185  (evidence windows evaluated: 16)
+evidence : latest window k=10/12 medZ=2.5231 -> no event (cooldown (10 < 15))
+candidate: (none new this checkpoint)
+confirmed: 3 total (simulated human review)
+signal   : signal_degradation_index = 15.2 (baseline 0, Δprev=0)
+metric   : metric_structural_health = 84.80 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (3/5 confirmed observations)
+direction: STABLE (policy WORST_CASE_WINS_V1, prev=snapshot_15)
+------------------------------------------------------------------------------
+CYCLE 195  (evidence windows evaluated: 17)
+evidence : latest window k=11/12 medZ=3.1189 -> FIRED (acceleration tier)
+candidate: [PENDING] cand_u026_c0195_A (HIGH)
+           "Persistent deterioration detected across 11/12 baseline-referenced cohort sensors (median z=3.12; worst s11 z=5.03) during cycles 181-195: strong cohort acceleration (median z >= 2.0)."
+           provenance: rule=mfg-evidence-rules-v1 worst=s11 z=5.0263 k=11/12
+confirmed: 4 total (simulated human review)
+signal   : signal_degradation_index = 33.2 (baseline 0, Δprev=18)
+metric   : metric_structural_health = 66.80 (inverse-weighted health)
+phase    : insufficient_data — INSUFFICIENT_DATA: minimum-evidence gate not reached (4/5 confirmed observations)
+direction: DETERIORATING (policy WORST_CASE_WINS_V1, prev=snapshot_16)
+           metric:metric_structural_health 84.8->66.8 => DETERIORATING
+           signal:signal_degradation_index 15.2->33.2 => DETERIORATING
+
+==============================================================================
+ENGINE u39 — lifecycle 128 cycles (system cmapss-fd001-u039)
+==============================================================================
+cycle  35 | deg=    0 health=100 | phase=insufficient_data | dir=UNKNOWN                | obs=0
+cycle  45 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  55 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  65 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  75 | deg=  2.4 health= 98 | phase=insufficient_data | dir=STABLE                 | obs=1
+cycle  85 | deg=  2.4 health= 98 | phase=insufficient_data | dir=STABLE                 | obs=1
+cycle  95 | deg= 10.4 health= 90 | phase=insufficient_data | dir=SLIGHTLY_DETERIORATING | obs=2
+cycle 105 | deg= 10.4 health= 90 | phase=insufficient_data | dir=STABLE                 | obs=2
+cycle 115 | deg= 28.4 health= 72 | phase=insufficient_data | dir=DETERIORATING          | obs=3
+cycle 125 | deg= 28.4 health= 72 | phase=insufficient_data | dir=STABLE                 | obs=3
+
+==============================================================================
+ENGINE u69 — lifecycle 362 cycles (system cmapss-fd001-u069)
+==============================================================================
+cycle  35 | deg=    0 health=100 | phase=insufficient_data | dir=UNKNOWN                | obs=0
+cycle  45 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  55 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  65 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  75 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  85 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  95 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 105 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 115 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 125 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 135 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 145 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 155 | deg=  2.4 health= 98 | phase=insufficient_data | dir=STABLE                 | obs=1
+cycle 165 | deg=  2.4 health= 98 | phase=insufficient_data | dir=STABLE                 | obs=1
+cycle 175 | deg=  4.8 health= 95 | phase=insufficient_data | dir=STABLE                 | obs=2
+cycle 185 | deg=  4.8 health= 95 | phase=insufficient_data | dir=STABLE                 | obs=2
+cycle 195 | deg=  7.2 health= 93 | phase=insufficient_data | dir=STABLE                 | obs=3
+cycle 205 | deg=  7.2 health= 93 | phase=insufficient_data | dir=STABLE                 | obs=3
+cycle 215 | deg= 15.2 health= 85 | phase=insufficient_data | dir=SLIGHTLY_DETERIORATING | obs=4
+cycle 225 | deg= 15.2 health= 85 | phase=insufficient_data | dir=STABLE                 | obs=4
+cycle 235 | deg= 23.2 health= 77 | phase=watch             | dir=SLIGHTLY_DETERIORATING | obs=5
+cycle 245 | deg= 23.2 health= 77 | phase=watch             | dir=STABLE                 | obs=5
+cycle 255 | deg= 41.2 health= 59 | phase=watch             | dir=DETERIORATING          | obs=6
+cycle 265 | deg= 41.2 health= 59 | phase=watch             | dir=STABLE                 | obs=6
+cycle 275 | deg= 59.2 health= 41 | phase=degraded          | dir=DETERIORATING          | obs=7
+cycle 285 | deg= 59.2 health= 41 | phase=degraded          | dir=STABLE                 | obs=7
+cycle 295 | deg= 77.2 health= 23 | phase=degraded          | dir=DETERIORATING          | obs=8
+cycle 305 | deg= 77.2 health= 23 | phase=degraded          | dir=STABLE                 | obs=8
+cycle 315 | deg= 95.2 health=  5 | phase=degraded          | dir=DETERIORATING          | obs=9
+cycle 325 | deg= 95.2 health=  5 | phase=degraded          | dir=STABLE                 | obs=9
+cycle 335 | deg=  100 health=  0 | phase=degraded          | dir=SLIGHTLY_DETERIORATING | obs=10
+cycle 345 | deg=  100 health=  0 | phase=degraded          | dir=STABLE                 | obs=10
+cycle 355 | deg=  100 health=  0 | phase=degraded          | dir=STABLE                 | obs=11
+
+==============================================================================
+ENGINE u63 — lifecycle 174 cycles (system cmapss-fd001-u063)
+==============================================================================
+cycle  35 | deg=    0 health=100 | phase=insufficient_data | dir=UNKNOWN                | obs=0
+cycle  45 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  55 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  65 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  75 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  85 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  95 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 105 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 115 | deg=  2.4 health= 98 | phase=insufficient_data | dir=STABLE                 | obs=1
+cycle 125 | deg=  2.4 health= 98 | phase=insufficient_data | dir=STABLE                 | obs=1
+cycle 135 | deg=  7.2 health= 93 | phase=insufficient_data | dir=SLIGHTLY_DETERIORATING | obs=2
+cycle 145 | deg=  7.2 health= 93 | phase=insufficient_data | dir=STABLE                 | obs=2
+cycle 155 | deg= 25.2 health= 75 | phase=insufficient_data | dir=DETERIORATING          | obs=3
+cycle 165 | deg= 25.2 health= 75 | phase=insufficient_data | dir=STABLE                 | obs=3
+
+==============================================================================
+ENGINE u75 — lifecycle 229 cycles (system cmapss-fd001-u075)
+==============================================================================
+cycle  35 | deg=    0 health=100 | phase=insufficient_data | dir=UNKNOWN                | obs=0
+cycle  45 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  55 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  65 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  75 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  85 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle  95 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 105 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 115 | deg=    0 health=100 | phase=insufficient_data | dir=STABLE                 | obs=0
+cycle 125 | deg=  2.4 health= 98 | phase=insufficient_data | dir=STABLE                 | obs=1
+cycle 135 | deg=  2.4 health= 98 | phase=insufficient_data | dir=STABLE                 | obs=1
+cycle 145 | deg=  4.8 health= 95 | phase=insufficient_data | dir=STABLE                 | obs=2
+cycle 155 | deg=  4.8 health= 95 | phase=insufficient_data | dir=STABLE                 | obs=2
+cycle 165 | deg=  9.6 health= 90 | phase=insufficient_data | dir=SLIGHTLY_DETERIORATING | obs=3
+cycle 175 | deg=  9.6 health= 90 | phase=insufficient_data | dir=STABLE                 | obs=3
+cycle 185 | deg= 27.6 health= 72 | phase=insufficient_data | dir=DETERIORATING          | obs=4
+cycle 195 | deg= 27.6 health= 72 | phase=insufficient_data | dir=STABLE                 | obs=4
+cycle 205 | deg= 45.6 health= 54 | phase=degraded          | dir=DETERIORATING          | obs=5
+cycle 215 | deg= 45.6 health= 54 | phase=degraded          | dir=STABLE                 | obs=5
+cycle 225 | deg= 63.6 health= 36 | phase=degraded          | dir=DETERIORATING          | obs=6
+
+==============================================================================
+FLEET SUMMARY — quartile representatives (post-hoc failure info marked)
+==============================================================================
+engine | life | 1st candidate | 1st adverse dir | 1st classified phase | 1st material change | 1st decision | lead to failure
+u39   | 128  | 75            | 95              | -                    | -                   | -            | 33
+u63   | 174  | 115           | 135             | -                    | -                   | -            | 39
+u26   | 199  | 135           | 155             | -                    | -                   | -            | 44
+u75   | 229  | 125           | 165             | 205                  | 225                 | 225          | 64
+u69   | 362  | 155           | 215             | 235                  | 275                 | 275          | 147
+
+KNOWN FAILURE / RUL INFORMATION: used only post-hoc: YES
+(failure cycle of a train engine = its final recorded cycle; RUL/test files never opened)

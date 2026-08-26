@@ -1,0 +1,235 @@
+{
+  "source": "ORIGINAL D:\\ORSYN (read-only)",
+  "covers": "high-evidence path, Analysis + Evidence Confidence upper range",
+  "prompt": "B2B SaaS for dental clinics. 120 paying clinics, 48000 USD MRR growing 9% month over month, 1.2M USD seed raised, team of 7, founders spent 10 years building practice-management software. Pricing 399 USD per clinic per month. Acquisition via partnerships with dental suppliers and outbound.",
+  "expected": {
+    "engineVersion": "SEUS v1.1",
+    "subject": "B2B SaaS for dental clinics",
+    "subjectType": "market_opportunity",
+    "reportDomain": "saas",
+    "decisionType": "partnership",
+    "decisionTypeLabel": "Partnership Decision",
+    "promptIntent": {
+      "intent": "unclear",
+      "involvesCapital": false
+    },
+    "evidenceSourceCount": 0,
+    "scores": [
+      {
+        "id": "opportunity_window",
+        "name": "Opportunity Window",
+        "module": "opportunity",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 63,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "trend_longevity",
+        "name": "Trend Longevity",
+        "module": "opportunity",
+        "weight": 0.25,
+        "isAdverse": false,
+        "value": 58,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "saturation_index",
+        "name": "Market Openness",
+        "module": "opportunity",
+        "weight": 0.2,
+        "isAdverse": false,
+        "value": 53,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "competitive_density",
+        "name": "Competitive White Space",
+        "module": "opportunity",
+        "weight": 0.15,
+        "isAdverse": false,
+        "value": 59,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "positioning_advantage",
+        "name": "Positioning Advantage",
+        "module": "opportunity",
+        "weight": 0.1,
+        "isAdverse": false,
+        "value": 71,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "fragility_exposure",
+        "name": "Structural Stability",
+        "module": "risk",
+        "weight": 0.25,
+        "isAdverse": true,
+        "value": 55,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "platform_dependency",
+        "name": "Platform Independence",
+        "module": "risk",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 55,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "revenue_concentration_risk",
+        "name": "Revenue Diversification",
+        "module": "risk",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 63,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "supplier_dependency",
+        "name": "Supply Chain Resilience",
+        "module": "risk",
+        "weight": 0.15,
+        "isAdverse": true,
+        "value": 51,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "market_concentration_risk",
+        "name": "Market Diversification",
+        "module": "risk",
+        "weight": 0.1,
+        "isAdverse": true,
+        "value": 56,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "operational_complexity",
+        "name": "Operational Simplicity",
+        "module": "risk",
+        "weight": 0.1,
+        "isAdverse": true,
+        "value": 72,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "differentiation_strength",
+        "name": "Differentiation Strength",
+        "module": "positioning",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 60,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "competitive_moat",
+        "name": "Competitive Moat",
+        "module": "positioning",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 62,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "barrier_strength",
+        "name": "Barrier Strength",
+        "module": "positioning",
+        "weight": 0.2,
+        "isAdverse": false,
+        "value": 64,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "execution_difficulty",
+        "name": "Execution Feasibility",
+        "module": "positioning",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 83,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      }
+    ],
+    "moduleResults": {
+      "opportunity": {
+        "id": "opportunity",
+        "name": "Opportunity Intelligence",
+        "rawScore": 59.95,
+        "adjustedScore": 59.95,
+        "moduleWeight": 0.35,
+        "contribution": 20.982499999999998
+      },
+      "risk": {
+        "id": "risk",
+        "name": "Risk Intelligence",
+        "rawScore": 57.800000000000004,
+        "adjustedScore": 57.800000000000004,
+        "moduleWeight": 0.4,
+        "contribution": 23.120000000000005
+      },
+      "positioning": {
+        "id": "positioning",
+        "name": "Positioning Intelligence",
+        "rawScore": 66,
+        "adjustedScore": 66,
+        "moduleWeight": 0.25,
+        "contribution": 16.5
+      }
+    },
+    "overallScore": 61,
+    "verdict": "Opportunity With Caution",
+    "verdictDriver": "risk is weakest at 58/100.",
+    "activeOverrides": [],
+    "confidence": {
+      "score": 68,
+      "band": "Medium",
+      "analysis": {
+        "score": 69,
+        "label": "Well-formed"
+      },
+      "evidence": {
+        "score": 57,
+        "label": "Partially Validated"
+      },
+      "polarization": {
+        "spread": 8,
+        "label": "Low Polarization"
+      },
+      "drivers": {
+        "positive": [
+          "Market validation found (real traction signals)",
+          "Pricing defined",
+          "Founder background provided"
+        ],
+        "negative": [
+          "Limited external evidence"
+        ]
+      },
+      "improve": [
+        "Attach sources from your Research Vault, or name direct competitors / your market size so SEUS can ground the read in external data."
+      ]
+    },
+    "evidenceAttribution": {
+      "base": 57,
+      "attachedContribution": 0,
+      "attachedCount": 0,
+      "final": 57
+    }
+  }
+}

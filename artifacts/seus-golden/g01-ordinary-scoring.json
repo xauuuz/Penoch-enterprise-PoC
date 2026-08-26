@@ -1,0 +1,235 @@
+{
+  "source": "ORIGINAL D:\\ORSYN (read-only)",
+  "covers": "ordinary scoring path, dimension calculation, module aggregation, verdict",
+  "prompt": "A subscription coffee brand selling single-origin beans to UK offices. 40 paying customers, 6000 GBP MRR, founder is an ex-barista with 8 years in specialty coffee. Sourcing from one importer in Colombia. Pricing is 30 GBP per office per week.",
+  "expected": {
+    "engineVersion": "SEUS v1.1",
+    "subject": "subscription coffee brand selling single-origin beans to UK offices",
+    "subjectType": "opportunity",
+    "reportDomain": "startup",
+    "decisionType": "general",
+    "decisionTypeLabel": "General Decision",
+    "promptIntent": {
+      "intent": "unclear",
+      "involvesCapital": false
+    },
+    "evidenceSourceCount": 0,
+    "scores": [
+      {
+        "id": "opportunity_window",
+        "name": "Opportunity Window",
+        "module": "opportunity",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 57,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "trend_longevity",
+        "name": "Trend Longevity",
+        "module": "opportunity",
+        "weight": 0.25,
+        "isAdverse": false,
+        "value": 51,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "saturation_index",
+        "name": "Market Openness",
+        "module": "opportunity",
+        "weight": 0.2,
+        "isAdverse": false,
+        "value": 48,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "competitive_density",
+        "name": "Competitive White Space",
+        "module": "opportunity",
+        "weight": 0.15,
+        "isAdverse": false,
+        "value": 54,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "positioning_advantage",
+        "name": "Positioning Advantage",
+        "module": "opportunity",
+        "weight": 0.1,
+        "isAdverse": false,
+        "value": 67,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "fragility_exposure",
+        "name": "Structural Stability",
+        "module": "risk",
+        "weight": 0.25,
+        "isAdverse": true,
+        "value": 51,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "platform_dependency",
+        "name": "Platform Independence",
+        "module": "risk",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 51,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "revenue_concentration_risk",
+        "name": "Revenue Diversification",
+        "module": "risk",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 59,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "supplier_dependency",
+        "name": "Supply Chain Resilience",
+        "module": "risk",
+        "weight": 0.15,
+        "isAdverse": true,
+        "value": 48,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "market_concentration_risk",
+        "name": "Market Diversification",
+        "module": "risk",
+        "weight": 0.1,
+        "isAdverse": true,
+        "value": 51,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "operational_complexity",
+        "name": "Operational Simplicity",
+        "module": "risk",
+        "weight": 0.1,
+        "isAdverse": true,
+        "value": 69,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "differentiation_strength",
+        "name": "Differentiation Strength",
+        "module": "positioning",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 56,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "competitive_moat",
+        "name": "Competitive Moat",
+        "module": "positioning",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 58,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "barrier_strength",
+        "name": "Barrier Strength",
+        "module": "positioning",
+        "weight": 0.2,
+        "isAdverse": false,
+        "value": 61,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "execution_difficulty",
+        "name": "Execution Feasibility",
+        "module": "positioning",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 80,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      }
+    ],
+    "moduleResults": {
+      "opportunity": {
+        "id": "opportunity",
+        "name": "Opportunity Intelligence",
+        "rawScore": 54.25000000000001,
+        "adjustedScore": 54.25000000000001,
+        "moduleWeight": 0.35,
+        "contribution": 18.9875
+      },
+      "risk": {
+        "id": "risk",
+        "name": "Risk Intelligence",
+        "rawScore": 53.95,
+        "adjustedScore": 53.95,
+        "moduleWeight": 0.4,
+        "contribution": 21.580000000000002
+      },
+      "positioning": {
+        "id": "positioning",
+        "name": "Positioning Intelligence",
+        "rawScore": 62.400000000000006,
+        "adjustedScore": 62.400000000000006,
+        "moduleWeight": 0.25,
+        "contribution": 15.600000000000001
+      }
+    },
+    "overallScore": 56,
+    "verdict": "Opportunity With Caution",
+    "verdictDriver": "opportunity is weakest at 54/100.",
+    "activeOverrides": [],
+    "confidence": {
+      "score": 63,
+      "band": "Medium",
+      "analysis": {
+        "score": 62,
+        "label": "Reasonable"
+      },
+      "evidence": {
+        "score": 51,
+        "label": "Partially Validated"
+      },
+      "polarization": {
+        "spread": 8,
+        "label": "Low Polarization"
+      },
+      "drivers": {
+        "positive": [
+          "Market validation found (real traction signals)",
+          "Pricing defined",
+          "Founder background provided"
+        ],
+        "negative": [
+          "Limited external evidence"
+        ]
+      },
+      "improve": [
+        "Attach sources from your Research Vault, or name direct competitors / your market size so SEUS can ground the read in external data."
+      ]
+    },
+    "evidenceAttribution": {
+      "base": 51,
+      "attachedContribution": 0,
+      "attachedCount": 0,
+      "final": 51
+    }
+  }
+}

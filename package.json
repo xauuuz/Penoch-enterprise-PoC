@@ -1,0 +1,25 @@
+{
+  "name": "penoch-core-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PENOCH structural state intelligence engine - deterministic domain-neutral core (proof of concept)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "tsx examples/penoch-demo/demo.ts",
+    "demo:mfg": "tsx examples/manufacturing-demo/demo.ts",
+    "demo:m5": "tsx examples/milestone5-demo/demo.ts",
+    "profile:mfg": "tsx tools/profile-cmapss.ts",
+    "eval:mfg": "tsx tools/evaluate-manufacturing.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.1"
+  }
+}

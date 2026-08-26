@@ -1,0 +1,238 @@
+{
+  "source": "ORIGINAL D:\\ORSYN (read-only)",
+  "covers": "declining-demand language, low-score verdict path",
+  "prompt": "We want to launch a DVD rental kiosk business. Demand for physical DVD rental is in steep decline year after year and the category is shrinking fast. Single supplier, single platform.",
+  "expected": {
+    "engineVersion": "SEUS v1.1",
+    "subject": "We want to launch a DVD rental kiosk business",
+    "subjectType": "opportunity",
+    "reportDomain": "generic_business",
+    "decisionType": "general",
+    "decisionTypeLabel": "General Decision",
+    "promptIntent": {
+      "intent": "business_decision",
+      "decisionObject": "we want to launch a dvd rental kiosk business",
+      "involvesCapital": false
+    },
+    "evidenceSourceCount": 0,
+    "scores": [
+      {
+        "id": "opportunity_window",
+        "name": "Opportunity Window",
+        "module": "opportunity",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 41,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "trend_longevity",
+        "name": "Trend Longevity",
+        "module": "opportunity",
+        "weight": 0.25,
+        "isAdverse": false,
+        "value": 42,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "saturation_index",
+        "name": "Market Openness",
+        "module": "opportunity",
+        "weight": 0.2,
+        "isAdverse": false,
+        "value": 42,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "competitive_density",
+        "name": "Competitive White Space",
+        "module": "opportunity",
+        "weight": 0.15,
+        "isAdverse": false,
+        "value": 41,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "positioning_advantage",
+        "name": "Positioning Advantage",
+        "module": "opportunity",
+        "weight": 0.1,
+        "isAdverse": false,
+        "value": 36,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "fragility_exposure",
+        "name": "Structural Stability",
+        "module": "risk",
+        "weight": 0.25,
+        "isAdverse": true,
+        "value": 41,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "platform_dependency",
+        "name": "Platform Independence",
+        "module": "risk",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 41,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "revenue_concentration_risk",
+        "name": "Revenue Diversification",
+        "module": "risk",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 34,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "supplier_dependency",
+        "name": "Supply Chain Resilience",
+        "module": "risk",
+        "weight": 0.15,
+        "isAdverse": true,
+        "value": 42,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      },
+      {
+        "id": "market_concentration_risk",
+        "name": "Market Diversification",
+        "module": "risk",
+        "weight": 0.1,
+        "isAdverse": true,
+        "value": 42,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "operational_complexity",
+        "name": "Operational Simplicity",
+        "module": "risk",
+        "weight": 0.1,
+        "isAdverse": true,
+        "value": 44,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "differentiation_strength",
+        "name": "Differentiation Strength",
+        "module": "positioning",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 34,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "competitive_moat",
+        "name": "Competitive Moat",
+        "module": "positioning",
+        "weight": 0.3,
+        "isAdverse": false,
+        "value": 40,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "barrier_strength",
+        "name": "Barrier Strength",
+        "module": "positioning",
+        "weight": 0.2,
+        "isAdverse": false,
+        "value": 40,
+        "evidenceTier": 3,
+        "evidenceSource": "modeled"
+      },
+      {
+        "id": "execution_difficulty",
+        "name": "Execution Feasibility",
+        "module": "positioning",
+        "weight": 0.2,
+        "isAdverse": true,
+        "value": 36,
+        "evidenceTier": 2,
+        "evidenceSource": "user"
+      }
+    ],
+    "moduleResults": {
+      "opportunity": {
+        "id": "opportunity",
+        "name": "Opportunity Intelligence",
+        "rawScore": 40.949999999999996,
+        "adjustedScore": 40.949999999999996,
+        "moduleWeight": 0.35,
+        "contribution": 14.332499999999998
+      },
+      "risk": {
+        "id": "risk",
+        "name": "Risk Intelligence",
+        "rawScore": 40.150000000000006,
+        "adjustedScore": 40.150000000000006,
+        "moduleWeight": 0.4,
+        "contribution": 16.060000000000002
+      },
+      "positioning": {
+        "id": "positioning",
+        "name": "Positioning Intelligence",
+        "rawScore": 37.4,
+        "adjustedScore": 37.4,
+        "moduleWeight": 0.25,
+        "contribution": 9.35
+      }
+    },
+    "overallScore": 40,
+    "verdict": "High Risk",
+    "verdictDriver": "Risk 40 is the constraint (opportunity 41).",
+    "activeOverrides": [],
+    "confidence": {
+      "score": 51,
+      "band": "Medium",
+      "analysis": {
+        "score": 47,
+        "label": "Reasonable"
+      },
+      "evidence": {
+        "score": 27,
+        "label": "Exploratory"
+      },
+      "polarization": {
+        "spread": 4,
+        "label": "Low Polarization"
+      },
+      "drivers": {
+        "positive": [
+          "Market validation found (real traction signals)"
+        ],
+        "negative": [
+          "No customer or revenue validation",
+          "No pricing validation",
+          "Limited external evidence"
+        ]
+      },
+      "improve": [
+        "Add real customer or revenue numbers (e.g. \"40 paying customers\", \"$8k MRR\").",
+        "State your pricing model and price point (e.g. \"$49 per seat / month\").",
+        "Attach sources from your Research Vault, or name direct competitors / your market size so SEUS can ground the read in external data."
+      ]
+    },
+    "evidenceAttribution": {
+      "base": 27,
+      "attachedContribution": 0,
+      "attachedCount": 0,
+      "final": 27
+    }
+  }
+}

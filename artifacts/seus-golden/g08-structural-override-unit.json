@@ -1,0 +1,91 @@
+{
+  "source": "ORIGINAL D:\\ORSYN (read-only) — engine-level, synthetic dimension values",
+  "covers": "structural override firing, verdict ceilings, module aggregation arithmetic",
+  "note": "Captured at engine-function level because overrides are unreachable through buildReport() under the current signal-driven scoring (see audit §7).",
+  "input": {
+    "dimensionValues": {
+      "opportunity_window": 60,
+      "trend_longevity": 60,
+      "saturation_index": 60,
+      "competitive_density": 60,
+      "positioning_advantage": 60,
+      "fragility_exposure": 60,
+      "platform_dependency": 8,
+      "revenue_concentration_risk": 60,
+      "supplier_dependency": 18,
+      "market_concentration_risk": 60,
+      "operational_complexity": 60,
+      "differentiation_strength": 60,
+      "competitive_moat": 60,
+      "barrier_strength": 60,
+      "execution_difficulty": 60
+    }
+  },
+  "expected": {
+    "moduleWeights": {
+      "opportunity": 0.35,
+      "risk": 0.4,
+      "positioning": 0.25
+    },
+    "modules": {
+      "opportunity": {
+        "id": "opportunity",
+        "name": "Opportunity Intelligence",
+        "rawScore": 60,
+        "adjustedScore": 60,
+        "moduleWeight": 0.35,
+        "contribution": 21
+      },
+      "risk": {
+        "id": "risk",
+        "name": "Risk Intelligence",
+        "rawScore": 43.3,
+        "adjustedScore": 43.3,
+        "moduleWeight": 0.4,
+        "contribution": 17.32
+      },
+      "positioning": {
+        "id": "positioning",
+        "name": "Positioning Intelligence",
+        "rawScore": 60,
+        "adjustedScore": 60,
+        "moduleWeight": 0.25,
+        "contribution": 15
+      }
+    },
+    "overallScore": 53,
+    "mapScoreToVerdict": "Opportunity With Caution",
+    "preOverrideVerdict": "High Risk",
+    "verdict": "High Risk",
+    "driver": "Risk 43 is the constraint (opportunity 60).",
+    "activeOverrides": [
+      {
+        "id": 1,
+        "name": "Extreme Single-Platform Reliance",
+        "triggerScore": "platform_dependency",
+        "triggerValue": 8,
+        "threshold": 25,
+        "verdictCeiling": "Opportunity With Caution",
+        "effective": false
+      },
+      {
+        "id": 2,
+        "name": "Critical Single-Platform Reliance",
+        "triggerScore": "platform_dependency",
+        "triggerValue": 8,
+        "threshold": 10,
+        "verdictCeiling": "High Risk",
+        "effective": false
+      },
+      {
+        "id": 3,
+        "name": "Critical Single-Supplier Reliance",
+        "triggerScore": "supplier_dependency",
+        "triggerValue": 18,
+        "threshold": 20,
+        "verdictCeiling": "Opportunity With Caution",
+        "effective": false
+      }
+    ]
+  }
+}
