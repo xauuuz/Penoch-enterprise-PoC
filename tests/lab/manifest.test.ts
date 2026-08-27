@@ -275,3 +275,80 @@ describe('ground-truth separation (user dataset bridge)', () => {
     expect(bridge.listSystems().map((s) => s.id)).toEqual(['M1', 'M2']);
   });
 });
+
+// ── Constant system identity ────────────────────────────────────────────────
+
+describe('constant system identity', () => {
+  it('existing column-based identity still validates and behaves as before', () => {
+    const manifest = baseManifest();
+    expect(manifest.systemIdentity).toBeUndefined();
+    const result = validateManifest(manifest);
+    expect(result.ok).toBe(true);
+    expect(result.issues).toEqual([]);
+  });
+
+  it('accepts a manifest declaring a constant system id', () => {
+    const manifest = baseManifest({
+      systemField: '',
+      systemIdentity: 'constant',
+      constantSystemId: 'battery-rw9'
+    });
+    const result = validateManifest(manifest);
+    expect(result.ok).toBe(true);
+    expect(result.issues).toEqual([]);
+  });
+
+  it('rejects a missing identity in either mode', () => {
+    expect(codes(baseManifest({ systemField: '' }))).toContain('MISSING_SYSTEM_FIELD');
+    expect(
+      codes(baseManifest({ systemField: '', systemIdentity: 'constant', constantSystemId: '' }))
+    ).toContain('MISSING_CONSTANT_SYSTEM_ID');
+    expect(
+      codes(baseManifest({ systemField: '', systemIdentity: 'constant', constantSystemId: '   ' }))
+    ).toContain('MISSING_CONSTANT_SYSTEM_ID');
+  });
+
+  it('manifestFromDraft populates systemIdentity/constantSystemId and forces an empty systemField', () => {
+    const manifest = manifestFromDraft(
+      {
+        id: 'single-battery',
+        name: 'Single Battery',
+        format: 'csv',
+        sourcePath: 'DATA_X/battery.csv',
+        systemIdentity: 'constant',
+        constantSystemId: '  battery-rw9  ',
+        timeField: 'cycle',
+        timeUnit: 'integer-sequence',
+        measurements: ['voltage'],
+        createdBy: 'tester'
+      },
+      NOW
+    );
+    expect(manifest.systemIdentity).toBe('constant');
+    expect(manifest.constantSystemId).toBe('battery-rw9');
+    expect(manifest.systemField).toBe('');
+    expect(validateManifest(manifest).ok).toBe(true);
+  });
+
+  it('resolves every row of a constant-id dataset to the same single system', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'orsyn-lab-constant-'));
+    const csv = join(dir, 'battery.csv');
+    writeFileSync(csv, 'cycle,voltage\n1,3.7\n2,3.6\n3,3.5\n', 'utf8');
+    const manifest = baseManifest({
+      sourcePath: csv,
+      systemField: '',
+      systemIdentity: 'constant',
+      constantSystemId: 'battery-rw9',
+      timeField: 'cycle',
+      measurements: ['voltage'],
+      evaluationOnly: []
+    });
+    const bridge = createUserBridge(manifest);
+    const systems = bridge.listSystems();
+    expect(systems).toHaveLength(1);
+    expect(systems[0]!.id).toBe('battery-rw9');
+    expect(systems[0]!.sampleCount).toBe(3);
+    expect(bridge.summary.systemCount).toBe(1);
+    expect(bridge.rawSeries('battery-rw9').series[0]!.points).toHaveLength(3);
+  });
+});

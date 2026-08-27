@@ -101,7 +101,9 @@ function round(n: number): string {
 interface Mapping {
   name: string;
   id: string;
+  systemIdentity: 'column' | 'constant';
   systemField: string;
+  constantSystemId: string;
   timeField: string;
   timeUnit: string;
   measurements: Set<string>;
@@ -124,7 +126,9 @@ export function openAddDialog(): void {
   const mapping: Mapping = {
     name: '',
     id: '',
+    systemIdentity: 'column',
     systemField: '',
+    constantSystemId: '',
     timeField: '',
     timeUnit: 'integer-sequence',
     measurements: new Set(),
@@ -242,7 +246,17 @@ function renderStep2(
     mapping.id = idInput.value;
   });
 
+  const identitySel = identitySelect(mapping, rerender);
   const systemSel = fieldSelect(profile.fields, () => mapping.systemField, (v) => (mapping.systemField = v));
+  const constantIdInput = el('input', {
+    class: 'input mono',
+    type: 'text',
+    placeholder: 'battery-rw9'
+  }) as HTMLInputElement;
+  constantIdInput.value = mapping.constantSystemId;
+  constantIdInput.addEventListener('input', () => {
+    mapping.constantSystemId = constantIdInput.value;
+  });
   const timeSel = fieldSelect(
     profile.fields,
     () => mapping.timeField,
@@ -263,11 +277,24 @@ function renderStep2(
       { class: 'field-grid' },
       el('label', { class: 'field' }, el('span', {}, 'Dataset name'), nameInput),
       el('label', { class: 'field' }, el('span', {}, 'Dataset id'), idInput),
-      el('label', { class: 'field' }, el('span', {}, 'System / entity id field'), systemSel),
+      el('label', { class: 'field' }, el('span', {}, 'System / entity identity'), identitySel),
+      mapping.systemIdentity === 'constant'
+        ? el('label', { class: 'field' }, el('span', {}, 'Constant system id'), constantIdInput)
+        : el('label', { class: 'field' }, el('span', {}, 'System / entity id field'), systemSel),
       el('label', { class: 'field' }, el('span', {}, 'Chronology field'), timeSel),
       el('label', { class: 'field' }, el('span', {}, 'Chronology type'), unitSel)
     )
   );
+  if (mapping.systemIdentity === 'constant') {
+    wrap.appendChild(
+      el(
+        'p',
+        { class: 'form-note' },
+        'Every row in this file belongs to the same system or entity — no id column is required. ' +
+          'The value above is stamped onto every row.'
+      )
+    );
+  }
 
   wrap.appendChild(el('h4', { class: 'section-title' }, 'Column profile and role assignment'));
   const table = el(
@@ -317,6 +344,8 @@ function renderStep2(
         format: profile.format,
         sourcePath: profile.path,
         systemField: mapping.systemField,
+        systemIdentity: mapping.systemIdentity,
+        constantSystemId: mapping.constantSystemId.trim(),
         timeField: mapping.timeField,
         timeUnit: mapping.timeUnit,
         measurements: [...mapping.measurements],
@@ -347,6 +376,23 @@ function renderStep2(
   );
   wrap.appendChild(status);
   body.appendChild(wrap);
+}
+
+function identitySelect(mapping: Mapping, rerender: () => void): HTMLElement {
+  const sel = el(
+    'select',
+    {
+      class: 'input',
+      onchange: (ev: Event) => {
+        mapping.systemIdentity = (ev.target as HTMLSelectElement).value === 'constant' ? 'constant' : 'column';
+        rerender();
+      }
+    },
+    el('option', { value: 'column' }, 'From column'),
+    el('option', { value: 'constant' }, 'Constant value')
+  ) as HTMLSelectElement;
+  sel.value = mapping.systemIdentity;
+  return sel;
 }
 
 function fieldSelect(

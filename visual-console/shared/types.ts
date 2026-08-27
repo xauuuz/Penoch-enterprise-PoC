@@ -405,11 +405,20 @@ export interface FileProfile {
 
 export type ChronologyType = 'integer-sequence' | 'datetime' | 'elapsed-numeric';
 
+/**
+ * How a row's system/entity id is determined.
+ * 'column'   — read from `systemField` on each row (the original, still-default behavior).
+ * 'constant' — every row belongs to the single system named by `constantSystemId`
+ *              (for single-system datasets, e.g. one raceway or one machine with no id column).
+ */
+export type SystemIdentityMode = 'column' | 'constant';
+
 export interface DatasetManifest {
   readonly id: string;
   readonly name: string;
   readonly format: 'csv' | 'json';
   readonly sourcePath: string;
+  /** Only meaningful when systemIdentity is 'column'; '' in 'constant' mode. */
   readonly systemField: string;
   readonly timeField: string;
   readonly timeUnit: ChronologyType;
@@ -420,6 +429,10 @@ export interface DatasetManifest {
   readonly adapterId: string | null;
   readonly createdAt: string;
   readonly createdBy: string;
+  /** Absent on manifests written before this field existed — treat as 'column'. */
+  readonly systemIdentity?: SystemIdentityMode;
+  /** Required (non-empty) when systemIdentity is 'constant'; null otherwise. */
+  readonly constantSystemId?: string | null;
 }
 
 export interface ManifestValidationIssue {

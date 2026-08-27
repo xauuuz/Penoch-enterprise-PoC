@@ -51,7 +51,33 @@ export function validateManifest(input: unknown): ManifestValidationResult {
   if (typeof m.sourcePath !== 'string' || m.sourcePath.trim().length === 0) {
     issues.push(issue('sourcePath', 'MISSING_SOURCE_PATH', 'sourcePath is required.'));
   }
-  if (typeof m.systemField !== 'string' || m.systemField.trim().length === 0) {
+  if (
+    m.systemIdentity !== undefined &&
+    m.systemIdentity !== 'column' &&
+    m.systemIdentity !== 'constant'
+  ) {
+    issues.push(
+      issue(
+        'systemIdentity',
+        'INVALID_SYSTEM_IDENTITY',
+        "systemIdentity must be 'column' or 'constant' when present."
+      )
+    );
+  }
+  // Absent (older manifests, written before this field existed) means 'column'.
+  const systemIdentity = m.systemIdentity === 'constant' ? 'constant' : 'column';
+
+  if (systemIdentity === 'constant') {
+    if (typeof m.constantSystemId !== 'string' || m.constantSystemId.trim().length === 0) {
+      issues.push(
+        issue(
+          'constantSystemId',
+          'MISSING_CONSTANT_SYSTEM_ID',
+          'constantSystemId is required and must be non-empty when systemIdentity is constant.'
+        )
+      );
+    }
+  } else if (typeof m.systemField !== 'string' || m.systemField.trim().length === 0) {
     issues.push(
       issue('systemField', 'MISSING_SYSTEM_FIELD', 'systemField is required — a human must name the entity id column.')
     );
@@ -162,6 +188,8 @@ export interface ManifestDraft {
   readonly format?: unknown;
   readonly sourcePath?: unknown;
   readonly systemField?: unknown;
+  readonly systemIdentity?: unknown;
+  readonly constantSystemId?: unknown;
   readonly timeField?: unknown;
   readonly timeUnit?: unknown;
   readonly measurements?: unknown;
@@ -178,12 +206,21 @@ export interface ManifestDraft {
 export function manifestFromDraft(draft: ManifestDraft, now: string): DatasetManifest {
   const strArray = (v: unknown): string[] =>
     Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  const systemIdentity = draft.systemIdentity === 'constant' ? 'constant' : 'column';
   return {
     id: typeof draft.id === 'string' ? draft.id.trim() : '',
     name: typeof draft.name === 'string' ? draft.name.trim() : '',
     format: draft.format === 'json' ? 'json' : 'csv',
     sourcePath: typeof draft.sourcePath === 'string' ? draft.sourcePath : '',
-    systemField: typeof draft.systemField === 'string' ? draft.systemField : '',
+    // In constant mode there is no id column — never carry a stale one through.
+    systemField: systemIdentity === 'constant' ? '' : typeof draft.systemField === 'string' ? draft.systemField : '',
+    systemIdentity,
+    constantSystemId:
+      systemIdentity === 'constant'
+        ? typeof draft.constantSystemId === 'string'
+          ? draft.constantSystemId.trim()
+          : ''
+        : null,
     timeField: typeof draft.timeField === 'string' ? draft.timeField : '',
     timeUnit: (typeof draft.timeUnit === 'string' ? draft.timeUnit : '') as ChronologyType,
     measurements: strArray(draft.measurements),

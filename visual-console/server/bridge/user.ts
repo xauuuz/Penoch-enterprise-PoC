@@ -57,6 +57,22 @@ function chronologyValue(manifest: DatasetManifest, row: Row): number | null {
   return numeric(raw);
 }
 
+/**
+ * The row's system/entity id. 'column' mode reads it off the row (original
+ * behavior); 'constant' mode returns the single declared id for every row —
+ * so a dataset with no id column still resolves to exactly one system.
+ */
+function systemIdOf(manifest: DatasetManifest, row: Row): string {
+  return manifest.systemIdentity === 'constant'
+    ? (manifest.constantSystemId ?? '')
+    : String(row[manifest.systemField]);
+}
+
+/** Human-facing name for the identity dimension — a column name, or 'system' when constant. */
+function entityLabelOf(manifest: DatasetManifest): string {
+  return manifest.systemIdentity === 'constant' ? 'system' : manifest.systemField;
+}
+
 function roleOf(manifest: DatasetManifest, name: string): VariableProfile['role'] {
   if (name === manifest.systemField) return 'identifier';
   if (name === manifest.timeField) return 'chronology';
@@ -73,7 +89,7 @@ export function createUserBridge(manifest: DatasetManifest): LabDatasetBridge {
     let status = 'Not yet read.';
     try {
       const rows = rowsOf(manifest);
-      systemCount = new Set(rows.map((r) => String(r[manifest.systemField]))).size;
+      systemCount = new Set(rows.map((r) => systemIdOf(manifest, r))).size;
       const ts = rows.map((r) => chronologyValue(manifest, r)).filter((n): n is number => n !== null);
       if (ts.length > 0) range = { from: Math.min(...ts), to: Math.max(...ts) };
       status = describeChronology(manifest, rows);
@@ -86,7 +102,7 @@ export function createUserBridge(manifest: DatasetManifest): LabDatasetBridge {
       origin: 'user',
       format: manifest.format,
       sourcePath: manifest.sourcePath,
-      entityLabel: manifest.systemField,
+      entityLabel: entityLabelOf(manifest),
       systemCount,
       chronologyUnit: manifest.timeUnit,
       chronologyStatus: status,
@@ -104,7 +120,7 @@ export function createUserBridge(manifest: DatasetManifest): LabDatasetBridge {
     const rows = rowsOf(manifest);
     const byId = new Map<string, number[]>();
     for (const r of rows) {
-      const id = String(r[manifest.systemField]);
+      const id = systemIdOf(manifest, r);
       const t = chronologyValue(manifest, r);
       const list = byId.get(id) ?? [];
       if (t !== null) list.push(t);
@@ -114,8 +130,8 @@ export function createUserBridge(manifest: DatasetManifest): LabDatasetBridge {
       .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
       .map(([id, ts]) => ({
         id,
-        label: `${manifest.systemField} ${id}`,
-        sampleCount: rows.filter((r) => String(r[manifest.systemField]) === id).length,
+        label: manifest.systemIdentity === 'constant' ? id : `${manifest.systemField} ${id}`,
+        sampleCount: rows.filter((r) => systemIdOf(manifest, r) === id).length,
         chronologyFrom: ts.length ? Math.min(...ts) : null,
         chronologyTo: ts.length ? Math.max(...ts) : null
       }));
@@ -151,7 +167,7 @@ export function createUserBridge(manifest: DatasetManifest): LabDatasetBridge {
   };
 
   const rawSeries = (systemId: string): RawSeriesPayload => {
-    const rows = rowsOf(manifest).filter((r) => String(r[manifest.systemField]) === systemId);
+    const rows = rowsOf(manifest).filter((r) => systemIdOf(manifest, r) === systemId);
     const plot = [...manifest.measurements, ...manifest.conditions];
     const series = plot
       .map((name) => ({
@@ -185,7 +201,7 @@ export function createUserBridge(manifest: DatasetManifest): LabDatasetBridge {
         fields: []
       };
     }
-    const rows = rowsOf(manifest).filter((r) => String(r[manifest.systemField]) === systemId);
+    const rows = rowsOf(manifest).filter((r) => systemIdOf(manifest, r) === systemId);
     return {
       datasetId: manifest.id,
       systemId,
@@ -222,7 +238,7 @@ export function createUserBridge(manifest: DatasetManifest): LabDatasetBridge {
 function describeChronology(manifest: DatasetManifest, rows: readonly Row[]): string {
   const perSystem = new Map<string, number[]>();
   for (const r of rows) {
-    const id = String(r[manifest.systemField]);
+    const id = systemIdOf(manifest, r);
     const t = chronologyValue(manifest, r);
     if (t === null) continue;
     perSystem.set(id, [...(perSystem.get(id) ?? []), t]);
@@ -232,15 +248,16 @@ function describeChronology(manifest: DatasetManifest, rows: readonly Row[]): st
     if (ts.every((t, i) => i === 0 || t >= ts[i - 1]!)) monotone++;
   }
   const total = perSystem.size;
+  const label = entityLabelOf(manifest);
   if (total === 0) return 'No parseable chronology values.';
-  if (monotone === total) return `Non-decreasing within all ${total} ${manifest.systemField} group(s) in file order.`;
-  return `NOT ordered in ${total - monotone} of ${total} ${manifest.systemField} group(s) in file order.`;
+  if (monotone === total) return `Non-decreasing within all ${total} ${label} group(s) in file order.`;
+  return `NOT ordered in ${total - monotone} of ${total} ${label} group(s) in file order.`;
 }
 
 function describeSampling(manifest: DatasetManifest, rows: readonly Row[]): string {
   const perSystem = new Map<string, number[]>();
   for (const r of rows) {
-    const id = String(r[manifest.systemField]);
+    const id = systemIdOf(manifest, r);
     const t = chronologyValue(manifest, r);
     if (t === null) continue;
     perSystem.set(id, [...(perSystem.get(id) ?? []), t]);
@@ -256,7 +273,7 @@ function describeSampling(manifest: DatasetManifest, rows: readonly Row[]): stri
   const unique = new Set(deltas.map((d) => d.toFixed(6))).size;
   const unitName = manifest.timeUnit === 'datetime' ? 'ms' : manifest.timeUnit;
   return unique === 1
-    ? `Regular sampling: every ${median} ${unitName} within each ${manifest.systemField}.`
+    ? `Regular sampling: every ${median} ${unitName} within each ${entityLabelOf(manifest)}.`
     : `Irregular sampling: median interval ${median} ${unitName}, ${unique} distinct intervals observed.`;
 }
 
