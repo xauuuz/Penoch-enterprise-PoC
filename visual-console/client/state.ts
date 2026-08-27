@@ -1,5 +1,6 @@
 /** VISUAL LAB — application state. Plain object + subscriber list. */
 import type {
+  AdaptationView,
   DatasetInspection,
   DatasetSummary,
   EvaluationPayload,
@@ -8,7 +9,7 @@ import type {
   RawSeriesPayload
 } from '../shared/types.js';
 
-export type Tab = 'datasets' | 'inspector' | 'run' | 'decision';
+export type Tab = 'datasets' | 'inspector' | 'run' | 'decision' | 'adaptation';
 
 export interface AppState {
   tab: Tab;
@@ -35,6 +36,7 @@ export interface AppState {
     unsure: number;
   } | null;
   decisionTarget: { checkpointIndex: number; candidateId: string } | null;
+  adaptation: AdaptationView | null;
   busy: string | null;
 }
 
@@ -57,6 +59,7 @@ export const state: AppState = {
   evaluationRevealed: false,
   humanReadiness: null,
   decisionTarget: null,
+  adaptation: null,
   busy: null
 };
 

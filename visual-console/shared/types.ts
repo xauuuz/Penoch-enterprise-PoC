@@ -450,3 +450,99 @@ export interface ApiError {
   readonly error: string;
   readonly detail?: string;
 }
+
+// ── Adaptation Contract (Lab projection over src/adaptation/) ─────────────────
+
+export type AdaptationState =
+  | 'RAW'
+  | 'PROFILED'
+  | 'MAPPED'
+  | 'CHARACTERIZED'
+  | 'EVIDENCE_PROPOSED'
+  | 'HUMAN_APPROVED'
+  | 'ADAPTER_SPEC_READY'
+  | 'IMPLEMENTED'
+  | 'EVALUATED'
+  | 'NOT_READY';
+
+export type AdaptationVariableRole =
+  | 'IDENTITY'
+  | 'CHRONOLOGY'
+  | 'MEASUREMENT'
+  | 'REGIME'
+  | 'CONTEXT'
+  | 'EVALUATION_ONLY'
+  | 'FORBIDDEN'
+  | 'UNRESOLVED';
+
+export interface AdaptationRoleAssignment {
+  readonly field: string;
+  readonly role: AdaptationVariableRole;
+  readonly rationale?: string;
+}
+
+export interface AdaptationView {
+  readonly datasetId: string;
+  readonly state: AdaptationState;
+  readonly lifecycle: readonly AdaptationState[];
+  readonly canRunPENOCH: boolean;
+  readonly runnabilityBlocker: string | null;
+  readonly adapterSpecReady: boolean;
+  readonly profile: {
+    readonly rowCount: number;
+    readonly fields: readonly {
+      readonly name: string;
+      readonly type: string;
+      readonly missing: number;
+      readonly missingPct: number;
+      readonly unique: number;
+      readonly candidateChronology: boolean;
+      readonly candidateEntityId: boolean;
+      readonly regimeLike: boolean;
+      readonly chronologyHint: string | null;
+      readonly sampleValues: readonly string[];
+    }[];
+    readonly warnings: readonly string[];
+  } | null;
+  readonly roles: readonly AdaptationRoleAssignment[];
+  readonly leakageFlags: {
+    readonly evaluationOnly: readonly string[];
+    readonly forbidden: readonly string[];
+    readonly unresolved: readonly string[];
+  };
+  readonly validationIssues: readonly { readonly field: string; readonly code: string; readonly message: string }[];
+  readonly approvals: {
+    readonly roleAssignmentsBy: string;
+    readonly chronologyBy: string;
+    readonly evidenceInterpretationBy: string;
+    readonly evaluationFirewallBy: string;
+    readonly adapterSpecBy: string;
+    readonly approvedAt: string;
+  } | null;
+  readonly aiProposals: readonly {
+    readonly id: string;
+    readonly kind: string;
+    readonly proposal: string;
+    readonly basis: string;
+    readonly approvedByHuman: boolean;
+    readonly status: 'PROPOSED' | 'HUMAN_APPROVED';
+  }[];
+  readonly adapterSpec: {
+    readonly datasetId: string;
+    readonly adapterVersion: string;
+    readonly systemRule: string;
+    readonly checkpointRule: string;
+    readonly permittedFields: readonly string[];
+    readonly forbiddenOrEvaluationFields: readonly string[];
+    readonly baselineStrategy: string;
+    readonly evidenceFamilyIds: readonly string[];
+    readonly regimeConditioning: string | null;
+    readonly persistenceRecoverySemantics: string | null;
+    readonly provenanceRequirement: string;
+    readonly knownConfounders: readonly string[];
+    readonly unresolvedQuestions: readonly string[];
+  } | null;
+  readonly evidenceFamilies: readonly unknown[];
+  readonly contract: unknown;
+}
+

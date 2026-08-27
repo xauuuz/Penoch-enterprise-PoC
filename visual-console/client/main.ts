@@ -4,6 +4,7 @@ import { api, ApiFailure } from './api.js';
 import { actorOrDefault, patch, setActor, state, subscribe, type Tab } from './state.js';
 import { clear, el, toast } from './ui.js';
 import { openAddDialog, renderDatasets } from './views/datasets.js';
+import { loadAdaptation, renderAdaptation } from './views/adaptation.js';
 import { renderInspector } from './views/inspector.js';
 import { renderRun } from './views/run.js';
 import { loadDecisionContext, renderDecision, resetDecisionView } from './views/decision.js';
@@ -12,7 +13,8 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'datasets', label: 'Datasets' },
   { id: 'inspector', label: 'Inspector' },
   { id: 'run', label: 'PENOCH Run' },
-  { id: 'decision', label: 'Decision' }
+  { id: 'decision', label: 'Decision' },
+  { id: 'adaptation', label: 'Adaptation' }
 ];
 
 const root = document.getElementById('app')!;
@@ -54,6 +56,7 @@ async function openDataset(id: string): Promise<void> {
       tab: 'inspector'
     });
     resetDecisionView();
+    void loadAdaptation(id);
   } catch (err) {
     fail(err);
   }
@@ -281,6 +284,9 @@ function render(): void {
       break;
     case 'decision':
       renderDecision(main, render);
+      break;
+    case 'adaptation':
+      renderAdaptation(main);
       break;
   }
 }

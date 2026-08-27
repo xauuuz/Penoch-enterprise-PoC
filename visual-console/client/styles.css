@@ -694,3 +694,52 @@ code, .mono { font-family: var(--mono); font-size: 12px; }
 }
 .toast-error { border-left-color: var(--sev-critical); }
 .toast.fade { opacity: 0; transform: translateY(6px); }
+
+
+/* ── Adaptation Contract tab ─────────────────────────────────────────────── */
+
+.lifecycle-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.life-step {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted, #8a93a6);
+  background: transparent;
+}
+.life-step.past {
+  border-color: var(--accent-penoch, #2c3e63);
+  color: var(--text, #e8ecf4);
+  opacity: 0.7;
+}
+.life-step.active {
+  border-color: var(--accent-human, #f2c14e);
+  background: rgba(242, 193, 78, 0.12);
+  color: var(--accent-human, #f2c14e);
+  font-weight: 700;
+}
+.life-step.not-ready {
+  border-color: var(--sev-critical, #e35d6a);
+  color: var(--sev-critical, #e35d6a);
+}
+.head-actions { display: flex; gap: 8px; align-items: center; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.fact-row { display: flex; gap: 10px; align-items: center; margin: 6px 0; }
+.issue-list { margin: 8px 0 0 18px; font-size: 12.5px; }
+.issue-list code { font-size: 11px; }
+.roles-table select {
+  background: var(--surface-2, #1a2233);
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.status-row { display: flex; gap: 8px; align-items: center; }

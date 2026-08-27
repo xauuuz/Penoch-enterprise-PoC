@@ -1,0 +1,223 @@
+﻿{
+    "runHash":  "3e5fa1d4821cd5834618dab9be8cd55f30b990b20e0b029b6c46f6fd159dfbc9",
+    "frozenAt":  "2026-08-27T14:41:56.785Z",
+    "params":  {
+                   "baselineDays":  14,
+                   "cellMinBase":  40,
+                   "dayCellMin":  3,
+                   "zDeviation":  1,
+                   "persistDaysFamily":  4,
+                   "ySpanDays":  6,
+                   "yMinFamilies":  2,
+                   "cooldownDays":  10,
+                   "rearmQuietDays":  20,
+                   "thermalVetoZ":  2,
+                   "cvTailBandVmax":  4.15,
+                   "minStepDurationSec":  60,
+                   "tinyCurrentAmp":  0.35
+               },
+    "capacity":  {
+                     "first":  2.0977389,
+                     "last":  0.75018472,
+                     "pctLast":  35.761586916274474,
+                     "crossings":  {
+                                       "lt90pct_at_ref":  9,
+                                       "lt80pct_at_ref":  15,
+                                       "lt70pct_at_ref":  21,
+                                       "lt60pct_at_ref":  35,
+                                       "lt50pct_at_ref":  61,
+                                       "lt40pct_at_ref":  73
+                                   },
+                     "rebounds":  23
+                 },
+    "questions":  {
+                      "firstAdverseRef":  0,
+                      "adverseAtRefCount":  0,
+                      "adverseBeforeCrossing":  0,
+                      "rhoCapInteg":  0.8558016168657827,
+                      "rhoAgeInteg":  -0.8574178749114978,
+                      "rhoCapAge":  -0.9957387471911466,
+                      "rhoDeltaCapInteg":  0.024355255035612502,
+                      "rhoSwitchDelta":  -0.00765090194661734,
+                      "rhoThermalDelta":  0.056100552553825,
+                      "rebounds":  [
+                                       {
+                                           "ref":  6,
+                                           "day":  10,
+                                           "pct":  94.52631592997585,
+                                           "prevPct":  94.3972722248703,
+                                           "dir":  "UNKNOWN"
+                                       },
+                                       {
+                                           "ref":  22,
+                                           "day":  44,
+                                           "pct":  70.05903356227985,
+                                           "prevPct":  68.84548882608794,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  26,
+                                           "day":  51,
+                                           "pct":  66.03546799842441,
+                                           "prevPct":  65.94084230406368,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  27,
+                                           "day":  60,
+                                           "pct":  69.9698470577058,
+                                           "prevPct":  66.03546799842441,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  30,
+                                           "day":  64,
+                                           "pct":  64.90455032320753,
+                                           "prevPct":  64.4406794382275,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  36,
+                                           "day":  75,
+                                           "pct":  60.956594741128164,
+                                           "prevPct":  58.24048455220046,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  38,
+                                           "day":  78,
+                                           "pct":  59.87781415504093,
+                                           "prevPct":  59.60220311498252,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  42,
+                                           "day":  86,
+                                           "pct":  57.56418017514,
+                                           "prevPct":  56.88227929605538,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  46,
+                                           "day":  92,
+                                           "pct":  55.5008967035888,
+                                           "prevPct":  55.036000905546445,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  50,
+                                           "day":  99,
+                                           "pct":  53.39022411225724,
+                                           "prevPct":  53.380547026133705,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  52,
+                                           "day":  103,
+                                           "pct":  53.3546715465876,
+                                           "prevPct":  52.786864943010784,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  54,
+                                           "day":  106,
+                                           "pct":  51.29266087404872,
+                                           "prevPct":  51.24565311726831,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  55,
+                                           "day":  109,
+                                           "pct":  51.64502598488306,
+                                           "prevPct":  51.29266087404872,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  56,
+                                           "day":  109,
+                                           "pct":  51.849965694014635,
+                                           "prevPct":  51.64502598488306,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  58,
+                                           "day":  113,
+                                           "pct":  50.95380554748735,
+                                           "prevPct":  50.44657845645138,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  60,
+                                           "day":  116,
+                                           "pct":  50.75378542105503,
+                                           "prevPct":  50.41830515704314,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  62,
+                                           "day":  119,
+                                           "pct":  49.36247308947744,
+                                           "prevPct":  49.28938010350096,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  64,
+                                           "day":  122,
+                                           "pct":  47.987182770934936,
+                                           "prevPct":  47.73472999904802,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  65,
+                                           "day":  126,
+                                           "pct":  51.205595701161855,
+                                           "prevPct":  47.987182770934936,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  70,
+                                           "day":  133,
+                                           "pct":  45.46588519667533,
+                                           "prevPct":  44.6882960505714,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  74,
+                                           "day":  139,
+                                           "pct":  39.91480207570161,
+                                           "prevPct":  39.28864693313358,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  76,
+                                           "day":  142,
+                                           "pct":  37.417695786639605,
+                                           "prevPct":  37.104103852009416,
+                                           "dir":  "STABLE"
+                                       },
+                                       {
+                                           "ref":  80,
+                                           "day":  148,
+                                           "pct":  35.761586916274474,
+                                           "prevPct":  35.6937891555522,
+                                           "dir":  "STABLE"
+                                       }
+                                   ],
+                      "reboundsStayedNonImproving":  23,
+                      "improvePromos":  0,
+                      "improperImprovements":  0,
+                      "materialChangesTotal":  0,
+                      "decisionsTotal":  0,
+                      "phaseChangeDays":  [
+
+                                          ],
+                      "criticalDays":  [
+
+                                       ]
+                  },
+    "leakageFree":  true,
+    "outcome":  "INCONCLUSIVE",
+    "outcomeReasons":  [
+                           "adverse promotion exists; capacity ordering info exceeds age-only; regime/temperature decompositions clean; rebound + improvement behavior clean"
+                       ]
+}

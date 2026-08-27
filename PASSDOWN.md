@@ -1360,3 +1360,102 @@ classification pass.
   material change with full technical details) and algae raceway 0 (128-day
   dropdown nav, phase-transition material change before→after). No console
   errors.
+
+---
+
+# BATTERY RW9 FIRST-PASS AUDIT (no implementation)
+
+**Artifact:** `artifacts/battery-rw9-audit.md`  
+**Source:** `DATA_TEST4/RW9_steps.csv` (full 113,578-row scan; `RW9_measurements.csv.gz` present but not needed for step-level audit)
+
+## Findings
+
+- **1 system** (`battery-rw9`), protocol wall-clock span ≈146.8 d (2014-01-06 → 06-02).
+- Step types: **C 28,313 / D 28,487 / R 56,778**; dominant grammar RDR/RCR (rest interleaved everywhere).
+- **80 reference charge/discharge pairs** every ≈3,020–3,030 steps embedded in a multi-current random walk (0.75–4.5 A classes) + pulsed tests + two slow 0.04 A discharges.
+- Chronology: strict `step_index` 1…113578, no dups/gaps, `end−start==duration` on all rows; dates parseable except one date-only cell (si 38676) cleanly bracketed by neighbors via seconds; no non-monotonic ordering.
+- Anomalies: overvoltage si 79975 (**4.663 V**, vs 4.2 V nominal ceiling), 3,061 C steps vmax>4.25 V, 24 thermal steps >45 °C (clustered mid/late run; late rest-mean rise to ≈39.9 °C), 10,315 zero-duration micro-steps.
+- Ah fields: signed throughput (−C/+D/R=0); first ref-discharge 2.0977 Ah matches |max charge| — credible integration proxy.
+
+## Ground truth verdict
+
+Reference-discharge capacity = best available quasi-independent GT: 2.0977 → 0.7502 Ah (**100%→35.8%**); crossings at refs **#9(<90%) #15(<80%) #21(<70%) #35(<60%) #61(<50%) #73(<40%)**; small wiggles/temporary plateaus visible. Independence is by protocol isolation (same instrumentation). No EOL flag; fade cuts are retrospective labels (evaluation-only layer C/D).
+
+## Experiment design (proposal only, no numbers assigned)
+
+- systemId `battery-rw9`; checkpoints per completed reference charge; baseline from first k refs (`experimental: true`).
+- Families: electrical deviation / energy-delivery behavior / charging mechanics / thermal context / protocol-position context (zero impact).
+- Signals: bidirectional technical-health tendency + thermal context flag; composite metric POSITIVE-oriented; phases healthy_reference/aging/degraded_late/establishing (ids only).
+- Non-circularity rule: adapter never consumes reference-discharge Ah (layer C evaluation-only); regime-conditioned replication substitutes for N=1.
+- Pre-registered FAIL cases: circular validation, regime confounding unresolvable, chronology leakage, evidence that just re-encodes C/D/R identity.
+
+## Verdicts
+
+| Item | Result |
+|---|---|
+| Dataset suitable | **YES (as single-system regime-conditioned pilot)** |
+| Chronology | Unambiguous, dual-indexed, leakage rule straightforward |
+| Ground truth | Quasi-independent capacity curve present; EOL is derived, not flagged |
+| Genuinely new property | Long-horizon structural tracking of ONE asset across thousands of repeated regimes with embedded calibration truth (fleet-free test) |
+| IMPLEMENT NEXT | **NO** (await human go-ahead) |
+
+## Integrity
+
+Core untouched · Milling/C-MAPSS/Algae/SEUS untouched · no battery code written · no tuning performed.
+
+---
+
+# BATTERY RW9 EXPERIMENT PREREGISTRATION (contract frozen)
+
+**Artifact:** `artifacts/battery-rw9-preregistration.md`  
+**Companion:** `artifacts/battery-rw9-audit.md`
+
+## Frozen highlights
+
+- **Information firewall:** reference-protocol rows (C and D) entirely excluded from adapter aggregation; reference-discharge Ah = evaluation-only truth; SOH/fade crossings/EOL = evaluation-only; age/step-count/cycle-index barred from evidence; ref-C Ah flagged as capacity proxy.
+- **Checkpoint rule revised:** audit's per-reference-charge proposal **rejected** (would sync PENOCH grid to GT sampling). Frozen: **daily causal checkpoints on protocol clock** (`end_seconds` day boundaries), advance by time alone, grouped same-regime aggregation, long straddling steps land at completion day, zero-duration merged, gaps → insufficient-data, baseline frozen from earliest N days (`experimental: true`).
+- **Reference-cycle identification:** ALLOWED for tagging/exclusion only; cycle number/count/context-grid usage FORBIDDEN as evidence or checkpoint driver.
+- **Families:** E electrical · X delivery · G charging mechanics (class×SoC-position×thermal conditioning) · T thermal context (zero structural weight) · Y cross-family persistence gate (≥2 families agree; thermal veto).
+- **Anti-mistake clauses:** post-rest voltage rebound structurally ineligible BY CONSTRUCTION; thermal excursions never structural alone; single-family flips never structural.
+- **Evaluation:** run → freeze snapshot hash → then reveal capacity; Q1–Q5 descriptive questions; 90/80/70/60/50/40% crossings retrospective only; no tuning post-reveal; eval tooling authored after implementation commit.
+- **Anti-cheat baselines pre-registered:** Age-only, Regime-only, Temperature-only, capacity-leakage static+runtime assertions (+ disclosure: audit had already seen broad fade).
+- **Outcomes & core rule:** SUCCESS/PARTIAL/INCONCLUSIVE/FAILED defined incl. mandatory FAILED items (leakage, tuning-after-reveal, C/D/R-switch-dominated DoT, rest-rebound misreads, no-info-beyond-age); N=1 limitation stands even on SUCCESS. Poor RW9 result ≠ core change; triage dataset→adapter→ontology→checkpoint→core invariant; core edits only via independently demonstrated domain-invariant failure outside RW9.
+
+No battery code written · no thresholds/deltas/weights assigned · core untouched (38/38) · Visual Lab untouched.
+---
+
+# BATTERY RW9 v1 EXPERIMENT (complete)
+
+**Contract:** `artifacts/battery-rw9-preregistration.md` (frozen, unchanged). **Results:** `artifacts/battery-rw9-v1-results.{md,json}`, frozen run `artifacts/battery-rw9-v1-run.json`.
+
+**Files added:** `domains/battery/battery-domain.ts`; `src/adapters/battery/{load,features,candidates,pipeline}.ts`; `tests/battery/battery-v1.test.ts` (13); `tools/{freeze,evaluate}-battery-rw9-v1.ts`.
+
+**Contract compliance:** single system `battery-rw9`; daily causal checkpoints on `end_seconds`; 268 reference rows excluded (firewall PASS, 113310 ordinary); capacity/SOH/fade/EOL blocked from evidence (static+grep + runtime tamper test); Age/step never a feature. No core, Milling, C-MAPSS, SEUS, or Visual Lab changes. Core hashes 38/38 post-integrity verified.
+
+**Adapter correctness fixes (pre-evaluation, capacity unrevealed, eval tool untouched):** (1) RW9 rests before EVERY C/D step, so the initial blanket post-rest exclusion removed 100% of electrochemical evidence; post-rest rows are now segregated into PR cells and barred from effective IMPROVING only (section 4), restoring E/G metering. (2) Anti-rebound was applied to raw z, which also wrongly killed G's inverted-ADVERSE output; moved to output polarity. (3) Y-gate rearm silenced the genuine multi-family block after a non-promoting single-family lead-in; rearm now keys off actually-promoted blocks.
+
+**Frozen run (hash 3e5fa1d4...):** one structural decline (E+G) at day 83, thermal veto clear; integrity 60 -> 49.2 step; DETERIORATING at day 83; phase insufficient_data -> aging; 0 material changes / decisions.
+
+**Evaluation (post-reveal, 80 ref discharges 2.0977 -> 0.7502 Ah = 35.8%):** the single adverse promotion survives Regime-only (rho=-0.008) and Temperature-only (rho=0.056); 0 improper structural-improvement calls; 23/23 capacity rebounds stayed non-improving. BUT rho(cap,integrity)=0.856 = |rho(day,integrity)|=0.857 and Delta-align=0.024 â€” beyond-age criterion FAILS; adverse declared only after capacity already fell below 60%.
+
+**Outcome: INCONCLUSIVE** (eval tool auto-labeled SUCCESS but this was rejected; see results.md rationale). Honest negatives recorded: no temporary-vs-recovery separation tested here, no beyond-age alignment. N=1 applies throughout. **Core change justified: NO** (failure attributed to evidence-adapter + single-step chronology, not generic core invariant). One implementation, one frozen run, one evaluation, no tuning loop after reveal.
+---
+
+# ADAPTATION CONTRACT v1 (infrastructure complete)
+
+**Artifact:** `artifacts/adaptation-contract-v1.md`  
+**Module:** `src/adaptation/` (types, lifecycle, profiler, validation, AI proposal guard, adapter-spec builder, causality, contract mutators, Visual Lab manifest seed)
+
+**What it is:** Reusable, versioned onboarding contract for previously unseen longitudinal datasets. Standardizes the process used across C-MAPSS, Milling, Algae, Battery RW9 without becoming an automatic domain scientist or LLM ontology generator.
+
+**Lifecycle:** RAW â†’ PROFILED â†’ MAPPED â†’ CHARACTERIZED â†’ EVIDENCE_PROPOSED â†’ HUMAN_APPROVED â†’ ADAPTER_SPEC_READY â†’ IMPLEMENTED â†’ EVALUATED (+ NOT_READY). PENOCH-runnable only at IMPLEMENTED/EVALUATED.
+
+**Automatic vs human:** Profiler is factual only. Roles, chronology meaning, evidence interpretation, firewall, and adapter semantics require human approval. AI proposals always start unapproved. No thresholds/deltas/weights/phase cuts invented by the contract.
+
+**Leakage:** EVALUATION_ONLY/FORBIDDEN/UNRESOLVED cannot enter AdapterSpec permitted fields; evidence sources checked; causality `rowsAtOrBeforeT`; missing chronology rejected.
+
+**Visual Lab:** `adaptationFromManifest` seeds MAPPED from existing manifests; lab `validateManifest` unchanged (39 tests still pass). Existing adapters/results untouched.
+
+**Gates:** tsc --noEmit PASS; adaptation tests 17/17; lab manifest 39/39; core hashes 38/38 post-integrity.
+
+**READY FOR UNSEEN DATASET #5: YES** â€” do not onboard #5 in this task.

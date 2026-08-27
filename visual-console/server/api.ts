@@ -37,6 +37,17 @@ import type {
   EvidenceJudgment,
   EvidenceReviewRecord
 } from '../shared/types.js';
+import {
+  AdaptationLabError,
+  advanceCharacterization,
+  advanceEvidenceProposed,
+  approveContract,
+  assertKnownDataset,
+  ensureContract,
+  getAdaptationView,
+  readyAdapterSpec,
+  setRoles
+} from './adaptation.js';
 
 export interface ApiContext {
   readonly registry: Registry;
@@ -97,6 +108,7 @@ export async function handleApi(
     if (err instanceof RunRefusal) result = fail(err.status, 'REFUSED', err.message);
     else if (err instanceof DecisionRefusal) result = fail(err.status, 'REFUSED', err.message);
     else if (err instanceof ProfileError) result = fail(400, 'PROFILE_ERROR', err.message);
+    else if (err instanceof AdaptationLabError) result = fail(err.status, err.code, err.message);
     else result = fail(500, 'INTERNAL_ERROR', (err as Error).message);
   }
 
@@ -319,6 +331,58 @@ async function route(req: IncomingMessage, url: URL, ctx: ApiContext): Promise<H
     }
     ctx.store.writeManifest(manifest);
     return ok({ manifest, dataset: ctx.registry.get(manifest.id)?.summary ?? null });
+  }
+
+
+  // ── Adaptation Contract (thin controller over src/adaptation/) ─────────────
+  const adaptMatch = /^\/api\/adaptation\/([^/]+)$/.exec(path);
+  if (adaptMatch && method === 'GET') {
+    const datasetId = decodeURIComponent(adaptMatch[1]!);
+    assertKnownDataset(ctx.registry, ctx.store, datasetId);
+    try {
+      return ok({ adaptation: getAdaptationView(ctx.store, datasetId) });
+    } catch (err) {
+      if (err instanceof AdaptationLabError && err.code === 'NO_CONTRACT') {
+        return ok({ adaptation: ensureContract(ctx.store, datasetId, actorOf({}), ctx.now()) });
+      }
+      throw err;
+    }
+  }
+
+  if (adaptMatch && method === 'POST') {
+    const datasetId = decodeURIComponent(adaptMatch[1]!);
+    assertKnownDataset(ctx.registry, ctx.store, datasetId);
+    const body = await readBody(req);
+    const actor = actorOf(body);
+    return ok({ adaptation: ensureContract(ctx.store, datasetId, actor, ctx.now()) });
+  }
+
+  const adaptRoles = /^\/api\/adaptation\/([^/]+)\/roles$/.exec(path);
+  if (adaptRoles && method === 'POST') {
+    const datasetId = decodeURIComponent(adaptRoles[1]!);
+    assertKnownDataset(ctx.registry, ctx.store, datasetId);
+    const body = await readBody(req);
+    const roles = Array.isArray(body.roles)
+      ? (body.roles as { field: string; role: string; rationale?: string }[])
+      : [];
+    return ok({ adaptation: setRoles(ctx.store, datasetId, roles) });
+  }
+
+  const adaptAdvance = /^\/api\/adaptation\/([^/]+)\/advance$/.exec(path);
+  if (adaptAdvance && method === 'POST') {
+    const datasetId = decodeURIComponent(adaptAdvance[1]!);
+    assertKnownDataset(ctx.registry, ctx.store, datasetId);
+    const body = await readBody(req);
+    const actor = actorOf(body);
+    const step = str(body.step);
+    const now = ctx.now();
+    let adaptation;
+    if (step === 'characterize') adaptation = advanceCharacterization(ctx.store, datasetId, actor, now);
+    else if (step === 'propose-evidence') adaptation = advanceEvidenceProposed(ctx.store, datasetId, actor, now);
+    else if (step === 'approve') adaptation = approveContract(ctx.store, datasetId, actor, now);
+    else if (step === 'adapter-spec') adaptation = readyAdapterSpec(ctx.store, datasetId, actor, now);
+    else return fail(400, 'BAD_STEP', 'step must be one of: characterize | propose-evidence | approve | adapter-spec');
+    return ok({ adaptation });
   }
 
   // ── Meta ──────────────────────────────────────────────────────────────────

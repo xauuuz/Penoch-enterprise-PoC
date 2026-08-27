@@ -1,5 +1,6 @@
 /** VISUAL LAB — typed client for the local API. */
 import type {
+  AdaptationView,
   ApprovalOutcome,
   DatasetInspection,
   DatasetSummary,
@@ -126,5 +127,24 @@ export const api = {
   profileFile: (path: string): Promise<FileProfile> => post('/api/datasets/profile', { path }),
 
   createDataset: (draft: unknown): Promise<{ dataset: DatasetSummary | null; validation?: ManifestValidationResult }> =>
-    post('/api/datasets', draft)
+    post('/api/datasets', draft),
+
+  adaptation: (datasetId: string): Promise<{ adaptation: AdaptationView }> =>
+    request(`/api/adaptation/${encodeURIComponent(datasetId)}`),
+
+  ensureAdaptation: (datasetId: string, actor: string): Promise<{ adaptation: AdaptationView }> =>
+    post(`/api/adaptation/${encodeURIComponent(datasetId)}`, { actor }),
+
+  setAdaptationRoles: (
+    datasetId: string,
+    roles: readonly { field: string; role: string; rationale?: string }[]
+  ): Promise<{ adaptation: AdaptationView }> =>
+    post(`/api/adaptation/${encodeURIComponent(datasetId)}/roles`, { roles }),
+
+  advanceAdaptation: (
+    datasetId: string,
+    step: string,
+    actor: string
+  ): Promise<{ adaptation: AdaptationView }> =>
+    post(`/api/adaptation/${encodeURIComponent(datasetId)}/advance`, { step, actor })
 };
