@@ -1,0 +1,34 @@
+{
+  "datasetId": "metropt3-aircompressor",
+  "lifecycle_before": "PROFILED",
+  "lifecycle_after": "MAPPED",
+  "mappingComplete": true,
+  "readyToCharacterize": true,
+  "canRunPENOCH": false,
+  "roles": {
+    "timestamp": "CHRONOLOGY",
+    "row_index": "FORBIDDEN",
+    "TP2": "MEASUREMENT",
+    "TP3": "MEASUREMENT",
+    "H1": "MEASUREMENT",
+    "DV_pressure": "MEASUREMENT",
+    "Reservoirs": "MEASUREMENT",
+    "Oil_temperature": "MEASUREMENT",
+    "Motor_current": "MEASUREMENT",
+    "COMP": "REGIME",
+    "DV_eletric": "REGIME",
+    "Towers": "REGIME",
+    "MPG": "REGIME",
+    "LPS": "REGIME",
+    "Pressure_switch": "REGIME",
+    "Oil_level": "REGIME",
+    "Caudal_impulses": "REGIME"
+  },
+  "unresolved": [],
+  "forbidden": [
+    "row_index"
+  ],
+  "evaluationOnly": [],
+  "rows": 1516948,
+  "fields": 17
+}

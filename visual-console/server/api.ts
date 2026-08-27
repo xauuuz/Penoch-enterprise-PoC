@@ -16,7 +16,13 @@ import type { Registry } from './bridge/index.js';
 import type { LabStore } from './store.js';
 import { latestEvidenceJudgments } from './store.js';
 import { ProfileError, profileFile } from './profile.js';
-import { manifestFromDraft, validateManifest } from './manifest.js';
+import {
+  applyManifestMapping,
+  isManifestMappingComplete,
+  manifestFromDraft,
+  mappingReadinessIssues,
+  validateManifest
+} from './manifest.js';
 import {
   RunRefusal,
   executeBenchmark,
@@ -46,6 +52,7 @@ import {
   ensureContract,
   getAdaptationView,
   readyAdapterSpec,
+  resetAdaptationContract,
   setRoles
 } from './adaptation.js';
 
@@ -323,14 +330,81 @@ async function route(req: IncomingMessage, url: URL, ctx: ApiContext): Promise<H
 
   if (path === '/api/datasets' && method === 'POST') {
     const body = await readBody(req);
-    const manifest = manifestFromDraft(body, ctx.now());
+    // Default to provisional ingest unless client explicitly completes mapping.
+    const draftBody = {
+      ...body,
+      provisional: body.provisional === false ? false : true
+    };
+    const manifest = manifestFromDraft(draftBody, ctx.now());
     const validation = validateManifest(manifest);
     if (!validation.ok) return { status: 400, body: { error: 'INVALID_MANIFEST', validation } };
     if (ctx.registry.get(manifest.id)) {
       return fail(409, 'DUPLICATE_DATASET_ID', `A dataset with id '${manifest.id}' already exists.`);
     }
     ctx.store.writeManifest(manifest);
-    return ok({ manifest, dataset: ctx.registry.get(manifest.id)?.summary ?? null });
+    // Seed Adaptation contract immediately (PROFILED + UNRESOLVED fields).
+    let adaptation = null;
+    try {
+      adaptation = ensureContract(ctx.store, manifest.id, actorOf(body), ctx.now());
+    } catch {
+      /* profile may be unreadable; dataset still exists */
+    }
+    return ok({
+      manifest,
+      dataset: ctx.registry.get(manifest.id)?.summary ?? null,
+      adaptation,
+      mappingComplete: isManifestMappingComplete(manifest),
+      mappingBlockers: mappingReadinessIssues(manifest)
+    });
+  }
+
+  // Apply human mapping from Adaptation tab onto an existing (often provisional) manifest.
+  const mapMatch = /^\/api\/datasets\/([^/]+)\/mapping$/.exec(path);
+  if (mapMatch && method === 'POST') {
+    const datasetId = decodeURIComponent(mapMatch[1]!);
+    const existing = ctx.store.readManifest(datasetId);
+    if (!existing) return fail(404, 'NO_MANIFEST', `No manifest for '${datasetId}'.`);
+    const body = await readBody(req);
+    const actor = actorOf(body);
+    const patched = applyManifestMapping(existing, {
+      systemIdentity: body.systemIdentity === 'constant' ? 'constant' : body.systemIdentity === 'column' ? 'column' : undefined,
+      systemField: typeof body.systemField === 'string' ? body.systemField : undefined,
+      constantSystemId:
+        typeof body.constantSystemId === 'string'
+          ? body.constantSystemId
+          : body.constantSystemId === null
+            ? null
+            : undefined,
+      timeField: typeof body.timeField === 'string' ? body.timeField : undefined,
+      timeUnit:
+        typeof body.timeUnit === 'string' && body.timeUnit.length > 0
+          ? (body.timeUnit as 'integer-sequence' | 'datetime' | 'elapsed-numeric')
+          : undefined,
+      measurements: Array.isArray(body.measurements)
+        ? (body.measurements as unknown[]).filter((x): x is string => typeof x === 'string')
+        : undefined,
+      conditions: Array.isArray(body.conditions)
+        ? (body.conditions as unknown[]).filter((x): x is string => typeof x === 'string')
+        : undefined,
+      evaluationOnly: Array.isArray(body.evaluationOnly)
+        ? (body.evaluationOnly as unknown[]).filter((x): x is string => typeof x === 'string')
+        : undefined
+    });
+    const complete = isManifestMappingComplete(patched);
+    const next = { ...patched, provisional: complete ? false : true };
+    const validation = validateManifest(next);
+    if (!validation.ok) return { status: 400, body: { error: 'INVALID_MANIFEST', validation } };
+    ctx.store.writeManifest(next);
+    // Drop prior contract so ensure re-seeds from the updated mapping.
+    resetAdaptationContract(ctx.store, datasetId);
+    const adaptation = ensureContract(ctx.store, datasetId, actor, ctx.now());
+    return ok({
+      manifest: next,
+      adaptation,
+      mappingComplete: complete,
+      mappingBlockers: mappingReadinessIssues(next),
+      dataset: ctx.registry.get(datasetId)?.summary ?? null
+    });
   }
 
 

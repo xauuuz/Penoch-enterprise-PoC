@@ -1,0 +1,321 @@
+{
+  "title": "MetroPT3 CHARACTERIZATION",
+  "actor": "metropt3-characterization-v1",
+  "at": "2026-08-27T18:25:25.056Z",
+  "documentationUsed": [
+    "DATA_TEST5/Data Description_Metro.pdf — Attribute Information (analogue 1–7, digital 8–15) and general APU/collection description only",
+    "Full-file telemetry profile (artifacts/_metropt3_profile.json)",
+    "Regime-conditioned telemetry stats (artifacts/_metropt3_char_stats.json) — no failure-window slicing"
+  ],
+  "outcomeInformationExcluded": [
+    "PDF section \"Failure Information\" entire table (start/end times, failure type, severity, maintenance dates)",
+    "Any known predictive windows or fault intervals from papers",
+    "No inspection of telemetry specifically around failure periods"
+  ],
+  "lifecycle": {
+    "before": "MAPPED",
+    "after": "CHARACTERIZED"
+  },
+  "roles": [
+    {
+      "field": "timestamp",
+      "role": "CHRONOLOGY",
+      "rationale": "Absolute wall-clock; file median Δt≈10s (export appears 10× downsampled vs doc 1 Hz)."
+    },
+    {
+      "field": "row_index",
+      "role": "FORBIDDEN",
+      "rationale": "Order/life proxy; age leakage if used as evidence."
+    },
+    {
+      "field": "TP2",
+      "role": "MEASUREMENT",
+      "rationale": "Doc: compressor pressure (bar). Telemetry: ~0 off/offload, ~8.4 bar mean under load."
+    },
+    {
+      "field": "TP3",
+      "role": "MEASUREMENT",
+      "rationale": "Doc: pneumatic panel pressure (bar). Stable ~9 bar across regimes."
+    },
+    {
+      "field": "H1",
+      "role": "MEASUREMENT",
+      "rationale": "Doc: pressure related to cyclonic separator filter discharge drop (bar). Low under load, ~TP3 when offloaded."
+    },
+    {
+      "field": "DV_pressure",
+      "role": "MEASUREMENT",
+      "rationale": "Doc: dryer-tower discharge pressure drop (bar); near-zero reading associated with under-load operation."
+    },
+    {
+      "field": "Reservoirs",
+      "role": "MEASUREMENT",
+      "rationale": "Doc: downstream reservoir pressure (bar); should track TP3. Telemetry: Res−TP3 median ≈ 0."
+    },
+    {
+      "field": "Oil_temperature",
+      "role": "MEASUREMENT",
+      "rationale": "Doc: compressor oil temperature (°C). Higher mean under load (~66°C) than offload (~62°C)."
+    },
+    {
+      "field": "Motor_current",
+      "role": "MEASUREMENT",
+      "rationale": "Doc: one phase motor current (A); ~0 off, ~4 offload, ~7 load, ~9 start. Telemetry bands match roughly."
+    },
+    {
+      "field": "COMP",
+      "role": "REGIME",
+      "rationale": "Doc: intake-valve signal; active ⇒ no intake ⇒ off or offloaded. Primary load-regime bit."
+    },
+    {
+      "field": "DV_eletric",
+      "role": "REGIME",
+      "rationale": "Doc: outlet-valve control; active ⇒ under load. Primary load-regime bit (near-complement of COMP)."
+    },
+    {
+      "field": "MPG",
+      "role": "REGIME",
+      "rationale": "Doc: load-start command when APU pressure <8.2 bar; tracks COMP (~99.6% agreement). Load-regime family."
+    },
+    {
+      "field": "Towers",
+      "role": "REGIME",
+      "rationale": "Doc: selects which air-dryer tower is active. Sub-regime for dryer path, not train-load."
+    },
+    {
+      "field": "LPS",
+      "role": "CONTEXT",
+      "rationale": "Doc: protective flag when pressure <7 bar. Rare (~0.34%). Context/protection, not continuous load regime."
+    },
+    {
+      "field": "Pressure_switch",
+      "role": "CONTEXT",
+      "rationale": "Doc: detects dryer-tower discharge. Almost always active in file (~99%) — weak conditioner; context/event."
+    },
+    {
+      "field": "Oil_level",
+      "role": "CONTEXT",
+      "rationale": "Doc: active when oil BELOW expected. Active ~90% of rows — polarity/threshold confounds; not a load REGIME."
+    },
+    {
+      "field": "Caudal_impulses",
+      "role": "CONTEXT",
+      "rationale": "Doc: air-flow pulse signal APU→reservoirs. Binary in file; flow-presence context, not load regime."
+    }
+  ],
+  "behaviors": [
+    {
+      "pattern": "regime_conditioned_deviation",
+      "fields": [
+        "TP2",
+        "Motor_current",
+        "H1",
+        "DV_pressure",
+        "COMP",
+        "DV_eletric"
+      ],
+      "note": "Load vs off/offload splits analogue means sharply (TP2, motor current, H1). Compare analogues within load class."
+    },
+    {
+      "pattern": "cross_variable_agreement",
+      "fields": [
+        "TP3",
+        "Reservoirs"
+      ],
+      "note": "Doc expects Reservoirs≈TP3; sample Res−TP3 median 0, p05/p95 within ±0.004 bar."
+    },
+    {
+      "pattern": "cross_variable_agreement",
+      "fields": [
+        "COMP",
+        "MPG"
+      ],
+      "note": "MPG and COMP agree on ~99.6% of rows (doc: MPG activates COMP-like behaviour)."
+    },
+    {
+      "pattern": "cross_variable_divergence",
+      "fields": [
+        "COMP",
+        "DV_eletric"
+      ],
+      "note": "Dominant joints COMP1/DVe0 (offload/off) and COMP0/DVe1 (under load); small COMP1/DVe1 and COMP0/DVe0 minorities."
+    },
+    {
+      "pattern": "stability",
+      "fields": [
+        "TP3",
+        "Reservoirs"
+      ],
+      "note": "Panel/reservoir pressure remain relatively stable (~9 bar) across primary regimes vs TP2 which is regime-bimodal."
+    },
+    {
+      "pattern": "excursion",
+      "fields": [
+        "Motor_current"
+      ],
+      "note": "Doc start band ~9A is extremely rare in file (44 rows >8A); sustained load ~5–8A more common."
+    },
+    {
+      "pattern": "persistent_deviation",
+      "fields": [
+        "Oil_temperature"
+      ],
+      "note": "Oil temp elevated under load vs offload; slow thermal state — regime-condition before interpreting drift."
+    }
+  ],
+  "confounders": [
+    {
+      "id": "load-regime",
+      "kind": "regime",
+      "fieldRef": "DV_eletric",
+      "note": "Under-load vs off/offload dominates TP2, H1, motor current, DV_pressure, oil temp. Unconditioned drift is confounded."
+    },
+    {
+      "id": "mpg-comp-coupling",
+      "kind": "correlated-evidence",
+      "fieldRef": "MPG",
+      "note": "MPG≈COMP; dual-firing is not independent corroboration."
+    },
+    {
+      "id": "thermal-inertia",
+      "kind": "regime",
+      "fieldRef": "Oil_temperature",
+      "note": "Oil temperature lags load changes; post-load heat soak can look like deterioration if unconditioned."
+    },
+    {
+      "id": "sampling-downsample",
+      "kind": "sampling-artifact",
+      "note": "Doc claims 1 Hz / 15.1M points; this CSV has 1.52M rows at ~10s median — export downsampling; short events undersampled."
+    },
+    {
+      "id": "gap-hours",
+      "kind": "sampling-artifact",
+      "note": "Multi-hour gaps present; do not interpolate across gaps into evidence."
+    },
+    {
+      "id": "oil-level-polarity-frequency",
+      "kind": "sampling-artifact",
+      "fieldRef": "Oil_level",
+      "note": "Doc: active when oil low; file has ~90% active — threshold/polarity may not match naive interpretation."
+    },
+    {
+      "id": "pressure-switch-near-constant",
+      "kind": "sampling-artifact",
+      "fieldRef": "Pressure_switch",
+      "note": "~99% active; little contrast for conditioning."
+    },
+    {
+      "id": "chronology-age",
+      "kind": "chronology-age",
+      "fieldRef": "timestamp",
+      "note": "Long calendar span Feb–Sep 2020; age-only baselines required in any later evaluation."
+    }
+  ],
+  "leakage": {
+    "futureInformationRisk": true,
+    "futureInformationNote": "Checkpoint policy still open; any future-window feature would leak. Causality: only t≤checkpoint.",
+    "targetLeakage": false,
+    "targetLeakageNote": "No failure labels in CSV. PDF failure table EXCLUDED from this characterization and from contract inputs.",
+    "evaluationProtocolLeakage": true,
+    "evaluationProtocolNote": "Company failure/maintenance reports exist in PDF but are firewall-excluded until a future EVALUATION_ONLY reveal step.",
+    "ageTimeProxyRisk": true,
+    "ageTimeProxyNote": "row_index FORBIDDEN; elapsed time from timestamp must not be used as health evidence.",
+    "regimeProxyRisk": true,
+    "regimeProxyNote": "Load bits (COMP/DV_eletric/MPG) and rare LPS must not be treated as degradation labels. Oil_level active≠failure.",
+    "derivedVariableLeakage": false,
+    "derivedVariableNote": "Res−TP3 and load-class labels are derived from allowed fields only; still not evaluation targets.",
+    "note": "Outcome chronology from documentation was not read into evidence design."
+  },
+  "chronology": {
+    "timeField": "timestamp",
+    "kind": "timestamp-absolute",
+    "asyncVariables": false,
+    "samplingNote": "Official doc: 1 Hz logging. This CSV: median Δt≈10s, 1,516,948 rows (likely 10s decimation of 1 Hz stream). Gaps up to hours.",
+    "checkpointPolicy": "Candidates only (no numeric pick for eval gain): (a) every completed sample row; (b) fixed wall-clock buckets e.g. 1–10 min; (c) load-regime transition edges + periodic heartbeats. Must remain causal (t≤checkpoint).",
+    "gapsHandling": "Candidate: emit insufficient_data / no-evidence across gaps; never interpolate analogues across multi-hour holes. Policy not finalized.",
+    "duplicateHandling": "No equal timestamps observed in profiled pairs; if found, last-write or reject-duplicate — TBD.",
+    "causalityNote": "State at checkpoint t may consume only information available at or before t."
+  },
+  "regimeModel": {
+    "primaryLoad": {
+      "under_load": "DV_eletric=1 (typically COMP=0)",
+      "off_or_offload": "COMP=1 (typically DV_eletric=0)",
+      "minority": "COMP0/DVe0 and COMP1/DVe1 small residual joints"
+    },
+    "counts": {
+      "off_or_offload": 1263084,
+      "under_load": 243638,
+      "other": 10226
+    },
+    "dryerSubRegime": "Towers selects dryer tower path",
+    "protectionContext": [
+      "LPS",
+      "Oil_level",
+      "Pressure_switch"
+    ],
+    "flowContext": [
+      "Caudal_impulses"
+    ]
+  },
+  "conditioningRelationships": [
+    "TP2, Motor_current, H1, DV_pressure, Oil_temperature MUST be interpreted conditional on load class (COMP/DV_eletric)",
+    "TP3 and Reservoirs are cross-checks (agreement), less load-bimodal than TP2",
+    "Dryer-related H1/DV_pressure/Pressure_switch/Towers form a secondary conditioning family",
+    "Do not use MPG as independent confirmation of COMP"
+  ],
+  "candidateEvidenceQuestions": [
+    {
+      "id": "load-pressure-delivery",
+      "measurement": "TP2 (and/or DV_pressure) within under_load class",
+      "physical": "Compressor discharge pressure while commanded under load",
+      "question": "Does load-conditioned TP2 show persistent deviation from a load-class baseline (without using failure labels)?"
+    },
+    {
+      "id": "panel-reservoir-tracking",
+      "measurement": "Reservoirs − TP3",
+      "physical": "Downstream reservoir vs pneumatic panel pressure",
+      "question": "Does panel/reservoir agreement break (divergence) in a sustained way?"
+    },
+    {
+      "id": "motor-load-current",
+      "measurement": "Motor_current within under_load / offload classes",
+      "physical": "Phase current vs expected load band (~4A offload, ~7A load)",
+      "question": "Does regime-conditioned current depart persistently from band without treating load bits as health?"
+    },
+    {
+      "id": "oil-thermal",
+      "measurement": "Oil_temperature within load class + thermal lag awareness",
+      "physical": "Lube oil temperature",
+      "question": "Is there sustained thermal elevation beyond load-explained heat?"
+    },
+    {
+      "id": "separator-dryer-path",
+      "measurement": "H1 / DV_pressure conditioned on Towers and load",
+      "physical": "Separator/dryer pressure-drop path",
+      "question": "Do dryer/separator related pressures show persistent regime-conditioned deviation?"
+    },
+    {
+      "id": "protection-context-rate",
+      "measurement": "LPS (and cautiously Oil_level) event rates",
+      "physical": "Low-pressure protection / oil-below flag",
+      "question": "Do protection-context flags become more frequent as context — not as direct SoH labels?"
+    }
+  ],
+  "remainingUnknowns": [
+    "Exact checkpoint cadence not chosen",
+    "Oil_level polarity vs ~90% active rate unexplained without further instrumentation notes",
+    "Whether Caudal_impulses can be turned into a flow rate (currently binary in CSV)",
+    "How to treat minority COMP/DV_eletric joint states",
+    "Full pneumatic schematic details only referenced as paper Figure 4 — not in local PDF figures extracted as text",
+    "Evaluation labels remain unavailable until explicit firewalled reveal"
+  ],
+  "readyForEvidencePreregistration": true,
+  "standingConstraintsHonored": {
+    "coreUntouched": true,
+    "priorAdaptersUntouched": true,
+    "noFailureChronologyUsed": true,
+    "noAdapter": true,
+    "noPENOCHRun": true,
+    "noExperimentalNumericsAssigned": true
+  }
+}

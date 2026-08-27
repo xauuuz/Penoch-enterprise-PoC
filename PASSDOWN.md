@@ -1459,3 +1459,96 @@ No battery code written · no thresholds/deltas/weights assigned · core untouch
 **Gates:** tsc --noEmit PASS; adaptation tests 17/17; lab manifest 39/39; core hashes 38/38 post-integrity.
 
 **READY FOR UNSEEN DATASET #5: YES** â€” do not onboard #5 in this task.
+
+---
+
+# VISUAL LAB — provisional ingest (no mandatory mapping at Add Dataset)
+
+**Status:** complete
+
+**Workflow change:** Upload → provisional ingest → Adaptation → human mapping → readiness
+
+**Key changes:**
+- `manifest.provisional` allows empty identity/chronology/measurements at ingest
+- `mappingReadinessIssues` / `isManifestMappingComplete` are readiness gates (not upload gates)
+- Add Dataset UI: name/id + profile only; all fields UNRESOLVED
+- Adaptation tab: identity & chronology mapping + existing role/approval gates
+- `POST /api/datasets/:id/mapping` applies human mapping and re-seeds contract
+- Provisional contracts seed as **PROFILED** (not MAPPED)
+
+**Preserved:** completed manifests, core, adapters, evaluation firewall
+
+**UNSEEN DATASET CAN BE INGESTED WITHOUT PRIOR KNOWLEDGE: YES**
+
+Do not onboard MetroPT-3 in this task.
+
+---
+
+# METROPT3 MAPPING (unseen dataset #5 — Adaptation only)
+
+**Source:** `DATA_TEST5/MetroPT3(AirCompressor).csv`  
+**Artifact:** `artifacts/metropt3-adaptation-mapping.md` + Lab manifest/contract `metropt3-aircompressor`
+
+**Full-file profile:** 1,516,948 rows × 17 fields; timestamp 2020-02-01 → 2020-09-01; median Δt 10 s; 0% missing.
+
+**Mapping:** constant system `metropt3-aircompressor`; chronology `timestamp` (datetime); 7 MEASUREMENT; 8 REGIME (binary); `row_index` FORBIDDEN; no EVALUATION_ONLY; no external GT/PDF.
+
+**Lifecycle:** PROFILED → **MAPPED** (stopped; not forced to ADAPTER_SPEC_READY).
+
+**MAPPING COMPLETE: YES** · **READY TO CHARACTERIZE: YES** · **PENOCH run: blocked** · **Adapter: not built**
+
+---
+
+# METROPT3 CHARACTERIZATION (complete)
+
+**Artifact:** `artifacts/metropt3-characterization.md` + `.json`  
+**Contract lifecycle:** MAPPED → **CHARACTERIZED**  
+**Docs used:** sensor Attribute Information only from `Data Description_Metro.pdf`  
+**Excluded:** entire PDF Failure Information table (dates, maintenance, severity)  
+**Roles refined:** LPS / Pressure_switch / Oil_level / Caudal_impulses → CONTEXT; load bits stay REGIME  
+**No** deltas/thresholds/adapter/PENOCH run  
+**READY FOR EVIDENCE PREREGISTRATION: YES**
+
+---
+
+# METROPT3 EVIDENCE PREREGISTRATION (frozen)
+
+**Artifacts:** `artifacts/metropt3-preregistration.md` + `.json`  
+**Contract lifecycle:** CHARACTERIZED → **EVIDENCE_PROPOSED**  
+**Checkpoint:** 5-min causal wall-clock buckets; hard gap >30 min breaks episodes  
+**Families F1–F6:** load-pressure, panel-reservoir, motor-current, oil-thermal, separator-dryer, protection-context (non-structural alone)  
+**Promote:** ≥2 independent families; F4 cannot solo; F1+F5 pneumatic cluster; anti-stack cooldown/rearm  
+**Recover:** strict multi-family in-class normalization; forbids offload/cool/gap false recovery  
+**Layer C:** firewalled (no failure/maintenance used)  
+**signalDeltaAssigned:** all false  
+**PREREGISTRATION FROZEN: YES** · **READY FOR ONE IMPLEMENTATION + FROZEN RUN: YES**  
+**Not done:** adapter, PENOCH run, Layer C reveal, core changes
+
+---
+
+# METROPT3 v1 EXPERIMENT (complete)
+
+**Artifacts:** `artifacts/metropt3-v1-run.json` (runHash `dad6cd2e…`), `artifacts/metropt3-v1-evaluation.json`, `artifacts/metropt3-v1-results.md`
+**Contract:** prereg frozen; Layer C only post-hash from PDF Failure Information.
+**Outcome:** **INCONCLUSIVE** (age-like integrity ρ≈−0.78; 18 early FPs; F4 in 90% declines; metric floor; some failure-window coincidences).
+**Core modification justified:** **NO**
+**Gates:** metro tests 13/13; tsc clean after freeze-tool direction field fix; core 38/38.
+**STOP** — one implementation, one frozen run, one evaluation, no post-reveal tuning.
+
+
+---
+
+# EXPERIMENT PROTOCOL v1.0 (canonical documentation)
+
+**Artifact:** `EXPERIMENT_PROTOCOL.md` (root)  
+**Index:** `ARCHITECTURE_INDEX.md` points agents here first for experiment law.
+
+Consolidates permanent rules from C-MAPSS, Milling, Algae, Battery RW9, Adaptation Contract, Visual Lab provisional ingest, and MetroPT3 — **no new methodology, no code changes**.
+
+- Workflow: INGEST → PROFILE → MAP → CHARACTERIZE → PREREGISTER → IMPLEMENT ONCE → TEST → FREEZE RUN+HASH → REVEAL GT → EVALUATE → CLASSIFY → STOP
+- Permanent vs domain-specific decisions explicitly separated (do not copy Battery/Metro thresholds as defaults)
+- Command vocabulary: INGEST / MAP / CHARACTERIZE / PREREGISTER / RUN FROZEN EXPERIMENT / EVALUATE / STATUS (each with mandatory STOP)
+- Agent startup: Protocol → Architecture Index → PASSDOWN → stage files only → continue from lifecycle state
+
+**Documentation only.** Core, adapters, domains, tests, thresholds, and frozen results untouched.
+

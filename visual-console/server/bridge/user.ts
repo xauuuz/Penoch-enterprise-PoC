@@ -49,7 +49,9 @@ function numeric(v: unknown): number | null {
 }
 
 function chronologyValue(manifest: DatasetManifest, row: Row): number | null {
-  const raw = row[manifest.timeField];
+  const field = (manifest.timeField ?? '').trim();
+  if (!field) return null;
+  const raw = row[field];
   if (manifest.timeUnit === 'datetime') {
     const t = typeof raw === 'string' ? Date.parse(raw) : NaN;
     return Number.isNaN(t) ? numeric(raw) : t;
@@ -63,14 +65,22 @@ function chronologyValue(manifest: DatasetManifest, row: Row): number | null {
  * so a dataset with no id column still resolves to exactly one system.
  */
 function systemIdOf(manifest: DatasetManifest, row: Row): string {
-  return manifest.systemIdentity === 'constant'
-    ? (manifest.constantSystemId ?? '')
-    : String(row[manifest.systemField]);
+  if (manifest.systemIdentity === 'constant') {
+    const id = (manifest.constantSystemId ?? '').trim();
+    return id.length > 0 ? id : '__unresolved_system__';
+  }
+  const field = (manifest.systemField ?? '').trim();
+  if (!field) return '__unresolved_system__';
+  const v = row[field];
+  if (v === undefined || v === null || String(v).trim().length === 0) return '__unresolved_system__';
+  return String(v);
 }
 
 /** Human-facing name for the identity dimension — a column name, or 'system' when constant. */
 function entityLabelOf(manifest: DatasetManifest): string {
-  return manifest.systemIdentity === 'constant' ? 'system' : manifest.systemField;
+  if (manifest.systemIdentity === 'constant') return 'system';
+  const f = (manifest.systemField ?? '').trim();
+  return f.length > 0 ? f : 'system (unresolved)';
 }
 
 function roleOf(manifest: DatasetManifest, name: string): VariableProfile['role'] {
@@ -112,7 +122,15 @@ export function createUserBridge(manifest: DatasetManifest): LabDatasetBridge {
       pipelines: [],
       evaluationFields: [...manifest.evaluationOnly],
       evaluationAvailable: manifest.evaluationOnly.length > 0,
-      notes: [UNMAPPED_REFUSAL]
+      notes: [
+        UNMAPPED_REFUSAL,
+        ...(manifest.provisional
+          ? [
+              'PROVISIONAL INGEST: identity/chronology/roles are not yet declared. ' +
+                'Open the Adaptation tab to map fields. PENOCH run remains blocked.'
+            ]
+          : [])
+      ]
     };
   };
 
@@ -130,7 +148,7 @@ export function createUserBridge(manifest: DatasetManifest): LabDatasetBridge {
       .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
       .map(([id, ts]) => ({
         id,
-        label: manifest.systemIdentity === 'constant' ? id : `${manifest.systemField} ${id}`,
+        label: manifest.systemIdentity === 'constant' || !(manifest.systemField ?? '').trim() ? id : `${manifest.systemField} ${id}`,
         sampleCount: rows.filter((r) => systemIdOf(manifest, r) === id).length,
         chronologyFrom: ts.length ? Math.min(...ts) : null,
         chronologyTo: ts.length ? Math.max(...ts) : null

@@ -80,21 +80,34 @@ export function adaptationFromManifest(
     });
   }
 
+  const mappingComplete =
+    Boolean(manifest.timeField && String(manifest.timeField).trim()) &&
+    (isConstant
+      ? Boolean(manifest.constantSystemId && String(manifest.constantSystemId).trim())
+      : Boolean(manifest.systemField && String(manifest.systemField).trim())) &&
+    manifest.provisional !== true;
+
+  const state = mappingComplete ? 'MAPPED' : 'PROFILED';
+
   return {
     version: ADAPTATION_CONTRACT_VERSION,
-    state: 'MAPPED',
+    state,
     dataset: {
       id: manifest.id,
       source: manifest.sourcePath,
       versionOrHash: datasetHash,
-      provenanceNote: `Seeded from Visual Lab manifest declared by ${manifest.createdBy}.`
+      provenanceNote: manifest.provisional
+        ? `Provisional ingest from Visual Lab by ${manifest.createdBy}; mapping deferred to Adaptation.`
+        : `Seeded from Visual Lab manifest declared by ${manifest.createdBy}.`
     },
     systemIdentity,
     chronology: {
       timeField: manifest.timeField,
       kind: chronologyKindFromUnit(manifest.timeUnit),
       asyncVariables: false,
-      samplingNote: 'Unknown until characterized; async sampling not yet assessed.',
+      samplingNote: mappingComplete
+        ? 'Unknown until characterized; async sampling not yet assessed.'
+        : 'Chronology not yet human-declared (provisional ingest).',
       checkpointPolicy: 'Not yet chosen; causality rule: state at t consumes only information <= t.',
       gapsHandling: 'Not yet decided.',
       duplicateHandling: 'Not yet decided.',
@@ -116,7 +129,7 @@ export function adaptationFromManifest(
     approvals: null,
     aiProposals: [],
     adapterSpec: null,
-    lifecycleLog: [{ from: 'RAW', to: 'MAPPED', at: now, by }]
+    lifecycleLog: [{ from: 'RAW', to: state, at: now, by }]
   };
 }
 

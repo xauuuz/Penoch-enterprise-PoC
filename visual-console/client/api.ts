@@ -126,8 +126,33 @@ export const api = {
 
   profileFile: (path: string): Promise<FileProfile> => post('/api/datasets/profile', { path }),
 
-  createDataset: (draft: unknown): Promise<{ dataset: DatasetSummary | null; validation?: ManifestValidationResult }> =>
-    post('/api/datasets', draft),
+  createDataset: (draft: unknown): Promise<{
+    dataset: DatasetSummary | null;
+    adaptation?: AdaptationView | null;
+    mappingComplete?: boolean;
+    mappingBlockers?: ManifestValidationResult['issues'];
+    validation?: ManifestValidationResult;
+  }> => post('/api/datasets', draft),
+
+  applyDatasetMapping: (
+    datasetId: string,
+    mapping: {
+      systemIdentity?: 'column' | 'constant';
+      systemField?: string;
+      constantSystemId?: string | null;
+      timeField?: string;
+      timeUnit?: string;
+      measurements?: readonly string[];
+      conditions?: readonly string[];
+      evaluationOnly?: readonly string[];
+      actor?: string;
+    }
+  ): Promise<{
+    adaptation: AdaptationView;
+    mappingComplete: boolean;
+    mappingBlockers: ManifestValidationResult['issues'];
+    dataset: DatasetSummary | null;
+  }> => post(`/api/datasets/${encodeURIComponent(datasetId)}/mapping`, mapping),
 
   adaptation: (datasetId: string): Promise<{ adaptation: AdaptationView }> =>
     request(`/api/adaptation/${encodeURIComponent(datasetId)}`),

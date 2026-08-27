@@ -96,6 +96,7 @@ export function renderAdaptation(host: HTMLElement): void {
 
   host.appendChild(lifecycleCard(a));
   host.appendChild(readinessCard(a));
+  host.appendChild(mappingCard(a, dsId));
   if (a.profile) host.appendChild(profileCard(a));
   host.appendChild(rolesCard(a, dsId));
   host.appendChild(leakageCard(a));
@@ -114,6 +115,154 @@ async function ensureFresh(datasetId: string): Promise<void> {
     patch({ busy: null });
     toast(err instanceof ApiFailure ? err.message : String(err), 'error');
   }
+}
+
+
+function mappingCard(a: NonNullable<typeof state.adaptation>, datasetId: string): HTMLElement {
+  const kids: HTMLElement[] = [];
+  kids.push(
+    el(
+      'p',
+      { class: 'muted' },
+      'Declare system identity and chronology here (not at Add Dataset). ' +
+        'Saving mapping updates the Lab manifest and re-seeds the Adaptation contract. ' +
+        'Variable roles are edited below separately.'
+    )
+  );
+
+  const isConstant = a.contract && typeof a.contract === 'object' && (a.contract as { systemIdentity?: { mode?: string } }).systemIdentity?.mode === 'constant';
+  let systemIdentity: 'column' | 'constant' = isConstant ? 'constant' : 'column';
+  let systemField = '';
+  let constantSystemId = datasetId;
+  let timeField = '';
+  let timeUnit = 'integer-sequence';
+  // Prefill from contract if present
+  try {
+    const c = a.contract as {
+      systemIdentity?: { mode?: string; systemField?: string | null; constantSystemId?: string | null };
+      chronology?: { timeField?: string; kind?: string };
+    };
+    if (c.systemIdentity?.mode === 'constant') {
+      systemIdentity = 'constant';
+      constantSystemId = c.systemIdentity.constantSystemId ?? datasetId;
+    } else {
+      systemField = c.systemIdentity?.systemField ?? '';
+    }
+    timeField = c.chronology?.timeField ?? '';
+    const kind = c.chronology?.kind;
+    if (kind === 'timestamp-absolute') timeUnit = 'datetime';
+    else if (kind === 'timestamp-relative') timeUnit = 'elapsed-numeric';
+    else timeUnit = 'integer-sequence';
+  } catch {
+    /* ignore */
+  }
+
+  const fieldNames = a.profile?.fields.map((f) => f.name) ?? a.roles.map((r) => r.field);
+
+  const idMode = el(
+    'select',
+    {
+      class: 'input',
+      onchange: (ev: Event) => {
+        systemIdentity = (ev.target as HTMLSelectElement).value === 'constant' ? 'constant' : 'column';
+      }
+    },
+    el('option', { value: 'column' }, 'From column'),
+    el('option', { value: 'constant' }, 'Constant system id')
+  ) as HTMLSelectElement;
+  idMode.value = systemIdentity;
+
+  const sysFieldSel = el('select', { class: 'input' }) as HTMLSelectElement;
+  sysFieldSel.appendChild(el('option', { value: '' }, '— unresolved —'));
+  for (const n of fieldNames) {
+    const o = el('option', { value: n }, n) as HTMLOptionElement;
+    if (n === systemField) o.selected = true;
+    sysFieldSel.appendChild(o);
+  }
+
+  const constInput = el('input', {
+    class: 'input mono',
+    type: 'text',
+    value: constantSystemId
+  }) as HTMLInputElement;
+
+  const timeSel = el('select', { class: 'input' }) as HTMLSelectElement;
+  timeSel.appendChild(el('option', { value: '' }, '— unresolved —'));
+  for (const n of fieldNames) {
+    const o = el('option', { value: n }, n) as HTMLOptionElement;
+    if (n === timeField) o.selected = true;
+    timeSel.appendChild(o);
+  }
+
+  const unitSel = el(
+    'select',
+    { class: 'input' },
+    el('option', { value: 'integer-sequence' }, 'integer-sequence'),
+    el('option', { value: 'datetime' }, 'datetime'),
+    el('option', { value: 'elapsed-numeric' }, 'elapsed-numeric')
+  ) as HTMLSelectElement;
+  unitSel.value = timeUnit;
+
+  kids.push(
+    el(
+      'div',
+      { class: 'field-grid' },
+      el('label', { class: 'field' }, el('span', {}, 'System identity'), idMode),
+      el('label', { class: 'field' }, el('span', {}, 'System field (column mode)'), sysFieldSel),
+      el('label', { class: 'field' }, el('span', {}, 'Constant system id'), constInput),
+      el('label', { class: 'field' }, el('span', {}, 'Chronology field'), timeSel),
+      el('label', { class: 'field' }, el('span', {}, 'Chronology type'), unitSel)
+    )
+  );
+
+  kids.push(
+    el(
+      'button',
+      {
+        class: 'btn primary',
+        onclick: () =>
+          void (async () => {
+            patch({ busy: 'Saving mapping…' });
+            try {
+              // Derive measurements from current MEASUREMENT roles; identity/chronology from form.
+              const measurements = a.roles.filter((r) => r.role === 'MEASUREMENT').map((r) => r.field);
+              const conditions = a.roles.filter((r) => r.role === 'REGIME' || r.role === 'CONTEXT').map((r) => r.field);
+              const evaluationOnly = a.roles.filter((r) => r.role === 'EVALUATION_ONLY').map((r) => r.field);
+              const mode = idMode.value === 'constant' ? 'constant' : 'column';
+              const res = await api.applyDatasetMapping(datasetId, {
+                systemIdentity: mode,
+                systemField: mode === 'column' ? sysFieldSel.value : '',
+                constantSystemId: mode === 'constant' ? constInput.value.trim() : null,
+                timeField: timeSel.value,
+                timeUnit: unitSel.value,
+                measurements,
+                conditions,
+                evaluationOnly,
+                actor: actorOrDefault()
+              });
+              patch({ adaptation: res.adaptation, busy: null });
+              const { datasets } = await api.datasets();
+              patch({ datasets });
+              toast(
+                res.mappingComplete
+                  ? `Mapping complete — contract state ${res.adaptation.state}`
+                  : `Mapping saved (still incomplete: ${res.mappingBlockers.map((b) => b.code).join(', ') || 'gaps'})`,
+                res.mappingComplete ? 'ok' : 'error'
+              );
+            } catch (err) {
+              patch({ busy: null });
+              toast(err instanceof ApiFailure ? err.message : String(err), 'error');
+            }
+          })()
+      },
+      'Save identity & chronology'
+    )
+  );
+
+  if (a.state === 'PROFILED' || a.state === 'RAW') {
+    kids.push(badge('Awaiting human mapping', 'warn'));
+  }
+  return card('Identity & chronology (Adaptation)', 'human', ...kids);
 }
 
 function lifecycleCard(a: NonNullable<typeof state.adaptation>): HTMLElement {

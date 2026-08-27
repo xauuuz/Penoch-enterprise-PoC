@@ -1,0 +1,226 @@
+{
+  "version": "metropt3-prereg-v1",
+  "frozenAt": "2026-08-27T18:42:09.591Z",
+  "actor": "metropt3-preregistration-v1",
+  "datasetId": "metropt3-aircompressor",
+  "lifecycle": {
+    "before": "CHARACTERIZED",
+    "after": "EVIDENCE_PROPOSED"
+  },
+  "artifactMd": "artifacts/metropt3-preregistration.md",
+  "layerC": "FIREWALLED — not used",
+  "families": [
+    {
+      "id": "F1-load-pressure-delivery",
+      "sourceVariables": [
+        "TP2",
+        "DV_eletric"
+      ],
+      "behavior": "regime_conditioned_deviation",
+      "signalDeltaAssigned": false
+    },
+    {
+      "id": "F2-panel-reservoir-tracking",
+      "sourceVariables": [
+        "Reservoirs",
+        "TP3"
+      ],
+      "behavior": "cross_variable_divergence",
+      "signalDeltaAssigned": false
+    },
+    {
+      "id": "F3-motor-load-current",
+      "sourceVariables": [
+        "Motor_current",
+        "DV_eletric",
+        "COMP"
+      ],
+      "behavior": "regime_conditioned_deviation",
+      "signalDeltaAssigned": false
+    },
+    {
+      "id": "F4-oil-thermal",
+      "sourceVariables": [
+        "Oil_temperature",
+        "DV_eletric",
+        "COMP"
+      ],
+      "behavior": "persistent_deviation",
+      "signalDeltaAssigned": false
+    },
+    {
+      "id": "F5-separator-dryer-path",
+      "sourceVariables": [
+        "H1",
+        "DV_pressure",
+        "Towers",
+        "DV_eletric"
+      ],
+      "behavior": "regime_conditioned_deviation",
+      "signalDeltaAssigned": false
+    },
+    {
+      "id": "F6-protection-context",
+      "sourceVariables": [
+        "LPS",
+        "Oil_level",
+        "Pressure_switch",
+        "Caudal_impulses"
+      ],
+      "behavior": "excursion",
+      "signalDeltaAssigned": false
+    }
+  ],
+  "parameters": {
+    "checkpointBucketSec": {
+      "value": 300,
+      "experimental": true,
+      "purpose": "Wall-clock bucket",
+      "basis": "~30 samples at 10s median"
+    },
+    "minSamplesInClass": {
+      "value": 5,
+      "experimental": true,
+      "purpose": "Min in-class samples/bucket",
+      "basis": "Avoid tiny-bucket noise"
+    },
+    "baselineBuckets": {
+      "value": 2016,
+      "experimental": true,
+      "purpose": "Early baseline (~7d)",
+      "basis": "Load-class stats vs full span"
+    },
+    "zEnter": {
+      "value": 2,
+      "experimental": true,
+      "purpose": "Episode enter",
+      "basis": "Conventional robust z"
+    },
+    "zExit": {
+      "value": 1,
+      "experimental": true,
+      "purpose": "Episode exit hysteresis",
+      "basis": "Below zEnter"
+    },
+    "spikeCapZ": {
+      "value": 6,
+      "experimental": true,
+      "purpose": "Spike cap",
+      "basis": "Single-sample influence limit"
+    },
+    "persistBuckets": {
+      "value": 6,
+      "experimental": true,
+      "purpose": "Non-thermal persist",
+      "basis": "~30min multi-bucket"
+    },
+    "persistBucketsThermal": {
+      "value": 12,
+      "experimental": true,
+      "purpose": "F4 persist",
+      "basis": "Thermal inertia"
+    },
+    "thermalSettleBuckets": {
+      "value": 3,
+      "experimental": true,
+      "purpose": "Post load-on F4 exclusion",
+      "basis": "Oil lag"
+    },
+    "yMinFamilies": {
+      "value": 2,
+      "experimental": true,
+      "purpose": "Independent votes to promote",
+      "basis": "Cross-family discipline"
+    },
+    "ySpanBuckets": {
+      "value": 12,
+      "experimental": true,
+      "purpose": "Vote span",
+      "basis": "~60min window"
+    },
+    "cooldownBuckets": {
+      "value": 36,
+      "experimental": true,
+      "purpose": "Anti-stack cooldown",
+      "basis": "~3h same cluster"
+    },
+    "rearmQuietBuckets": {
+      "value": 72,
+      "experimental": true,
+      "purpose": "Rearm quiet",
+      "basis": "~6h new material"
+    },
+    "recoverPersistBuckets": {
+      "value": 12,
+      "experimental": true,
+      "purpose": "Recovery persist",
+      "basis": "~60min in-band"
+    },
+    "recoverLookbackBuckets": {
+      "value": 576,
+      "experimental": true,
+      "purpose": "Prior adverse lookback",
+      "basis": "~48h"
+    },
+    "hardGapSec": {
+      "value": 1800,
+      "experimental": true,
+      "purpose": "Hard gap",
+      "basis": "Multi-hour gaps in profile"
+    },
+    "softGapSec": {
+      "value": 60,
+      "experimental": true,
+      "purpose": "Soft gap mark",
+      "basis": "Above 10s cadence"
+    },
+    "pneumaticClusterIds": {
+      "value": [
+        "F1-load-pressure-delivery",
+        "F5-separator-dryer-path"
+      ],
+      "experimental": true,
+      "purpose": "Double-count guard",
+      "basis": "Shared pneumatic plant"
+    }
+  },
+  "checkpoint": {
+    "policy": "5min-wall-clock-causal-buckets",
+    "bucketSec": 300,
+    "hardGapSec": 1800,
+    "softGapSec": 60
+  },
+  "promotion": {
+    "yMinFamilies": 2,
+    "ySpanBuckets": 12,
+    "thermalSoloPromote": false,
+    "f6Structural": false,
+    "pneumaticCluster": true
+  },
+  "recovery": {
+    "falseRecoveryForbidden": [
+      "offload_only",
+      "cooling_only",
+      "single_bucket",
+      "gap_credit",
+      "regime_flip_only"
+    ],
+    "requirePriorDeterioration": true,
+    "requireComparableLoadClass": true
+  },
+  "baselines": [
+    "age-only",
+    "regime-only",
+    "temperature-only",
+    "single-family"
+  ],
+  "outcomeClasses": [
+    "SUCCESS",
+    "PARTIALLY_INFORMATIVE",
+    "INCONCLUSIVE",
+    "FAILED"
+  ],
+  "preregistrationFrozen": true,
+  "readyForOneImplementationAndFrozenRun": true,
+  "coreModificationJustified": false
+}

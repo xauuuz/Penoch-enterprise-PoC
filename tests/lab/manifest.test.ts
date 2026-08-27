@@ -53,11 +53,26 @@ describe('manifest validation', () => {
     }
   });
 
-  it('requires a name, source path, system field and time field', () => {
+  it('requires a name, source path, system field and time field (non-provisional)', () => {
     expect(codes(baseManifest({ name: '  ' }))).toContain('MISSING_NAME');
     expect(codes(baseManifest({ sourcePath: '' }))).toContain('MISSING_SOURCE_PATH');
     expect(codes(baseManifest({ systemField: '' }))).toContain('MISSING_SYSTEM_FIELD');
     expect(codes(baseManifest({ timeField: '' }))).toContain('MISSING_TIME_FIELD');
+  });
+
+  it('allows provisional ingest without system/time/measurements', () => {
+    const m = baseManifest({
+      provisional: true,
+      systemField: '',
+      timeField: '',
+      measurements: [],
+      timeUnit: 'integer-sequence'
+    });
+    const result = validateManifest(m);
+    expect(result.ok).toBe(true);
+    expect(codes(m)).not.toContain('MISSING_SYSTEM_FIELD');
+    expect(codes(m)).not.toContain('MISSING_TIME_FIELD');
+    expect(codes(m)).not.toContain('EMPTY_FIELD_LIST');
   });
 
   it('accepts exactly the three declared chronology types and no others', () => {

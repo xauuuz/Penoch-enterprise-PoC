@@ -1,0 +1,281 @@
+{
+  "version": "metropt3-v1-evaluation",
+  "evaluatedAt": "2026-08-27T19:08:44.928689+00:00",
+  "frozenRunHash": "dad6cd2ec1c19903fdd394eb49231da6eacf2e343c61f11a371a55d9e1d88e2e",
+  "layerC": {
+    "file": "DATA_TEST5/Data Description_Metro.pdf",
+    "section": "Failure Information",
+    "accessed_at": "2026-08-27T19:08:44.927165+00:00",
+    "accessed_only_after_run_hash": "dad6cd2ec1c19903fdd394eb49231da6eacf2e343c61f11a371a55d9e1d88e2e",
+    "note": "Attribute Information was used pre-reveal for characterization only; Failure Information table opened only after frozen runHash existed."
+  },
+  "layerCEvents": {
+    "failures": [
+      {
+        "id": "F1",
+        "start": "2020-04-18T00:00:00",
+        "end": "2020-04-18T23:59:00",
+        "type": "Air leak",
+        "severity": "High stress",
+        "maintenance": null,
+        "note": "PDF row #1; no maintenance line on this row"
+      },
+      {
+        "id": "F2",
+        "start": "2020-05-29T23:30:00",
+        "end": "2020-05-30T06:00:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-04-30T12:00:00",
+        "note": "PDF lists Maintenance on 30Apr 12:00 adjacent to this block (chronologically after F1, before F2 start)"
+      },
+      {
+        "id": "F3",
+        "start": "2020-06-05T10:00:00",
+        "end": "2020-06-07T14:30:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-06-08T16:00:00",
+        "note": "Maintenance on 8Jun 16:00"
+      },
+      {
+        "id": "F4",
+        "start": "2020-07-15T14:30:00",
+        "end": "2020-07-15T19:00:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-07-16T00:00:00",
+        "note": "Maintenance on 16Jul 00:00"
+      }
+    ],
+    "maintenances": [
+      {
+        "id": "M1",
+        "at": "2020-04-30T12:00:00",
+        "related_failure_hint": "after F1"
+      },
+      {
+        "id": "M2",
+        "at": "2020-06-08T16:00:00",
+        "related_failure_hint": "after F3"
+      },
+      {
+        "id": "M3",
+        "at": "2020-07-16T00:00:00",
+        "related_failure_hint": "after F4"
+      }
+    ]
+  },
+  "runSummary": {
+    "declines": 41,
+    "recoveries": 17,
+    "trajectoryPoints": 266,
+    "firstDecline": "2020-03-06T22:55:00.000Z",
+    "lastDecline": "2020-08-03T10:20:00.000Z",
+    "integrityStart": 60,
+    "integrityEnd": 0,
+    "integrityFloorFrom": "2020-03-28T23:40:00.000Z"
+  },
+  "failureByFailure": [
+    {
+      "failure": {
+        "id": "F1",
+        "start": "2020-04-18T00:00:00",
+        "end": "2020-04-18T23:59:00",
+        "type": "Air leak",
+        "severity": "High stress",
+        "maintenance": null,
+        "note": "PDF row #1; no maintenance line on this row"
+      },
+      "adverse_before_start_14d": "2020-04-12T22:05:00.000Z",
+      "lead_hours_if_before": 121.91666666666667,
+      "declines_during_interval": [
+        "2020-04-18T01:15:00.000Z",
+        "2020-04-18T07:50:00.000Z",
+        "2020-04-18T20:15:00.000Z"
+      ],
+      "next_decline_after_end_7d": "2020-04-19T01:00:00.000Z",
+      "families_at_pre": [
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "failure": {
+        "id": "F2",
+        "start": "2020-05-29T23:30:00",
+        "end": "2020-05-30T06:00:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-04-30T12:00:00",
+        "note": "PDF lists Maintenance on 30Apr 12:00 adjacent to this block (chronologically after F1, before F2 start)"
+      },
+      "adverse_before_start_14d": "2020-05-20T23:00:00.000Z",
+      "lead_hours_if_before": 216.5,
+      "declines_during_interval": [
+        "2020-05-29T23:50:00.000Z"
+      ],
+      "next_decline_after_end_7d": "2020-06-02T19:35:00.000Z",
+      "families_at_pre": [
+        "F1",
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "failure": {
+        "id": "F3",
+        "start": "2020-06-05T10:00:00",
+        "end": "2020-06-07T14:30:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-06-08T16:00:00",
+        "note": "Maintenance on 8Jun 16:00"
+      },
+      "adverse_before_start_14d": "2020-06-02T19:35:00.000Z",
+      "lead_hours_if_before": 62.416666666666664,
+      "declines_during_interval": [
+        "2020-06-05T10:20:00.000Z",
+        "2020-06-06T20:15:00.000Z",
+        "2020-06-07T03:10:00.000Z"
+      ],
+      "next_decline_after_end_7d": "2020-06-08T12:20:00.000Z",
+      "families_at_pre": [
+        "F4",
+        "F1",
+        "F3"
+      ]
+    },
+    {
+      "failure": {
+        "id": "F4",
+        "start": "2020-07-15T14:30:00",
+        "end": "2020-07-15T19:00:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-07-16T00:00:00",
+        "note": "Maintenance on 16Jul 00:00"
+      },
+      "adverse_before_start_14d": "2020-07-14T02:30:00.000Z",
+      "lead_hours_if_before": 36.0,
+      "declines_during_interval": [
+        "2020-07-15T16:30:00.000Z"
+      ],
+      "next_decline_after_end_7d": "2020-07-17T05:10:00.000Z",
+      "families_at_pre": [
+        "F4",
+        "F1",
+        "F3"
+      ]
+    }
+  ],
+  "maintenanceRecovery": [
+    {
+      "maintenance": {
+        "id": "M1",
+        "at": "2020-04-30T12:00:00",
+        "related_failure_hint": "after F1"
+      },
+      "decline_before_14d": "2020-04-27T01:15:00.000Z",
+      "recovery_after_14d": null,
+      "recovery_lag_h": null,
+      "decline_after_14d": "2020-05-13T14:20:00.000Z",
+      "integrity_before": 0,
+      "integrity_after": 0
+    },
+    {
+      "maintenance": {
+        "id": "M2",
+        "at": "2020-06-08T16:00:00",
+        "related_failure_hint": "after F3"
+      },
+      "decline_before_14d": "2020-06-08T12:20:00.000Z",
+      "recovery_after_14d": null,
+      "recovery_lag_h": null,
+      "decline_after_14d": null,
+      "integrity_before": 0,
+      "integrity_after": 0
+    },
+    {
+      "maintenance": {
+        "id": "M3",
+        "at": "2020-07-16T00:00:00",
+        "related_failure_hint": "after F4"
+      },
+      "decline_before_14d": "2020-07-15T16:30:00.000Z",
+      "recovery_after_14d": "2020-07-21T14:40:00.000Z",
+      "recovery_lag_h": 134.66666666666666,
+      "decline_after_14d": "2020-07-17T05:10:00.000Z",
+      "integrity_before": 0,
+      "integrity_after": 0
+    }
+  ],
+  "falsePositives": {
+    "declines_before_first_failure": 18,
+    "early_decline_times": [
+      "2020-03-06T22:55:00.000Z",
+      "2020-03-11T05:45:00.000Z",
+      "2020-03-11T19:00:00.000Z",
+      "2020-03-12T01:30:00.000Z",
+      "2020-03-12T04:30:00.000Z",
+      "2020-03-12T07:30:00.000Z",
+      "2020-03-12T10:30:00.000Z",
+      "2020-03-27T08:25:00.000Z",
+      "2020-03-27T11:25:00.000Z",
+      "2020-03-28T08:05:00.000Z",
+      "2020-03-28T23:40:00.000Z",
+      "2020-03-29T04:05:00.000Z",
+      "2020-03-29T07:25:00.000Z",
+      "2020-04-06T11:55:00.000Z",
+      "2020-04-12T13:05:00.000Z",
+      "2020-04-12T16:05:00.000Z",
+      "2020-04-12T19:05:00.000Z",
+      "2020-04-12T22:05:00.000Z"
+    ],
+    "same_bucket_decline_and_recovery_count": 7,
+    "same_bucket_times": [
+      "2020-03-06T22:55:00.000Z",
+      "2020-03-27T08:25:00.000Z",
+      "2020-03-27T11:25:00.000Z",
+      "2020-04-12T13:05:00.000Z",
+      "2020-04-12T16:05:00.000Z",
+      "2020-04-12T19:05:00.000Z",
+      "2020-04-12T22:05:00.000Z"
+    ],
+    "declines_after_last_maintenance": [
+      "2020-07-17T05:10:00.000Z",
+      "2020-07-22T07:10:00.000Z",
+      "2020-07-31T01:45:00.000Z",
+      "2020-07-31T06:00:00.000Z",
+      "2020-08-03T10:20:00.000Z"
+    ]
+  },
+  "familyFrequencyInDeclines": {
+    "F4": 37,
+    "F5": 20,
+    "F3": 31,
+    "F1": 20,
+    "F2": 3
+  },
+  "antiCheat": {
+    "age_only_spearman_time_vs_integrity": -0.7766117711415997,
+    "age_note": "Strong negative rho means integrity falls with calendar time (age-like).",
+    "temperature_family_share_of_declines": 0.9024390243902439,
+    "regime_note": "Declines use load-class residuals; regime-only baseline not fully recomputed post-hoc without re-deriving load series (would not change frozen trajectory). Qualitative: promotions require multi-family z, not COMP bit flips alone (tests cover).",
+    "single_family_note": "All declines list >=2 families in metadata; F4+F5 common (thermal+dryer)."
+  },
+  "preregCriteriaCheck": {
+    "outcome_leakage": false,
+    "post_reveal_tuning": false,
+    "direction_dominated_by_age": true,
+    "false_recovery_offload_pattern_suspected": true,
+    "evidence_stacking_partial": true,
+    "temperature_heavy": true
+  },
+  "autoLabel": "INCONCLUSIVE",
+  "finalOutcome": "INCONCLUSIVE",
+  "finalRationale": "Integrity collapses monotonically with time (age-like rho=-0.777); 18 declines before first documented failure; metric floors at 0 and stays. Later declines coincide with some failure windows (esp F2\u2013F4) but cannot be separated from chronology/saturation. Same-bucket decline+recovery chatter=7. Temperature family F4 present in 90% of declines. Prereg beyond-age and false-recovery criteria not met for SUCCESS/PARTIAL.",
+  "coreModificationJustified": "NO",
+  "strongestSuccess": "Frozen contract executed end-to-end without Layer C; multi-family promotions exist; several declines fall inside/near documented air-leak intervals (F2 start, F3 start, F4); one recovery after M3 (2020-07-21) is temporally after Jul 16 maintenance; core hashes untouched.",
+  "strongestFailure": "Early FP storm (18 declines before 2020-04-18); integrity\u21920 by ~May and never recovers in metric space; same-bucket decline/recovery pairs (7); F4 in 90% of declines; age Spearman=-0.777. Adapter/evidence calibration issue, not proven core invariant failure."
+}

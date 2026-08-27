@@ -215,88 +215,57 @@ function renderStep2(
   rerender: () => void
 ): void {
   const wrap = el('div', { class: 'modal-body' });
-  wrap.appendChild(el('p', { class: 'step-label' }, 'Step 2 of 2 — human mapping'));
+  wrap.appendChild(el('p', { class: 'step-label' }, 'Step 2 of 2 — provisional ingest'));
   wrap.appendChild(
     el(
       'p',
       { class: 'lede' },
       `${profile.rowCount.toLocaleString()} rows, ${profile.fields.length} fields parsed from ` +
-        `${profile.format.toUpperCase()}. Every role below is a human declaration. The lab infers nothing.`
+        `${profile.format.toUpperCase()}. Mapping is NOT required here — open the Adaptation tab after ingest ` +
+        'to declare identity, chronology, and variable roles. Unclassified fields stay UNRESOLVED.'
     )
   );
   for (const w of profile.warnings) {
     wrap.appendChild(el('p', { class: 'form-note warn' }, w));
   }
 
-  const nameInput = el('input', { class: 'input', type: 'text', placeholder: 'Machine Trial 01' }) as HTMLInputElement;
-  const idInput = el('input', { class: 'input mono', type: 'text', placeholder: 'machine-trial-01' }) as HTMLInputElement;
+  const nameInput = el('input', { class: 'input', type: 'text', placeholder: 'Unseen Trial 01' }) as HTMLInputElement;
+  const idInput = el('input', { class: 'input mono', type: 'text', placeholder: 'unseen-trial-01' }) as HTMLInputElement;
+  // Default name/id from file path
+  if (!mapping.name) {
+    const base = profile.path.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '');
+    mapping.name = base || 'provisional-dataset';
+    mapping.id = mapping.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 64);
+  }
   nameInput.value = mapping.name;
   idInput.value = mapping.id;
   nameInput.addEventListener('input', () => {
     mapping.name = nameInput.value;
-    if (mapping.id.length === 0) {
-      idInput.value = nameInput.value
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .slice(0, 64);
-    }
+    idInput.value = nameInput.value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 64);
+    mapping.id = idInput.value;
   });
   idInput.addEventListener('input', () => {
     mapping.id = idInput.value;
   });
-
-  const identitySel = identitySelect(mapping, rerender);
-  const systemSel = fieldSelect(profile.fields, () => mapping.systemField, (v) => (mapping.systemField = v));
-  const constantIdInput = el('input', {
-    class: 'input mono',
-    type: 'text',
-    placeholder: 'battery-rw9'
-  }) as HTMLInputElement;
-  constantIdInput.value = mapping.constantSystemId;
-  constantIdInput.addEventListener('input', () => {
-    mapping.constantSystemId = constantIdInput.value;
-  });
-  const timeSel = fieldSelect(
-    profile.fields,
-    () => mapping.timeField,
-    (v) => (mapping.timeField = v),
-    true
-  );
-  const unitSel = el(
-    'select',
-    { class: 'input', onchange: (ev: Event) => (mapping.timeUnit = (ev.target as HTMLSelectElement).value) },
-    el('option', { value: 'integer-sequence' }, 'integer-sequence (run / cycle counter)'),
-    el('option', { value: 'datetime' }, 'datetime (parseable timestamp)'),
-    el('option', { value: 'elapsed-numeric' }, 'elapsed-numeric (hours / days since start)')
-  );
 
   wrap.appendChild(
     el(
       'div',
       { class: 'field-grid' },
       el('label', { class: 'field' }, el('span', {}, 'Dataset name'), nameInput),
-      el('label', { class: 'field' }, el('span', {}, 'Dataset id'), idInput),
-      el('label', { class: 'field' }, el('span', {}, 'System / entity identity'), identitySel),
-      mapping.systemIdentity === 'constant'
-        ? el('label', { class: 'field' }, el('span', {}, 'Constant system id'), constantIdInput)
-        : el('label', { class: 'field' }, el('span', {}, 'System / entity id field'), systemSel),
-      el('label', { class: 'field' }, el('span', {}, 'Chronology field'), timeSel),
-      el('label', { class: 'field' }, el('span', {}, 'Chronology type'), unitSel)
+      el('label', { class: 'field' }, el('span', {}, 'Dataset id'), idInput)
     )
   );
-  if (mapping.systemIdentity === 'constant') {
-    wrap.appendChild(
-      el(
-        'p',
-        { class: 'form-note' },
-        'Every row in this file belongs to the same system or entity — no id column is required. ' +
-          'The value above is stamped onto every row.'
-      )
-    );
-  }
 
-  wrap.appendChild(el('h4', { class: 'section-title' }, 'Column profile and role assignment'));
+  wrap.appendChild(el('h4', { class: 'section-title' }, 'Profiled fields (all UNRESOLVED until Adaptation)'));
   const table = el(
     'table',
     { class: 'data-table profile-table' },
@@ -308,61 +277,82 @@ function renderStep2(
         {},
         el('th', {}, 'Field'),
         el('th', {}, 'Type'),
-        el('th', {}, 'Missing'),
+        el('th', {}, 'Missing %'),
         el('th', {}, 'Unique'),
-        el('th', {}, 'Min'),
-        el('th', {}, 'Max'),
-        el('th', {}, 'Samples'),
-        el('th', {}, 'Measurement'),
-        el('th', { class: 'truth-col' }, 'Evaluation only')
+        el('th', {}, 'Hints'),
+        el('th', {}, 'Ingest role')
       )
     )
   );
   const tbody = el('tbody');
-  for (const f of profile.fields) tbody.appendChild(fieldRow(f, mapping));
+  for (const f of profile.fields) {
+    const hints: string[] = [];
+    if (f.potentialChronology) hints.push('chronology?');
+    if (f.chronologyHint) hints.push(f.chronologyHint);
+    tbody.appendChild(
+      el(
+        'tr',
+        {},
+        el('td', {}, f.name),
+        el('td', {}, f.type),
+        el('td', {}, f.missingPct.toFixed(1)),
+        el('td', {}, String(f.unique)),
+        el('td', {}, hints.join(', ') || '—'),
+        el('td', {}, badge('UNRESOLVED', 'warn'))
+      )
+    );
+  }
   table.appendChild(tbody);
   wrap.appendChild(el('div', { class: 'table-scroll' }, table));
 
   wrap.appendChild(
     el(
       'p',
-      { class: 'callout truth' },
-      'Fields marked EVALUATION ONLY are separated at ingest. They are excluded from every raw-data and ' +
-        'run payload and can only be seen through an explicit reveal, which is recorded against your ' +
-        'later judgments.'
+      { class: 'callout' },
+      'Provisional datasets open immediately but cannot run PENOCH until Adaptation mapping and ' +
+        'an implemented adapter exist. Missing identity/chronology are readiness blockers, not upload errors.'
     )
   );
 
   const status = el('p', { class: 'form-note' });
   const submit = async (): Promise<void> => {
     status.className = 'form-note';
-    status.textContent = 'Creating manifest…';
+    status.textContent = 'Creating provisional dataset…';
     try {
       const res = await api.createDataset({
         id: idInput.value.trim(),
         name: nameInput.value.trim(),
         format: profile.format,
         sourcePath: profile.path,
-        systemField: mapping.systemField,
-        systemIdentity: mapping.systemIdentity,
-        constantSystemId: mapping.constantSystemId.trim(),
-        timeField: mapping.timeField,
-        timeUnit: mapping.timeUnit,
-        measurements: [...mapping.measurements],
-        conditions: [...mapping.conditions],
-        evaluationOnly: [...mapping.evaluationOnly],
+        provisional: true,
         createdBy: actorOrDefault()
       });
       const { datasets } = await api.datasets();
-      patch({ datasets });
+      patch({
+        datasets,
+        adaptation: res.adaptation ?? null,
+        selectedDatasetId: res.dataset?.id ?? idInput.value.trim(),
+        tab: 'adaptation'
+      });
+      if (res.adaptation) {
+        /* already set */
+      }
       close();
-      toast(`Dataset '${res.dataset?.name ?? idInput.value}' added with ADAPTER STATUS: UNMAPPED.`);
+      toast(
+        `Provisional dataset '${res.dataset?.name ?? idInput.value}' ingested — map it in Adaptation (NOT_READY for PENOCH).`,
+        'ok'
+      );
+      // Load inspection so dataset is open
+      const id = res.dataset?.id ?? idInput.value.trim();
+      try {
+        const inspection = await api.inspect(id);
+        patch({ inspection, selectedDatasetId: id });
+      } catch {
+        /* still listed */
+      }
     } catch (err) {
       status.className = 'form-note error';
       status.textContent = err instanceof ApiFailure ? err.message : String(err);
-      if (err instanceof ApiFailure && err.code === 'INVALID_MANIFEST') {
-        status.textContent = 'Manifest rejected — see the issues below.';
-      }
     }
   };
 
@@ -371,78 +361,13 @@ function renderStep2(
       'div',
       { class: 'modal-actions' },
       el('button', { class: 'btn ghost', onclick: rerender }, 'Back'),
-      el('button', { class: 'btn primary', onclick: () => void submit() }, 'Create manifest')
+      el('button', { class: 'btn primary', onclick: () => void submit() }, 'Ingest provisionally')
     )
   );
   wrap.appendChild(status);
   body.appendChild(wrap);
+  void rerender; // keep signature stable
 }
 
-function identitySelect(mapping: Mapping, rerender: () => void): HTMLElement {
-  const sel = el(
-    'select',
-    {
-      class: 'input',
-      onchange: (ev: Event) => {
-        mapping.systemIdentity = (ev.target as HTMLSelectElement).value === 'constant' ? 'constant' : 'column';
-        rerender();
-      }
-    },
-    el('option', { value: 'column' }, 'From column'),
-    el('option', { value: 'constant' }, 'Constant value')
-  ) as HTMLSelectElement;
-  sel.value = mapping.systemIdentity;
-  return sel;
-}
 
-function fieldSelect(
-  fields: readonly FieldProfile[],
-  get: () => string,
-  set: (v: string) => void,
-  chronologyHints = false
-): HTMLElement {
-  const sel = el('select', {
-    class: 'input',
-    onchange: (ev: Event) => set((ev.target as HTMLSelectElement).value)
-  });
-  sel.appendChild(el('option', { value: '' }, '— choose a column —'));
-  for (const f of fields) {
-    const suffix = chronologyHints && f.chronologyHint ? `  ·  ${f.chronologyHint}` : '';
-    const opt = el('option', { value: f.name }, `${f.name}${suffix}`);
-    if (f.name === get()) opt.setAttribute('selected', 'selected');
-    sel.appendChild(opt);
-  }
-  return sel;
-}
 
-function fieldRow(f: FieldProfile, mapping: Mapping): HTMLElement {
-  const measure = el('input', { type: 'checkbox', class: 'check' }) as HTMLInputElement;
-  const evaluate = el('input', { type: 'checkbox', class: 'check truth-check' }) as HTMLInputElement;
-  measure.addEventListener('change', () => {
-    if (measure.checked) {
-      mapping.measurements.add(f.name);
-      mapping.evaluationOnly.delete(f.name);
-      evaluate.checked = false;
-    } else mapping.measurements.delete(f.name);
-  });
-  evaluate.addEventListener('change', () => {
-    if (evaluate.checked) {
-      mapping.evaluationOnly.add(f.name);
-      mapping.measurements.delete(f.name);
-      measure.checked = false;
-    } else mapping.evaluationOnly.delete(f.name);
-  });
-  return el(
-    'tr',
-    {},
-    el('td', { class: 'mono' }, f.name, f.potentialChronology ? badge('chronology?', 'info') : null),
-    el('td', {}, f.type),
-    el('td', {}, `${f.missing} (${f.missingPct}%)`),
-    el('td', {}, String(f.unique)),
-    el('td', { class: 'mono' }, f.min === null ? '—' : String(f.min)),
-    el('td', { class: 'mono' }, f.max === null ? '—' : String(f.max)),
-    el('td', { class: 'mono small' }, f.sampleValues.slice(0, 3).join(', ')),
-    el('td', { class: 'center' }, measure),
-    el('td', { class: 'center truth-col' }, evaluate)
-  );
-}

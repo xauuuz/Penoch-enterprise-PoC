@@ -3,7 +3,7 @@
  * Does NOT reimplement lifecycle, profiling, leakage, or adapter-spec logic.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 import type { LabStore } from './store.js';
 import type { Registry } from './bridge/index.js';
@@ -440,3 +440,10 @@ export function assertKnownDataset(registry: Registry, store: LabStore, datasetI
   if (store.readManifest(datasetId)) return;
   throw new AdaptationLabError(404, 'UNKNOWN_DATASET', `Unknown dataset '${datasetId}'.`);
 }
+
+/** Delete persisted contract so the next ensureContract re-seeds from the current manifest. */
+export function resetAdaptationContract(store: LabStore, datasetId: string): void {
+  const path = join(store.root, 'adaptation', `${datasetId}.json`);
+  if (existsSync(path)) unlinkSync(path);
+}
+

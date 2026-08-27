@@ -433,6 +433,12 @@ export interface DatasetManifest {
   readonly systemIdentity?: SystemIdentityMode;
   /** Required (non-empty) when systemIdentity is 'constant'; null otherwise. */
   readonly constantSystemId?: string | null;
+  /**
+   * When true, identity/chronology/roles are not yet human-declared.
+   * Missing mappings are Adaptation blockers, not ingest errors.
+   * Absent/false on completed manifests (backward compatible).
+   */
+  readonly provisional?: boolean;
 }
 
 export interface ManifestValidationIssue {
