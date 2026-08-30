@@ -1,0 +1,178 @@
+{
+  "version": "metropt3-prereg-v2",
+  "frozenAt": "2026-08-30T10:40:08.000Z",
+  "actor": "metropt3-preregistration-v2",
+  "datasetId": "metropt3-aircompressor",
+  "priorExperiment": {
+    "id": "metropt3-v1",
+    "status": "FROZEN",
+    "outcome": "INCONCLUSIVE",
+    "coreModificationJustified": false,
+    "runHash": "dad6cd2ec1c19903fdd394eb49231da6eacf2e343c61f11a371a55d9e1d88e2e",
+    "artifacts": [
+      "artifacts/metropt3-v1-run.json",
+      "artifacts/metropt3-v1-evaluation.json",
+      "artifacts/metropt3-v1-results.md"
+    ],
+    "note": "Permanent historical record. Not reopened, not edited, not superseded in place."
+  },
+  "lifecycle": {
+    "datasetContract": "CHARACTERIZED (unchanged, reused)",
+    "before": "metropt3-v1 EVIDENCE_PROPOSED (frozen, closed)",
+    "after": "EVIDENCE_PROPOSED (v2)"
+  },
+  "artifactMd": "artifacts/metropt3-v2-preregistration.md",
+  "layerC": {
+    "status": "ALREADY REVEALED (v1 post-freeze evaluation)",
+    "usedToDesignV2": false,
+    "note": "No date, interval, or event count from Layer C was used to choose, size, or justify any v2 change. Every change is justified from v1's own trajectory statistics or from sampling/physics. Runtime string-leak firewall (assertNoLayerCStrings) re-asserted for any future v2 adapter code."
+  },
+  "carriedForwardUnchanged": [
+    "checkpointBucketSec=300 (5min causal wall-clock buckets)",
+    "gap handling (softGapSec=60, hardGapSec=1800, no interpolation)",
+    "load-class regime conditioning (under_load / off_or_offload / other; MPG unused)",
+    "F1-F6 raw variable definitions, conditioning, interpretation",
+    "F1+F5 pneumatic-cluster de-duplication",
+    "thermal veto (F4 cannot solo-promote)",
+    "promotion-vote numerics: yMinFamilies=2, ySpanBuckets=12, cooldownBuckets=36, rearmQuietBuckets=72, minSamplesInClass=5, zEnter=2.0, zExit=1.0, spikeCapZ=6.0, persistBuckets=6, persistBucketsThermal=12, thermalSettleBuckets=3",
+    "recovery semantics rulebook (v1 prereg section 5)",
+    "context family F6 (zero structural weight)",
+    "evaluation firewall (Layer A/B/C separation)",
+    "anti-cheat baseline set: age-only, regime-only, temperature-only, single-family",
+    "outcome classes and mandatory FAILED triggers",
+    "core-change escalation rule"
+  ],
+  "deliberatelyNotChanged": [
+    {
+      "considered": "widen zEnter/zExit to reduce decline count",
+      "rejectedBecause": "would tune the false-positive rate with knowledge of the known event count; not a named mechanism failure"
+    },
+    {
+      "considered": "increase yMinFamilies above 2",
+      "rejectedBecause": "not implicated; would further shrink an already-thin independent-family pool"
+    },
+    {
+      "considered": "change checkpoint bucket size",
+      "rejectedBecause": "never implicated in the failure analysis"
+    },
+    {
+      "considered": "synthetic ambient-temperature proxy from Oil_temperature during offload",
+      "rejectedBecause": "speculative unvalidated new evidence channel, not a fix to an identified mechanism"
+    },
+    {
+      "considered": "relax thermal veto to allow F4 solo-promotion",
+      "rejectedBecause": "veto behaved as designed; F4's co-participation frequency (not its solo-promotion ability) was the flagged issue"
+    }
+  ],
+  "changes": [
+    {
+      "id": "v2-change-1-baseline-mechanism",
+      "what": "Fixed single early-window baseline (first ~7 days) replaced with a quiet-anchored rolling baseline, recomputed periodically from a trailing window using only per-family quiet buckets",
+      "failureMechanism": "Single stale baseline manufactures age-like trend (Spearman rho=-0.777), F4 dominance (90.2% of declines), and an 18-decline early false-positive storm as ambient/seasonal conditions drift away from a February snapshot",
+      "layer": "executable_adapter",
+      "layerDetail": "src/adapters/metropt3/features.ts — buildBucketEvidence baseline computation",
+      "frozenParameters": {
+        "baselineMode": { "value": "quiet_anchored_rolling", "was": "fixed_early_window", "experimental": true },
+        "baselineInitBuckets": { "value": 2016, "experimental": true, "basis": "unchanged from v1 (~7d); bootstrap only, length itself was never shown flawed" },
+        "baselineWindowBuckets": { "value": 4032, "experimental": true, "basis": "~14d trailing window; doubled from v1 static window because a quiet-only window has fewer eligible buckets" },
+        "baselineRefreshBuckets": { "value": 288, "experimental": true, "basis": "~1d refresh cadence; far shorter than 7-month span, avoids overfitting to one bucket" },
+        "minQuietBaselineSamples": { "value": 30, "experimental": true, "basis": "materially more mass than single-bucket eligibility floor (minSamplesInClass=5) before trusting a refreshed baseline" }
+      },
+      "quietBucketDefinition": "per-family: not inside an open deterioration block AND not itself adverse for that family",
+      "quietBucketDefinitionStatus": "AMENDED pre-implementation — see amendments[0]; original string above preserved verbatim, superseded for implementation purposes by quietBucketDefinitionAmendment",
+      "quietBucketDefinitionAmendment": {
+        "amendmentId": "amend-1-quiet-bucket-gating",
+        "rule": "per-family gating via a derived open-episode contributor set",
+        "conditions": [
+          "F is not a contributor to the currently open deterioration episode, if one exists",
+          "F is not in its own adverse band at bucket t",
+          "all other already-frozen quiet-window eligibility requirements are satisfied"
+        ],
+        "contributorSet": {
+          "capturedAt": "episode promotion, from the set of evidence families whose adverse votes actually counted toward that promotion after all already-frozen de-duplication/veto rules",
+          "lifetime": "fixed for the duration of the open episode",
+          "clearedAt": "episode closes under the already-frozen recovery rule",
+          "nonContributorEligibility": "a family that did not contribute remains eligible for its own baseline refresh if it independently satisfies its own quiet criteria",
+          "nonContributorEnteringAdverseBand": "excluded by condition 2 alone; does not mutate the contributor set",
+          "natureOfState": "derived state computed from an already-frozen promotion decision, not a tunable parameter"
+        },
+        "introducesNewThresholdWeightWindowZCutRuleFamilyOrCoreBehavior": false,
+        "independentPredictionUnchangedFromOriginal": true
+      },
+      "independentPrediction": [
+        "age-only Spearman(time, integrity) magnitude substantially smaller than v1's -0.777",
+        "F4 share of declines decreases from v1's 90.2%",
+        "structural declines in first 30 calendar days fewer than v1's 18"
+      ],
+      "falsificationCondition": "if the three predictions do not move, stale baseline is falsified as the primary driver",
+      "layerCUsedForJustification": false
+    },
+    {
+      "id": "v2-change-2-promotion-ordering",
+      "what": "Structural decline promotion and recovery evaluation are never eligible in the same bucketIndex; recovery eligibility begins strictly at the bucket after the one where the open block was set",
+      "failureMechanism": "buildMetroEvents sets openDeteriorationBi=e.bucketIndex on promotion then falls through into the recovery-eligibility check for that same bucket in the same loop iteration; an independent family can simultaneously sit in its own improving band, stamping a decline and a recovery with the identical timestamp",
+      "layer": "executable_adapter",
+      "layerDetail": "src/adapters/metropt3/features.ts — buildMetroEvents sequencing (code-correctness fix, no new numeric parameter)",
+      "frozenParameters": {},
+      "independentPrediction": [
+        "same-bucket decline+recovery co-occurrence count is exactly 0 (structural guarantee, not a statistical estimate)"
+      ],
+      "falsificationCondition": "n/a — logical invariant of the corrected ordering",
+      "layerCUsedForJustification": false
+    },
+    {
+      "id": "v2-change-3-envelope-symmetry",
+      "what": "Structural constraints frozen: recovery-delta magnitude must equal decline-delta magnitude; baseline signal value must sit at the metric envelope midpoint. Exact magnitude deferred to IMPLEMENT ONCE, pre-reveal, matching v1's own deferred-delta convention",
+      "failureMechanism": "v1 ledger (41x-16 + 17x+10 ~= -486 against baseline 60 on [0,100]) deterministically floors the metric given this event count; asymmetric magnitude (|-16|>|+10|) plus an off-center baseline (60, giving 1.5x more downside than upside room) compound into a guaranteed floor-ward bias independent of whether events are genuine",
+      "layer": "domain_configuration",
+      "layerDetail": "domains/metropt3/metropt3-domain.ts — signal deltas and metric baseline value (Layer B domain interpretation, same category v1 deferred to implementation)",
+      "frozenParameters": {
+        "recoveryDeltaMagnitudeEqualsDeclineDeltaMagnitude": { "value": true, "experimental": true },
+        "baselineSignalValueAtEnvelopeMidpoint": { "value": true, "experimental": true },
+        "signalDeltaAssigned": false
+      },
+      "independentPrediction": [
+        "fraction of trajectory checkpoints at floor or ceiling materially lower than v1's near-total floor occupancy from 2020-03-28 onward, given a comparable decline:recovery event ratio"
+      ],
+      "falsificationCondition": "if v2 still saturates at a bound for most of the run after symmetric magnitude and centered baseline, magnitude asymmetry is falsified as sufficient explanation and the underlying event-count imbalance (post baseline-correction) is the remaining driver",
+      "layerCUsedForJustification": false
+    }
+  ],
+  "coreChanges": [],
+  "coreModificationJustifiedPreRun": false,
+  "unresolvedRisks": [
+    "no ambient/environmental channel exists; rolling baseline cannot fully separate seasonal drift from genuine wear",
+    "rolling baseline can mask slow degradation as new-normal if drift is slower than the window and never opens a long-enough episode",
+    "N=1 APU, single continuous stream, unchanged from v1",
+    "under_load remains ~16% of rows, unchanged",
+    "Layer C remains 4 same-type events / 3 maintenance timestamps, unchanged",
+    "F1+F5 pneumatic-cluster dependence still limits independent-vote diversity to 4 effective families"
+  ],
+  "evaluationQuestionsAddedForV2": [
+    "is age-only Spearman(time, integrity) reduced in magnitude vs v1's -0.777",
+    "is F4 share of declines reduced vs v1's 90.2%",
+    "are structural declines in first 30 calendar days fewer than v1's 18",
+    "is same-bucket decline+recovery co-occurrence exactly 0",
+    "what fraction of v2 checkpoints sit at floor/ceiling vs v1's near-total floor occupancy from 2020-03-28",
+    "record plainly if any prediction fails to move — a valid v2 outcome, not a defect"
+  ],
+  "v1EvaluationQuestionsCarriedForwardUnchanged": true,
+  "amendments": [
+    {
+      "id": "amend-1-quiet-bucket-gating",
+      "amendedAt": "2026-08-30",
+      "targetSection": "3.1 (md) / changes[0].quietBucketDefinition (json)",
+      "reason": "Original quiet-bucket definition's clause (a) used v1's single global openDeteriorationBi flag, contradicting the same clause's own 'per-family, not global' requirement. Discovered attempting deterministic implementation, before any code, test, run, runHash, or Layer-C access.",
+      "resolution": "Per-family gating via a derived open-episode contributor set (captured at promotion from the families whose votes counted, cleared at recovery). See changes[0].quietBucketDefinitionAmendment for the full structured rule.",
+      "preservesOriginalText": true,
+      "introducesNewTunableParameter": false,
+      "madeBeforeRunHash": true,
+      "madeBeforeLayerCAccess": true,
+      "authorizedBy": "user, explicit amendment instruction"
+    }
+  ],
+  "preregistrationFrozen": true,
+  "preregistrationAmendedCount": 1,
+  "readyForImplementation": false,
+  "implementationCommanded": false
+}

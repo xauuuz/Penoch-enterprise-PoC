@@ -1,8 +1,8 @@
 /**
- * METROPT3 ADAPTER — causal evidence engine (v1, frozen preregistration).
+ * METROPT3 ADAPTER — causal evidence engine (v2, frozen preregistration + §3.1A amendment).
  *
- * Families F1-F6, 5-min buckets, load-class baselines, Y promotion, recovery.
- * Layer C never referenced.
+ * Families F1-F6, 5-min buckets, quiet-anchored rolling per-family baselines,
+ * Y promotion, recovery. Layer C never referenced.
  */
 import type { LoadClass, MetroLoadResult, MetroParams, MetroSample } from './load.js';
 import { DEFAULT_METRO_PARAMS, METROPT3_SYSTEM_ID } from './load.js';
@@ -186,23 +186,186 @@ function zOf(v: number | null, cell: Cell, spikeCap: number, minN: number): numb
   return (capped - cell.mean) / std;
 }
 
-/** Build per-bucket family z-scores with early baseline. */
+/**
+ * v2 §3.1A: episode-state driver shared by the evidence pre-pass (baseline gating)
+ * and buildMetroEvents (real event emission) — a pure function of the evidence
+ * array built so far, so both drives produce identical state transitions.
+ */
+interface EpisodeState {
+  lastPromoteBi: number;
+  lastQuietStart: number;
+  openDeteriorationBi: number | null;
+  openContributors: Set<FamilyId>;
+  lastRecoveryBi: number;
+}
+
+function newEpisodeState(): EpisodeState {
+  return {
+    lastPromoteBi: -99999,
+    lastQuietStart: 0,
+    openDeteriorationBi: null,
+    openContributors: new Set<FamilyId>(),
+    lastRecoveryBi: -99999
+  };
+}
+
+interface EpisodeStep {
+  contextNotice: boolean;
+  promotedFamilies: FamilyId[] | null;
+  recovered: { families: FamilyId[]; priorDeclineBucket: number } | null;
+}
+
+/**
+ * One bucket's worth of promotion/recovery/rearm logic (v1 rules, unchanged),
+ * except recovery eligibility reads the PRE-promotion open state (v2 §3.2 fix)
+ * and an open-episode contributor set is tracked alongside openDeteriorationBi
+ * (v2 §3.1A: captured at promotion, cleared whenever the block closes for any
+ * reason — recovery or rearm — since the contributor set exists iff a block is open).
+ */
+function stepEpisode(
+  evidenceSoFar: readonly BucketEvidence[],
+  i: number,
+  params: MetroParams,
+  st: EpisodeState
+): EpisodeStep {
+  const e = evidenceSoFar[i]!;
+
+  if (e.hardGapBefore) {
+    st.openDeteriorationBi = null;
+    st.openContributors = new Set();
+  }
+  if (st.openDeteriorationBi !== null && e.bucketIndex - st.lastPromoteBi >= params.rearmQuietBuckets) {
+    let quietRun = true;
+    for (let j = Math.max(0, i - params.rearmQuietBuckets + 1); j <= i; j++) {
+      if (independentVotes(evidenceSoFar[j]!.adverse.filter((f) => f !== 'F6')).length > 0) {
+        quietRun = false;
+        break;
+      }
+    }
+    if (quietRun) {
+      st.openDeteriorationBi = null;
+      st.openContributors = new Set();
+    }
+  }
+
+  let contextNotice = false;
+  if (e.adverse.includes('F6') && persistOk(evidenceSoFar, i, 'F6', Math.min(3, params.persistBuckets), true)) {
+    const prev = i > 0 ? evidenceSoFar[i - 1]!.adverse.includes('F6') : false;
+    if (!prev) contextNotice = true;
+  }
+
+  // v2 §3.2: recovery reads the block state as it stood BEFORE this bucket's
+  // own promotion runs, not the value promotion may just have written.
+  const openForRecovery = st.openDeteriorationBi;
+
+  const cand = e.adverse.filter((f) => f !== 'F6');
+  const indep = independentVotes(cand).filter((f) => {
+    const need = f === 'F4' ? params.persistBucketsThermal : params.persistBuckets;
+    return persistOk(evidenceSoFar, i, f, need, true);
+  });
+  const nonThermal = indep.filter((f) => f !== 'F4');
+  const votes = indep.length >= 2 && nonThermal.length >= 1 ? indep : [];
+
+  let spanOk = false;
+  if (votes.length >= params.yMinFamilies) {
+    const window: FamilyId[] = [];
+    for (let j = Math.max(0, i - params.ySpanBuckets + 1); j <= i; j++) {
+      const ej = evidenceSoFar[j]!;
+      if (ej.hardGapBefore && j > Math.max(0, i - params.ySpanBuckets + 1)) {
+        window.length = 0;
+      }
+      for (const f of independentVotes(ej.adverse.filter((x) => x !== 'F6'))) {
+        if (!window.includes(f) && persistOk(evidenceSoFar, j, f, f === 'F4' ? params.persistBucketsThermal : params.persistBuckets, true)) {
+          window.push(f);
+        }
+      }
+    }
+    const wNonTh = window.filter((f) => f !== 'F4');
+    spanOk = window.length >= params.yMinFamilies && wNonTh.length >= 1;
+  }
+
+  const sincePromote = e.bucketIndex - st.lastPromoteBi;
+  const canPromote = spanOk && st.openDeteriorationBi === null && sincePromote >= params.cooldownBuckets;
+
+  let promotedFamilies: FamilyId[] | null = null;
+  if (canPromote && votes.length >= params.yMinFamilies) {
+    const used = independentVotes(
+      (() => {
+        const w: FamilyId[] = [];
+        for (let j = Math.max(0, i - params.ySpanBuckets + 1); j <= i; j++) {
+          for (const f of evidenceSoFar[j]!.adverse) if (f !== 'F6' && !w.includes(f)) w.push(f);
+        }
+        return w;
+      })()
+    );
+    promotedFamilies = used;
+    st.lastPromoteBi = e.bucketIndex;
+    st.openDeteriorationBi = e.bucketIndex;
+    st.openContributors = new Set(used);
+    st.lastQuietStart = e.bucketIndex;
+  }
+
+  let recovered: { families: FamilyId[]; priorDeclineBucket: number } | null = null;
+  if (openForRecovery !== null) {
+    const imp = independentVotes(e.improving.filter((f) => f !== 'F6')).filter((f) =>
+      persistOk(evidenceSoFar, i, f, params.recoverPersistBuckets, false)
+    );
+    const impNonTh = imp.filter((f) => f !== 'F4');
+    const recoverOk =
+      imp.length >= params.yMinFamilies &&
+      impNonTh.length >= 1 &&
+      e.bucketIndex - st.lastRecoveryBi >= params.cooldownBuckets &&
+      !e.hardGapBefore;
+    let gapInRecover = false;
+    for (let j = Math.max(0, i - params.recoverPersistBuckets + 1); j <= i; j++) {
+      if (j > Math.max(0, i - params.recoverPersistBuckets + 1) && evidenceSoFar[j]!.hardGapBefore) gapInRecover = true;
+    }
+    if (recoverOk && !gapInRecover) {
+      recovered = { families: imp, priorDeclineBucket: openForRecovery };
+      st.lastRecoveryBi = e.bucketIndex;
+      st.openDeteriorationBi = null;
+      st.openContributors = new Set();
+      st.lastQuietStart = e.bucketIndex;
+    }
+  }
+
+  if (independentVotes(e.adverse.filter((f) => f !== 'F6')).length === 0) {
+    if (i === 0 || independentVotes(evidenceSoFar[i - 1]!.adverse.filter((f) => f !== 'F6')).length > 0) {
+      st.lastQuietStart = e.bucketIndex;
+    }
+  }
+
+  return { contextNotice, promotedFamilies, recovered };
+}
+
+/**
+ * Build per-bucket family z-scores.
+ * v2 §3.1/§3.1A: baseline is bootstrapped once (v1's original unfiltered
+ * first-baselineInitBuckets computation, kept because only its PERMANENCE
+ * across the whole run was implicated, not its bootstrap form), then
+ * periodically refreshed from a trailing window of per-family quiet buckets
+ * — quiet meaning not a contributor to the currently open episode and not
+ * itself adverse. A shadow episode-state pass (stepEpisode) runs inline so
+ * the refresh can see genuine historical open-episode/contributor status;
+ * buildMetroEvents below replays the identical, deterministic algorithm
+ * against the finished evidence array to emit real events.
+ */
 export function buildBucketEvidence(
   buckets: readonly BucketAgg[],
   params: MetroParams = DEFAULT_METRO_PARAMS
 ): BucketEvidence[] {
-  const baseTP2u = cNew();
-  const baseMotU = cNew();
-  const baseMotO = cNew();
-  const baseOilU = cNew();
-  const baseOilO = cNew();
-  const baseH1u = cNew();
-  const baseDVu = cNew();
-  const baseRtp = cNew();
-  const baseLps = cNew();
+  let baseTP2u = cNew();
+  let baseMotU = cNew();
+  let baseMotO = cNew();
+  let baseOilU = cNew();
+  let baseOilO = cNew();
+  let baseH1u = cNew();
+  let baseDVu = cNew();
+  let baseRtp = cNew();
+  let baseLps = cNew();
 
-  const nBase = Math.min(params.baselineBuckets, buckets.length);
-  for (let i = 0; i < nBase; i++) {
+  const nInit = Math.min(params.baselineInitBuckets, buckets.length);
+  for (let i = 0; i < nInit; i++) {
     const b = buckets[i]!;
     if (b.meanTP2_under !== null && b.nUnder >= params.minSamplesInClass) cPush(baseTP2u, b.meanTP2_under);
     if (b.meanMot_under !== null && b.nUnder >= params.minSamplesInClass) cPush(baseMotU, b.meanMot_under);
@@ -218,8 +381,43 @@ export function buildBucketEvidence(
   // thermal settle: track buckets since load-on
   let sinceLoadOn = 999;
   const out: BucketEvidence[] = [];
+  const contributorsHistory: ReadonlySet<FamilyId>[] = [];
+  const st = newEpisodeState();
+  let nextRefreshAt: number | null = buckets.length > nInit ? nInit : null;
 
   for (let i = 0; i < buckets.length; i++) {
+    if (nextRefreshAt !== null && i === nextRefreshAt) {
+      const windowStart = Math.max(0, i - params.baselineWindowBuckets);
+      const refresh = (
+        prevCell: Cell,
+        get: (bb: BucketAgg) => number | null,
+        nCheck: (bb: BucketAgg) => boolean,
+        family: FamilyId,
+        transform: (v: number) => number = (v) => v
+      ): Cell => {
+        const tmp = cNew();
+        for (let j = windowStart; j < i; j++) {
+          const bj = buckets[j]!;
+          const v = get(bj);
+          if (v === null || !nCheck(bj)) continue;
+          if (contributorsHistory[j]!.has(family)) continue;
+          if (out[j]!.adverse.includes(family)) continue;
+          cPush(tmp, transform(v));
+        }
+        return tmp.n >= params.minQuietBaselineSamples ? tmp : prevCell;
+      };
+      baseTP2u = refresh(baseTP2u, (bb) => bb.meanTP2_under, (bb) => bb.nUnder >= params.minSamplesInClass, 'F1');
+      baseRtp = refresh(baseRtp, (bb) => bb.meanResMinusTp3, (bb) => bb.nResTp3 >= params.minSamplesInClass, 'F2', Math.abs);
+      baseMotU = refresh(baseMotU, (bb) => bb.meanMot_under, (bb) => bb.nUnder >= params.minSamplesInClass, 'F3');
+      baseMotO = refresh(baseMotO, (bb) => bb.meanMot_off, (bb) => bb.nOff >= params.minSamplesInClass, 'F3');
+      baseOilU = refresh(baseOilU, (bb) => bb.meanOil_under, (bb) => bb.nUnder >= params.minSamplesInClass, 'F4');
+      baseOilO = refresh(baseOilO, (bb) => bb.meanOil_off, (bb) => bb.nOff >= params.minSamplesInClass, 'F4');
+      baseH1u = refresh(baseH1u, (bb) => bb.meanH1_under, (bb) => bb.nUnder >= params.minSamplesInClass, 'F5');
+      baseDVu = refresh(baseDVu, (bb) => bb.meanDVp_under, (bb) => bb.nUnder >= params.minSamplesInClass, 'F5');
+      baseLps = refresh(baseLps, (bb) => bb.lpsRate, () => true, 'F6');
+      nextRefreshAt = i + params.baselineRefreshBuckets;
+    }
+
     const b = buckets[i]!;
     if (b.loadOnTransition) sinceLoadOn = 0;
     else sinceLoadOn += 1;
@@ -309,6 +507,12 @@ export function buildBucketEvidence(
       adverse,
       improving
     });
+
+    // v2 §3.1A: shadow-drive episode state so future refreshes can see genuine
+    // historical open-episode/contributor status. Events are discarded here —
+    // buildMetroEvents below replays the same deterministic algorithm for real.
+    stepEpisode(out, i, params, st);
+    contributorsHistory.push(new Set(st.openContributors));
   }
   return out;
 }
@@ -352,111 +556,38 @@ function persistOk(
   return run >= need;
 }
 
-/** Y-promotion + recovery + F6 context notices + anti-stack. */
+/**
+ * Y-promotion + recovery + F6 context notices + anti-stack.
+ * v2 §3.2: recovery is never evaluated eligible in the same bucketIndex a
+ * decline was just promoted in (stepEpisode captures the pre-promotion open
+ * state for the recovery gate). Replays the identical algorithm the evidence
+ * pre-pass used internally for baseline gating, so events correspond exactly
+ * to the contributor-set history that produced this evidence array.
+ */
 export function buildMetroEvents(
   evidence: readonly BucketEvidence[],
   params: MetroParams = DEFAULT_METRO_PARAMS
 ): MetroEvent[] {
   const events: MetroEvent[] = [];
-  let lastPromoteBi = -99999;
-  let lastQuietStart = 0;
-  let openDeteriorationBi: number | null = null;
-  let lastRecoveryBi = -99999;
+  const st = newEpisodeState();
 
-  // episode open flags per family for context
   for (let i = 0; i < evidence.length; i++) {
     const e = evidence[i]!;
-    if (e.hardGapBefore) {
-      // break continuity
-      openDeteriorationBi = null;
-    }
-    // Rearm after long quiet without recovery (new material opportunity)
-    if (
-      openDeteriorationBi !== null &&
-      e.bucketIndex - lastPromoteBi >= params.rearmQuietBuckets &&
-      independentVotes(e.adverse.filter((f) => f !== 'F6')).length === 0
-    ) {
-      // still in quiet relative to last promote; allow future re-promote only after cooldown path
-      // Keep block closed until full rearm quiet of non-adverse
-    }
-    if (
-      openDeteriorationBi !== null &&
-      e.bucketIndex - lastPromoteBi >= params.rearmQuietBuckets
-    ) {
-      // After rearm window, clear open block so a fresh multi-family meet can promote once
-      let quietRun = true;
-      for (let j = Math.max(0, i - params.rearmQuietBuckets + 1); j <= i; j++) {
-        if (independentVotes(evidence[j]!.adverse.filter((f) => f !== 'F6')).length > 0) {
-          quietRun = false;
-          break;
-        }
-      }
-      if (quietRun) openDeteriorationBi = null;
+    const step = stepEpisode(evidence, i, params, st);
+
+    if (step.contextNotice) {
+      events.push({
+        kind: 'metro_context_notice',
+        bucketIndex: e.bucketIndex,
+        tEndSec: e.tEndSec,
+        statement: 'F6 LPS context elevated at bucket ' + String(e.bucketIndex),
+        anomalyFlags: ['f6_context'],
+        metadata: { families: ['F6'], layerCFree: true }
+      });
     }
 
-    // F6 context notice (non-structural) — sparse: only on new adverse LPS episode start
-    if (e.adverse.includes('F6') && persistOk(evidence, i, 'F6', Math.min(3, params.persistBuckets), true)) {
-      const prev = i > 0 ? evidence[i - 1]!.adverse.includes('F6') : false;
-      if (!prev) {
-        events.push({
-          kind: 'metro_context_notice',
-          bucketIndex: e.bucketIndex,
-          tEndSec: e.tEndSec,
-          statement: 'F6 LPS context elevated at bucket ' + String(e.bucketIndex),
-          anomalyFlags: ['f6_context'],
-          metadata: { families: ['F6'], layerCFree: true }
-        });
-      }
-    }
-
-    // structural decline promotion
-    const cand = e.adverse.filter((f) => f !== 'F6');
-    const indep = independentVotes(cand).filter((f) => {
-      const need = f === 'F4' ? params.persistBucketsThermal : params.persistBuckets;
-      return persistOk(evidence, i, f, need, true);
-    });
-    // thermal solo ban
-    const nonThermal = indep.filter((f) => f !== 'F4');
-    const votes = indep.length >= 2 && nonThermal.length >= 1 ? indep : [];
-
-    // span check: votes must appear within ySpanBuckets
-    let spanOk = false;
-    if (votes.length >= params.yMinFamilies) {
-      const window: FamilyId[] = [];
-      for (let j = Math.max(0, i - params.ySpanBuckets + 1); j <= i; j++) {
-        const ej = evidence[j]!;
-        if (ej.hardGapBefore && j > Math.max(0, i - params.ySpanBuckets + 1)) {
-          // gap inside span invalidates
-          window.length = 0;
-        }
-        for (const f of independentVotes(ej.adverse.filter((x) => x !== 'F6'))) {
-          if (!window.includes(f) && persistOk(evidence, j, f, f === 'F4' ? params.persistBucketsThermal : params.persistBuckets, true)) {
-            window.push(f);
-          }
-        }
-      }
-      const wNonTh = window.filter((f) => f !== 'F4');
-      spanOk = window.length >= params.yMinFamilies && wNonTh.length >= 1;
-    }
-
-    const sincePromote = e.bucketIndex - lastPromoteBi;
-    // While a deterioration block is open, do NOT stack additional decline promotes.
-    // Re-promote only after recovery cleared openDeteriorationBi, with cooldown.
-    const canPromote =
-      spanOk &&
-      openDeteriorationBi === null &&
-      sincePromote >= params.cooldownBuckets;
-
-    if (canPromote && votes.length >= params.yMinFamilies) {
-      const used = independentVotes(
-        (() => {
-          const w: FamilyId[] = [];
-          for (let j = Math.max(0, i - params.ySpanBuckets + 1); j <= i; j++) {
-            for (const f of evidence[j]!.adverse) if (f !== 'F6' && !w.includes(f)) w.push(f);
-          }
-          return w;
-        })()
-      );
+    if (step.promotedFamilies) {
+      const used = step.promotedFamilies;
       events.push({
         kind: 'metro_structural_decline',
         bucketIndex: e.bucketIndex,
@@ -469,49 +600,18 @@ export function buildMetroEvents(
           layerCFree: true
         }
       });
-      lastPromoteBi = e.bucketIndex;
-      openDeteriorationBi = e.bucketIndex;
-      lastQuietStart = e.bucketIndex;
     }
 
-    // recovery: need prior deterioration, multi-family improving, comparable load (improving lists)
-    // While deterioration block is open, recovery remains eligible (lookback applies only after block cleared).
-    if (openDeteriorationBi !== null) {
-      const imp = independentVotes(e.improving.filter((f) => f !== 'F6')).filter((f) =>
-        persistOk(evidence, i, f, params.recoverPersistBuckets, false)
-      );
-      const impNonTh = imp.filter((f) => f !== 'F4');
-      const recoverOk =
-        imp.length >= params.yMinFamilies &&
-        impNonTh.length >= 1 &&
-        e.bucketIndex - lastRecoveryBi >= params.cooldownBuckets &&
-        !e.hardGapBefore;
-      // ensure improving persist window has no hard gap
-      let gapInRecover = false;
-      for (let j = Math.max(0, i - params.recoverPersistBuckets + 1); j <= i; j++) {
-        if (j > Math.max(0, i - params.recoverPersistBuckets + 1) && evidence[j]!.hardGapBefore) gapInRecover = true;
-      }
-      if (recoverOk && !gapInRecover) {
-        events.push({
-          kind: 'metro_structural_improvement',
-          bucketIndex: e.bucketIndex,
-          tEndSec: e.tEndSec,
-          statement: 'Structural recovery promoted at bucket ' + String(e.bucketIndex) + ' families=' + imp.join('+'),
-          anomalyFlags: ['y_promote_recovery', ...imp.map((u) => 'fam_' + u)],
-          metadata: { families: imp, priorDeclineBucket: openDeteriorationBi, layerCFree: true }
-        });
-        lastRecoveryBi = e.bucketIndex;
-        openDeteriorationBi = null;
-        lastQuietStart = e.bucketIndex;
-      }
-    }
-
-    // quiet tracking: no adverse structural families
-    if (independentVotes(e.adverse.filter((f) => f !== 'F6')).length === 0) {
-      // keep lastQuietStart if already quiet; if was noisy, set
-      if (i === 0 || independentVotes(evidence[i - 1]!.adverse.filter((f) => f !== 'F6')).length > 0) {
-        lastQuietStart = e.bucketIndex;
-      }
+    if (step.recovered) {
+      const { families: imp, priorDeclineBucket } = step.recovered;
+      events.push({
+        kind: 'metro_structural_improvement',
+        bucketIndex: e.bucketIndex,
+        tEndSec: e.tEndSec,
+        statement: 'Structural recovery promoted at bucket ' + String(e.bucketIndex) + ' families=' + imp.join('+'),
+        anomalyFlags: ['y_promote_recovery', ...imp.map((u) => 'fam_' + u)],
+        metadata: { families: imp, priorDeclineBucket, layerCFree: true }
+      });
     }
   }
   return events;

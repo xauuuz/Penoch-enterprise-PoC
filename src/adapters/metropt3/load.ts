@@ -14,14 +14,23 @@ export const DEFAULT_METRO_CSV = join(
 );
 
 export const METROPT3_SYSTEM_ID = "metropt3-aircompressor";
-export const METRO_ADAPTER_VERSION = "metropt3-adapter-v1";
-export const METRO_EVIDENCE_RULE_VERSION = "metropt3-evidence-rules-v1";
+export const METRO_ADAPTER_VERSION = "metropt3-adapter-v2";
+export const METRO_EVIDENCE_RULE_VERSION = "metropt3-evidence-rules-v2";
 
-/** Frozen experimental parameters — exact preregistration table. */
+/** Frozen experimental parameters — exact v2 preregistration + §3.1A amendment. */
 export interface MetroParams {
   readonly checkpointBucketSec: number;
   readonly minSamplesInClass: number;
-  readonly baselineBuckets: number;
+  /** v2 preregistration §3.1: 'quiet_anchored_rolling' replaces v1's 'fixed_early_window'. */
+  readonly baselineMode: "quiet_anchored_rolling";
+  /** Bootstrap length before the first refresh (v1's baselineBuckets, unchanged value). */
+  readonly baselineInitBuckets: number;
+  /** Trailing window length used at each refresh (v2 §3.1, frozen). */
+  readonly baselineWindowBuckets: number;
+  /** Refresh cadence, in buckets (v2 §3.1, frozen). */
+  readonly baselineRefreshBuckets: number;
+  /** Minimum qualifying quiet samples required before a refresh replaces the standing baseline (v2 §3.1, frozen). */
+  readonly minQuietBaselineSamples: number;
   readonly zEnter: number;
   readonly zExit: number;
   readonly spikeCapZ: number;
@@ -41,7 +50,11 @@ export interface MetroParams {
 export const DEFAULT_METRO_PARAMS: MetroParams = {
   checkpointBucketSec: 300,
   minSamplesInClass: 5,
-  baselineBuckets: 2016,
+  baselineMode: "quiet_anchored_rolling",
+  baselineInitBuckets: 2016,
+  baselineWindowBuckets: 4032,
+  baselineRefreshBuckets: 288,
+  minQuietBaselineSamples: 30,
   zEnter: 2.0,
   zExit: 1.0,
   spikeCapZ: 6.0,

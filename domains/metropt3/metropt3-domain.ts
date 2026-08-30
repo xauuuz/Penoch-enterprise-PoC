@@ -1,12 +1,12 @@
 /**
- * METROPT3 DOMAIN — APU air compressor (v1, frozen preregistration).
+ * METROPT3 DOMAIN — APU air compressor (v2, frozen preregistration §3.3 + §3.1A amendment).
  * Layer B only. No Layer C. All numerics experimental.
  */
 import type { DomainModel } from '../../src/penoch/types/index.js';
 import { prepareDomainStrict } from '../../src/penoch/domain/prepare.js';
 import type { ValidatedDomainBranded } from '../../src/penoch/types/domain.js';
 
-export const METROPT3_DOMAIN_VERSION = 'metropt3-v1';
+export const METROPT3_DOMAIN_VERSION = 'metropt3-v2';
 export const HEALTH_SIGNAL_ID = 'signal_apu_health_tendency';
 export const INTEGRITY_METRIC_ID = 'metric_apu_integrity';
 
@@ -16,7 +16,17 @@ function p(value: number, basis: string) {
 
 const STEP =
   'EXPERIMENTAL integrity step on 0-100 scale per Y-promoted multi-family block; ' +
-  'frozen pre-Layer-C in metropt3-v1; not calibrated to failure labels.';
+  'frozen pre-Layer-C in metropt3-v2; not calibrated to failure labels.';
+
+/**
+ * v2 §3.3 (domain configuration, IMPLEMENT ONCE): magnitude assigned once,
+ * pre-reveal, from domain/physics basis — not from the v1 event count and not
+ * from Layer C, matching how v1's own deltas were assigned. Basis: the mean of
+ * v1's own two frozen magnitudes (|-16| and |+10| => 13), i.e. v1's own
+ * pre-reveal convention symmetrized, not a value chosen from knowledge of how
+ * many events v2 will produce or when they occur.
+ */
+const V2_SIGNAL_DELTA_MAGNITUDE = 13;
 
 export const METROPT3_DOMAIN: DomainModel = {
   id: 'penoch-metropt3-apu',
@@ -28,7 +38,7 @@ export const METROPT3_DOMAIN: DomainModel = {
     {
       id: HEALTH_SIGNAL_ID,
       label: '[METROPT3] APU Health Tendency',
-      baseline: p(60, 'EXPERIMENTAL mid-high start.'),
+      baseline: p(50, 'v2 §3.3: baselineSignalValue = (minimum+maximum)/2 = 50, envelope midpoint (was 60 in v1).'),
       minimum: p(0, 'Floor.'),
       maximum: p(100, 'Ceiling.')
     }
@@ -39,13 +49,13 @@ export const METROPT3_DOMAIN: DomainModel = {
       id: 'metro_structural_decline',
       label: '[METROPT3] Cross-family structural decline promoted',
       polarityHint: 'NEGATIVE',
-      impacts: [{ signalId: HEALTH_SIGNAL_ID, delta: p(-16, STEP + ' Decline.') }]
+      impacts: [{ signalId: HEALTH_SIGNAL_ID, delta: p(-V2_SIGNAL_DELTA_MAGNITUDE, STEP + ' Decline (v2 §3.3: symmetric magnitude, was -16 in v1).') }]
     },
     {
       id: 'metro_structural_improvement',
       label: '[METROPT3] Cross-family structural recovery promoted',
       polarityHint: 'POSITIVE',
-      impacts: [{ signalId: HEALTH_SIGNAL_ID, delta: p(10, STEP + ' Recovery (smaller than decline).') }]
+      impacts: [{ signalId: HEALTH_SIGNAL_ID, delta: p(V2_SIGNAL_DELTA_MAGNITUDE, STEP + ' Recovery (v2 §3.3: symmetric magnitude, was +10 in v1).') }]
     },
     {
       id: 'metro_context_notice',

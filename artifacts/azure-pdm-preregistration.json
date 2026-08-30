@@ -1,0 +1,89 @@
+{
+  "datasetId": "azure-pdm",
+  "stage": "PREREGISTER",
+  "status": "PREREGISTRATION_FROZEN",
+  "builtFrom": ["artifacts/azure-pdm-characterization.md", "artifacts/azure-pdm-characterization.json"],
+  "layerCTouched": false,
+  "n": 100,
+  "centralQuestion": "Does the frozen, domain-agnostic PENOCH architecture extract useful cross-family system-state information from admissible Layer A/B telemetry+error data, independently across 100 previously-unseen machines, without prior Layer-C access?",
+  "firewall": {
+    "adapterAllowed": ["volt", "rotate", "pressure", "vibration", "errorID (deduped)"],
+    "contextOnly": ["model", "age", "machineID", "datetime"],
+    "evaluationOnly": ["PdM_maint.csv", "PdM_failures.csv"],
+    "dataFlowObligation": "static grep + runtime assertion that no source file or frozen run artifact contains 'PdM_maint' or 'PdM_failures'"
+  },
+  "checkpoint": {
+    "grain": "daily",
+    "basis": "CHARACTERIZE 4.2: weak hourly autocorrelation (0.06-0.17 at lag1h), noise by 1 day; daily aggregation reduces noise, sacrifices little persistent signal",
+    "dayIndexFormula": "floor(hoursSinceGridStart/24)+1, capped at 365",
+    "perMachineIndependent": true,
+    "baselineMode": "fixed_non_rolling",
+    "baselineModeBasis": "CHARACTERIZE 4.1: no fleet-average temporal drift found over the full year; deliberately opposite of MetroPT3 v2's rolling baseline, chosen fresh from this dataset's own no-drift finding"
+  },
+  "families": {
+    "F1_volt": {"quantity": "volt", "type": "telemetry_zscore_bidirectional", "basis": "CHARACTERIZE 2, 5: directly measured, independent of other channels"},
+    "F2_rotate": {"quantity": "rotate", "type": "telemetry_zscore_bidirectional", "basis": "CHARACTERIZE 2, 5; note error2/error3 share rotate signature, handled via F5 non-solo rule not F2 itself"},
+    "F3_pressure": {"quantity": "pressure", "type": "telemetry_zscore_bidirectional", "basis": "CHARACTERIZE 3.2: model confound absorbed by per-machine baseline"},
+    "F4_vibration": {"quantity": "vibration", "type": "telemetry_zscore_bidirectional", "basis": "CHARACTERIZE 9: age confound absorbed by per-machine baseline but must be checked at evaluation"},
+    "F5_error": {"quantity": "errorID (single boolean across all 5 codes, not per-code lanes)", "type": "presence_no_persistence_corroboration_only", "cannotSolo": true, "basis": "CHARACTERIZE 7.3/7.4/7.5/8: sparse event stream, error2/error3 same underlying condition (subsumed structurally by the all-codes-collapsed design), each code overlaps its associated telemetry channel", "preRunCorrectnessNote": "earlier draft described merging only error2/error3; a single all-codes boolean is a stronger, simpler design achieving the same anti-stacking goal, implemented before any test/run"}
+  },
+  "notBuilt": [
+    {"item": "regime-conditioning family", "reason": "CHARACTERIZE 6: no regime structure found in telemetry"},
+    {"item": "thermal/context family", "reason": "no such channel exists in this dataset"}
+  ],
+  "structuralSemantics": {
+    "familyActiveF1F4": "|z| >= zDeviation sustained for >= persistDaysFamily consecutive days",
+    "familyActiveF5": "error occurred (deduped) that day, no persistence gate",
+    "promotionRule": ">=yMinFamilies of F1-F4 active same day, OR exactly 1 of F1-F4 active AND F5 active same day",
+    "recoveryRule": "all telemetry families in the open contributor set quiet (|z|<zDeviation) for >=persistDaysFamily consecutive days",
+    "sameDayCoOccurrence": "structurally impossible by construction (open XOR closed evaluated per day, never both)",
+    "cooldown": ">=cooldownDays after a recovery before a new promotion can be evaluated",
+    "singleOpenDeclinePerMachine": true
+  },
+  "signalMetric": {
+    "signalId": "signal_machine_health_tendency",
+    "baseline": 50,
+    "floor": 0,
+    "ceiling": 100,
+    "declineDelta": -15,
+    "recoveryDelta": 15,
+    "symmetryBasis": "no dataset-specific basis found for asymmetric magnitude or off-center baseline; neutral choice used rather than importing another domain's magnitude",
+    "metricId": "metric_machine_integrity",
+    "metricOrientation": "POSITIVE identity"
+  },
+  "frozenParams": {
+    "baselineDays": 30,
+    "zDeviation": 2.0,
+    "persistDaysFamily": 2,
+    "yMinFamilies": 2,
+    "cooldownDays": 3,
+    "minDayCoverageHours": 20
+  },
+  "parameterBases": {
+    "baselineDays": "first calendar month gives 30 independent daily means per channel per machine to estimate stable baseline mean/std; no-drift finding justifies treating this window as representative of the year",
+    "zDeviation": "conventional two-sigma-type deviation cut, round non-GT-tuned statistical convention chosen fresh for this dataset",
+    "persistDaysFamily": "minimal step above a single day guarding against one noisy day; symmetric use for recovery",
+    "yMinFamilies": "generic anti-single-sensor cross-family agreement discipline used in every prior PENOCH domain; smallest value constituting agreement",
+    "cooldownDays": "minimal anti-chatter gap exceeding persistDaysFamily",
+    "minDayCoverageHours": "pre-registered defensive floor, not expected to bind given fully dense grid"
+  },
+  "evaluationProtocol": {
+    "q1_crossMachineDetectionAlignment": "fraction of Layer-C-failure machines with a promoted decline whose contributors were active within 14 days before the failure",
+    "q2_recoveryMaintenanceAlignment": "fraction of Layer-C-maintenance machines with a promoted recovery within 14 days",
+    "q3_falsePositiveBehavior": "rate of promoted declines with no nearby (+-14d) Layer-C failure, across the full 100-machine fleet",
+    "q4_ageOnlyBaseline": "correlation between age and (a) ever-promotes, (b) dominant family per machine; motivated by CHARACTERIZE vibration-age finding",
+    "q5_regimeTemperatureOnly": "N/A - no regime structure, no context/temperature channel exists in this dataset",
+    "q6_singleFamilyDominance": "fraction of promotions at minimum contributor count (2) vs larger; dominant family pair reported",
+    "q7_firewallCheck": "static grep + runtime assertion no Layer-C substring reached the frozen run artifact",
+    "windowJustification": "14 days chosen as a round, comparable evaluation window for methodological comparability across domains, not a domain parameter tied to this dataset's physics"
+  },
+  "outcomes": {
+    "SUCCESS": "detection alignment (q1) clears what Age-only (q4) cannot equally explain; false positives not dominated by a few chronic machines; no mandatory FAILED trigger",
+    "PARTIALLY_INFORMATIVE": "real structural signal exists but detection alignment weak/inconsistent or partially age-confounded",
+    "INCONCLUSIVE": "outputs cannot be separated from Age-only baseline, or fleet too homogeneous/thin in Layer-C events at this N",
+    "FAILED_mandatory_triggers_only": ["Layer-C leakage into adapter/domain/run", "post-reveal tuning", "core modification made specifically to pass this experiment"]
+  },
+  "coreChangeRule": "protocol 3.18 triage order (dataset -> adapter -> domain config -> chronology/checkpoint -> generic core); a poor result does not by itself justify a core change; not decided here",
+  "preregistrationFrozen": true,
+  "readyForImplementOnce": true
+}

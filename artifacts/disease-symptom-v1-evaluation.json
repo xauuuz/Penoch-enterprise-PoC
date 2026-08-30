@@ -1,0 +1,23 @@
+{
+  "n_promoted": 36,
+  "symptom_count_baseline_K": 4,
+  "symptom_count_baseline_overlap": 32,
+  "symptom_count_baseline_overlap_fraction": 0.8888888888888888,
+  "fungal_infection_rows": [
+    "disease-symptom-r01",
+    "disease-symptom-r42"
+  ],
+  "fungal_infection_family_jaccard": 0.5,
+  "n_unflagged": 6,
+  "hepatic_promotion_diagnoses": {
+    "disease-symptom-r04": "Chronic cholestasis",
+    "disease-symptom-r15": "Jaundice",
+    "disease-symptom-r20": "hepatitis A",
+    "disease-symptom-r21": "Hepatitis B",
+    "disease-symptom-r22": "Hepatitis C",
+    "disease-symptom-r23": "Hepatitis D",
+    "disease-symptom-r24": "Hepatitis E",
+    "disease-symptom-r25": "Alcoholic hepatitis",
+    "disease-symptom-r26": "Tuberculosis"
+  }
+}

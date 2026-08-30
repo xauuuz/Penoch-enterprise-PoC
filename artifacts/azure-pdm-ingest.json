@@ -1,0 +1,141 @@
+{
+  "version": "azure-pdm-ingest-v1",
+  "stage": "INGEST",
+  "datasetLabel": "DATA_TEST6",
+  "treatedAs": "Microsoft Azure Predictive Maintenance dataset (per explicit user instruction; no local documentation/data-dictionary file accompanies this copy, unlike DATA_TEST5's PDF)",
+  "ingestedAt": "2026-08-30",
+  "sourceDirectory": "DATA_TEST6",
+  "layerCFirewallNote": "PdM_failures.csv and PdM_maint.csv are treated as failure/maintenance outcome tables (Layer C, same category as MetroPT3's Failure Information table). Only structural facts (file name, row/column counts, column names, inferred types, aggregate timestamp min/max range, machineID coverage, missingness, categorical value vocabulary, and key-overlap/duplicate-key structural counts) are reported below. No per-category frequency, per-machine failure-rate, or failure-vs-telemetry temporal alignment analysis was performed. That is out of scope for INGEST and deferred to a future CHARACTERIZE stage if commanded.",
+  "expectedLayoutComparison": {
+    "expected": "Canonical Azure PdM 5-table layout: PdM_machines.csv (asset dimension), PdM_telemetry.csv (hourly multi-sensor), PdM_errors.csv (non-fatal error log), PdM_maint.csv (maintenance/component-replacement log), PdM_failures.csv (component failure log), all keyed by machineID + datetime.",
+    "observed": "Exact match. All 5 expected files present, same column names/order as the canonical public dataset, same row-count profile (100 machines, 8761 hourly telemetry rows/machine, sparse errors/maint/failures logs).",
+    "deviationFound": false,
+    "deviationDetail": "None. One structural absence worth flagging explicitly: no accompanying data-dictionary/description document (PDF or otherwise) ships with this copy, unlike DATA_TEST5 (MetroPT3), which had 'Data Description_Metro.pdf'. Column semantics (e.g. that 'volt/rotate/pressure/vibration' are machine sensor channels, that 'comp1..comp4' are component identifiers) rely entirely on the well-known public Azure PdM naming convention per the user's explicit framing instruction, not on any local documentation artifact."
+  },
+  "fileInventory": [
+    {
+      "file": "DATA_TEST6/PdM_machines.csv",
+      "role_observed_only_not_mapped": "asset/dimension table, 1 row per machine",
+      "sizeBytes": 1582,
+      "rowCount": 100,
+      "columnCount": 3,
+      "columns": [
+        {"name": "machineID", "inferredType": "numeric-int", "missingPct": 0.0, "role_candidate": "machine identifier key", "distinctCount": 100, "range": [1, 100]},
+        {"name": "model", "inferredType": "categorical-string", "missingPct": 0.0, "distinctCount": 4, "distinctValues": ["model1", "model2", "model3", "model4"]},
+        {"name": "age", "inferredType": "numeric-int", "missingPct": 0.0, "distinctCount": 20}
+      ],
+      "timestampColumn": null,
+      "machineIdCoverage": {"distinctCount": 100, "min": 1, "max": 100}
+    },
+    {
+      "file": "DATA_TEST6/PdM_telemetry.csv",
+      "role_observed_only_not_mapped": "dense hourly multi-sensor log (Layer-A-equivalent telemetry)",
+      "sizeBytes": 80142329,
+      "rowCount": 876100,
+      "columnCount": 6,
+      "columns": [
+        {"name": "datetime", "inferredType": "datetime", "missingPct": 0.0},
+        {"name": "machineID", "inferredType": "numeric-int", "missingPct": 0.0},
+        {"name": "volt", "inferredType": "numeric-float", "missingPct": 0.0},
+        {"name": "rotate", "inferredType": "numeric-float", "missingPct": 0.0},
+        {"name": "pressure", "inferredType": "numeric-float", "missingPct": 0.0},
+        {"name": "vibration", "inferredType": "numeric-float", "missingPct": 0.0}
+      ],
+      "timestampColumn": "datetime",
+      "timestampRange": {"min": "2015-01-01T06:00:00", "max": "2016-01-01T06:00:00"},
+      "machineIdCoverage": {"distinctCount": 100, "min": 1, "max": 100, "subsetOfMachinesTable": true},
+      "gridStructure": {
+        "rowsPerMachine": "exactly 8761 for all 100 machines (uniform)",
+        "spacingSeconds": 3600,
+        "irregularConsecutiveGaps": 0,
+        "duplicateMachineDatetimeKeys": 0,
+        "note": "Complete, dense, gapless hourly grid: 100 machines x 8761 hourly timestamps = 876,100 rows exactly, no missing machine-hours found."
+      }
+    },
+    {
+      "file": "DATA_TEST6/PdM_errors.csv",
+      "role_observed_only_not_mapped": "sparse non-fatal error/event log (not a failure outcome table)",
+      "sizeBytes": 129077,
+      "rowCount": 3919,
+      "columnCount": 3,
+      "columns": [
+        {"name": "datetime", "inferredType": "datetime", "missingPct": 0.0},
+        {"name": "machineID", "inferredType": "numeric-int", "missingPct": 0.0},
+        {"name": "errorID", "inferredType": "categorical-string", "missingPct": 0.0, "distinctCount": 5, "distinctValues": ["error1", "error2", "error3", "error4", "error5"]}
+      ],
+      "timestampColumn": "datetime",
+      "timestampRange": {"min": "2015-01-01T06:00:00", "max": "2016-01-01T05:00:00"},
+      "machineIdCoverage": {"distinctCount": 100, "min": 1, "max": 100, "subsetOfMachinesTable": true},
+      "timestampAlignment": {"alignedToHourGridCount": 3919, "total": 3919, "note": "All timestamps land exactly on :00:00, same grid as telemetry."},
+      "duplicateMachineDatetimeKeys": 303
+    },
+    {
+      "file": "DATA_TEST6/PdM_maint.csv",
+      "role_observed_only_not_mapped": "FIREWALLED (Layer-C outcome table): maintenance/component-replacement log",
+      "sizeBytes": 104903,
+      "rowCount": 3286,
+      "columnCount": 3,
+      "columns": [
+        {"name": "datetime", "inferredType": "datetime", "missingPct": 0.0},
+        {"name": "machineID", "inferredType": "numeric-int", "missingPct": 0.0},
+        {"name": "comp", "inferredType": "categorical-string", "missingPct": 0.0, "distinctCount": 4, "distinctValues": ["comp1", "comp2", "comp3", "comp4"]}
+      ],
+      "timestampColumn": "datetime",
+      "timestampRange": {"min": "2014-06-01T06:00:00", "max": "2016-01-01T06:00:00"},
+      "timestampRangeNote": "Starts ~7 months BEFORE the telemetry window begins (2015-01-01) and ends exactly at the telemetry window's end. Structural fact only, no interpretation performed.",
+      "machineIdCoverage": {"distinctCount": 100, "min": 1, "max": 100, "subsetOfMachinesTable": true},
+      "timestampAlignment": {"alignedToHourGridCount": 3286, "total": 3286},
+      "duplicateMachineDatetimeKeys": 758,
+      "duplicateKeyNote": "758 of 3286 rows share a (machineID, datetime) key with another row in this same table -- i.e. this table is not uniquely keyed by (machineID, datetime); multiple components can be logged as serviced in the same maintenance event."
+    },
+    {
+      "file": "DATA_TEST6/PdM_failures.csv",
+      "role_observed_only_not_mapped": "FIREWALLED (Layer-C outcome table): component failure log",
+      "sizeBytes": 24336,
+      "rowCount": 761,
+      "columnCount": 3,
+      "columns": [
+        {"name": "datetime", "inferredType": "datetime", "missingPct": 0.0},
+        {"name": "machineID", "inferredType": "numeric-int", "missingPct": 0.0},
+        {"name": "failure", "inferredType": "categorical-string", "missingPct": 0.0, "distinctCount": 4, "distinctValues": ["comp1", "comp2", "comp3", "comp4"]}
+      ],
+      "timestampColumn": "datetime",
+      "timestampRange": {"min": "2015-01-02T03:00:00", "max": "2015-12-31T06:00:00"},
+      "machineIdCoverage": {"distinctCount": 98, "min": 1, "max": 100, "subsetOfMachinesTable": true, "note": "98 of 100 machines have at least one recorded failure; 2 machines (IDs 6 and 77) have none."},
+      "timestampAlignment": {"alignedToHourGridCount": 761, "total": 761},
+      "duplicateMachineDatetimeKeys": 42,
+      "duplicateKeyNote": "42 of 761 rows share a (machineID, datetime) key with another row -- i.e. more than one component can be logged failed at the same machine+hour."
+    }
+  ],
+  "obviousTableRelationships": [
+    "All 5 tables share machineID as a common key; PdM_machines.csv is the 1-row-per-machine dimension table (100 machines, IDs 1-100) that every other table's machineID is a subset of.",
+    "PdM_telemetry.csv, PdM_errors.csv, PdM_maint.csv, PdM_failures.csv are all keyed by (machineID, datetime), with all observed timestamps aligned to the same hourly grid (:00:00) that telemetry uses.",
+    "PdM_maint.csv's datetime range extends about 7 months earlier than the telemetry window's start, and ends exactly where telemetry ends.",
+    "719 distinct (machineID, datetime) failure events exist (761 rows, 42 sharing a key with another failure row); 702 of those 719 (97.6%) also have a maintenance record at the exact same (machineID, datetime); 17 do not. Reported as a structural key-overlap fact only -- no interpretation of what the 17 non-overlapping cases mean is offered here."
+  ],
+  "missingness": "0% missing across every column in every one of the 5 files (no blank/null cells found in any row).",
+  "unresolvedFields": [
+    "System identity granularity for a future MAP stage: machineID is the only candidate observed (100 distinct machines); NOT mapped or chosen here.",
+    "Chronology field for a future MAP stage: datetime is the only candidate observed in the 4 time-indexed tables; NOT mapped or chosen here.",
+    "Column semantic roles (MEASUREMENT / REGIME / CONTEXT / EVALUATION_ONLY / FORBIDDEN) for telemetry's volt/rotate/pressure/vibration, machines' model/age, errors' errorID: NOT assigned here (MAP/CHARACTERIZE responsibility).",
+    "Whether PdM_errors.csv should ultimately be treated as evidence-adjacent (Layer A/B) or outcome-adjacent (Layer C) for future work: left open; provisionally profiled as non-outcome here because it logs operational error codes rather than component failure/replacement events, but this is an observation, not a decision."
+  ],
+  "notDone": [
+    "No role mapping (MAP stage not entered)",
+    "No characterization (CHARACTERIZE stage not entered)",
+    "No observation/evidence family design",
+    "No thresholds, deltas, or numeric envelopes chosen",
+    "No adapter or domain file created",
+    "No preregistration",
+    "No src/penoch/** core file read for modification or touched in any way",
+    "No per-category failure/maintenance frequency analysis, per-machine failure-rate computation, or failure-vs-telemetry temporal alignment beyond the structural key-overlap counts listed above"
+  ],
+  "lifecycle": {
+    "contractState": "RAW / PROFILED facts only; UNRESOLVED identity/chronology/roles",
+    "provisional": true,
+    "mappingComplete": false,
+    "readyToMap": true,
+    "penochRunnable": false
+  },
+  "stopBoundary": "INGEST complete. Does not continue automatically into MAP."
+}

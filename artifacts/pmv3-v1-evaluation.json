@@ -1,0 +1,39 @@
+{
+  "q1_event_rate": 0.9473684210526315,
+  "q1_machine_rate": 1.0,
+  "q1_total_onsets": 38,
+  "chance_floor": 0.17376664025267285,
+  "q2_recovery_repair_alignment_rate": 0.7833333333333333,
+  "q3_fp_rate": 0.2112676056338028,
+  "q3_top5_fp_share": 1.0,
+  "q4a_penoch_precision": 0.6768966831871902,
+  "q4a_penoch_recall": 0.9974719101123596,
+  "q4a_age_only_precision": 0.22588638963019445,
+  "q4a_age_only_recall": 0.33286516853932585,
+  "q4b_regime_only_precision": 0.16020671834625322,
+  "q4b_regime_only_recall": 0.0696629213483146,
+  "q4c_singlefamily_total_declines": 506,
+  "q4c_singlefamily_fp_rate": 0.6818181818181818,
+  "q5_hypothesis_hit_rate": 0.875,
+  "q5_n_matched": 56,
+  "q5_by_failure_type": {
+    "hydraulic": {
+      "hits": 4,
+      "n": 10
+    },
+    "bearing": {
+      "hits": 15,
+      "n": 15
+    },
+    "electrical": {
+      "hits": 7,
+      "n": 7
+    },
+    "motor_overheat": {
+      "hits": 23,
+      "n": 24
+    }
+  },
+  "total_declines": 71,
+  "total_recoveries": 71
+}

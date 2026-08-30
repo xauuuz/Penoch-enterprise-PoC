@@ -1,0 +1,346 @@
+{
+  "version": "metropt3-v2-evaluation",
+  "evaluatedAt": "2026-08-30T11:25:11.276126+00:00",
+  "frozenRunHash": "49d59ace4af85b5dab9bb1d4c895311ea414563720cc3336cecec2f55d885640",
+  "runHashVerification": {
+    "method": "recomputed sha256 of the run body (excluding runHash) via Node, same runtime that produced it",
+    "result": "MATCH",
+    "verifiedBeforeLayerCRead": true
+  },
+  "preregistration": {
+    "md": "artifacts/metropt3-v2-preregistration.md",
+    "json": "artifacts/metropt3-v2-preregistration.json",
+    "amendmentApplied": "\u00a73.1A quiet-bucket gating clarification"
+  },
+  "layerC": {
+    "file": "DATA_TEST5/Data Description_Metro.pdf",
+    "section": "Failure Information",
+    "accessed_at": "2026-08-30T11:25:11.274237+00:00",
+    "accessed_only_after_run_hash": "49d59ace4af85b5dab9bb1d4c895311ea414563720cc3336cecec2f55d885640",
+    "runHashVerifiedBeforeThisRead": true,
+    "note": "Same Layer C as v1 (identical physical dataset). Opened only after v2 runHash existed and was cryptographically re-verified against the sealed artifact."
+  },
+  "layerCEvents": {
+    "failures": [
+      {
+        "id": "F1",
+        "start": "2020-04-18T00:00:00",
+        "end": "2020-04-18T23:59:00",
+        "type": "Air leak",
+        "severity": "High stress",
+        "maintenance": null,
+        "note": "PDF row #1; no maintenance line on this row"
+      },
+      {
+        "id": "F2",
+        "start": "2020-05-29T23:30:00",
+        "end": "2020-05-30T06:00:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-04-30T12:00:00",
+        "note": "PDF lists Maintenance on 30Apr 12:00 adjacent to this block"
+      },
+      {
+        "id": "F3",
+        "start": "2020-06-05T10:00:00",
+        "end": "2020-06-07T14:30:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-06-08T16:00:00",
+        "note": "Maintenance on 8Jun 16:00"
+      },
+      {
+        "id": "F4",
+        "start": "2020-07-15T14:30:00",
+        "end": "2020-07-15T19:00:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-07-16T00:00:00",
+        "note": "Maintenance on 16Jul 00:00"
+      }
+    ],
+    "maintenances": [
+      {
+        "id": "M1",
+        "at": "2020-04-30T12:00:00",
+        "related_failure_hint": "after F1"
+      },
+      {
+        "id": "M2",
+        "at": "2020-06-08T16:00:00",
+        "related_failure_hint": "after F3"
+      },
+      {
+        "id": "M3",
+        "at": "2020-07-16T00:00:00",
+        "related_failure_hint": "after F4"
+      }
+    ]
+  },
+  "runSummary": {
+    "declines": 28,
+    "recoveries": 3,
+    "context": 0,
+    "trajectoryPoints": 246,
+    "firstDecline": "2020-03-06T22:55:00.000Z",
+    "lastDecline": "2020-08-03T10:20:00.000Z",
+    "integrityStart": 50,
+    "integrityEnd": 0,
+    "integrityFloorFrom": "2020-04-18T01:10:00.000Z"
+  },
+  "failureByFailure": [
+    {
+      "failure": {
+        "id": "F1",
+        "start": "2020-04-18T00:00:00",
+        "end": "2020-04-18T23:59:00",
+        "type": "Air leak",
+        "severity": "High stress",
+        "maintenance": null,
+        "note": "PDF row #1; no maintenance line on this row"
+      },
+      "adverse_before_start_14d": "2020-04-06T11:55:00.000Z",
+      "lead_hours_if_before": 276.0833333333333,
+      "declines_during_interval": [
+        "2020-04-18T01:10:00.000Z"
+      ],
+      "next_decline_after_end_7d": "2020-04-19T01:40:00.000Z",
+      "families_at_pre": [
+        "F1",
+        "F3"
+      ]
+    },
+    {
+      "failure": {
+        "id": "F2",
+        "start": "2020-05-29T23:30:00",
+        "end": "2020-05-30T06:00:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-04-30T12:00:00",
+        "note": "PDF lists Maintenance on 30Apr 12:00 adjacent to this block"
+      },
+      "adverse_before_start_14d": "2020-05-20T23:00:00.000Z",
+      "lead_hours_if_before": 216.5,
+      "declines_during_interval": [
+        "2020-05-29T23:50:00.000Z"
+      ],
+      "next_decline_after_end_7d": "2020-06-02T19:35:00.000Z",
+      "families_at_pre": [
+        "F1",
+        "F3",
+        "F4",
+        "F2"
+      ]
+    },
+    {
+      "failure": {
+        "id": "F3",
+        "start": "2020-06-05T10:00:00",
+        "end": "2020-06-07T14:30:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-06-08T16:00:00",
+        "note": "Maintenance on 8Jun 16:00"
+      },
+      "adverse_before_start_14d": "2020-06-02T19:35:00.000Z",
+      "lead_hours_if_before": 62.416666666666664,
+      "declines_during_interval": [
+        "2020-06-05T10:25:00.000Z",
+        "2020-06-06T20:15:00.000Z",
+        "2020-06-07T03:10:00.000Z"
+      ],
+      "next_decline_after_end_7d": "2020-06-08T11:50:00.000Z",
+      "families_at_pre": [
+        "F2",
+        "F3",
+        "F1"
+      ]
+    },
+    {
+      "failure": {
+        "id": "F4",
+        "start": "2020-07-15T14:30:00",
+        "end": "2020-07-15T19:00:00",
+        "type": "Air Leak",
+        "severity": "High stress",
+        "maintenance": "2020-07-16T00:00:00",
+        "note": "Maintenance on 16Jul 00:00"
+      },
+      "adverse_before_start_14d": "2020-07-14T02:30:00.000Z",
+      "lead_hours_if_before": 36.0,
+      "declines_during_interval": [
+        "2020-07-15T15:10:00.000Z"
+      ],
+      "next_decline_after_end_7d": "2020-07-17T05:10:00.000Z",
+      "families_at_pre": [
+        "F1",
+        "F3"
+      ]
+    }
+  ],
+  "maintenanceRecovery": [
+    {
+      "maintenance": {
+        "id": "M1",
+        "at": "2020-04-30T12:00:00",
+        "related_failure_hint": "after F1"
+      },
+      "decline_before_14d": "2020-04-27T01:15:00.000Z",
+      "recovery_after_14d": null,
+      "recovery_lag_h": null,
+      "decline_after_14d": "2020-05-13T14:20:00.000Z",
+      "integrity_before": 0,
+      "integrity_after": 0
+    },
+    {
+      "maintenance": {
+        "id": "M2",
+        "at": "2020-06-08T16:00:00",
+        "related_failure_hint": "after F3"
+      },
+      "decline_before_14d": "2020-06-08T11:50:00.000Z",
+      "recovery_after_14d": null,
+      "recovery_lag_h": null,
+      "decline_after_14d": null,
+      "integrity_before": 0,
+      "integrity_after": 0
+    },
+    {
+      "maintenance": {
+        "id": "M3",
+        "at": "2020-07-16T00:00:00",
+        "related_failure_hint": "after F4"
+      },
+      "decline_before_14d": "2020-07-15T15:10:00.000Z",
+      "recovery_after_14d": null,
+      "recovery_lag_h": null,
+      "decline_after_14d": "2020-07-17T05:10:00.000Z",
+      "integrity_before": 0,
+      "integrity_after": 0
+    }
+  ],
+  "falsePositives": {
+    "declines_before_first_failure": 8,
+    "early_decline_times": [
+      "2020-03-06T22:55:00.000Z",
+      "2020-03-11T05:45:00.000Z",
+      "2020-03-11T19:00:00.000Z",
+      "2020-03-12T00:50:00.000Z",
+      "2020-03-12T11:20:00.000Z",
+      "2020-03-27T09:45:00.000Z",
+      "2020-03-28T23:10:00.000Z",
+      "2020-04-06T11:55:00.000Z"
+    ],
+    "same_bucket_decline_and_recovery_count": 0,
+    "same_bucket_times": [],
+    "declines_after_last_maintenance": [
+      "2020-07-17T05:10:00.000Z",
+      "2020-07-31T01:45:00.000Z",
+      "2020-07-31T06:00:00.000Z",
+      "2020-08-03T10:20:00.000Z"
+    ]
+  },
+  "familyFrequencyInDeclines": {
+    "F4": 7,
+    "F5": 8,
+    "F3": 26,
+    "F1": 20,
+    "F2": 20
+  },
+  "antiCheat": {
+    "age_only_spearman_time_vs_integrity": -0.8519691528707353,
+    "age_only_spearman_v1_for_comparison": -0.7766117711415997,
+    "age_note": "Strong negative rho means integrity falls with calendar time (age-like). Same rank-correlation methodology as v1 eval for a like-for-like comparison.",
+    "temperature_family_share_of_declines": 0.25,
+    "temperature_family_share_v1_for_comparison": 0.9024390243902439,
+    "regime_note": "Declines use load-class residuals; promotions require multi-family independent votes, not COMP bit flips alone (structural tests cover this, unchanged from v1).",
+    "single_family_note": "Promotion requires yMinFamilies=2 independent votes (F1+F5 clustered); unchanged from v1."
+  },
+  "preregCriteriaCheck": {
+    "outcome_leakage": false,
+    "post_reveal_tuning": false,
+    "direction_dominated_by_age": true,
+    "false_recovery_offload_pattern_suspected": false,
+    "evidence_stacking_partial": true,
+    "temperature_heavy": false
+  },
+  "v2PredictionScoring": {
+    "prediction_1_baseline_mechanism_\u00a73.1": {
+      "age_spearman": {
+        "v1": -0.7766117711415997,
+        "v2": -0.8519691528707353,
+        "moved_toward_prediction": false
+      },
+      "f4_decline_share": {
+        "v1": 0.9024390243902439,
+        "v2": 0.25,
+        "moved_toward_prediction": true
+      },
+      "early_declines_first_30d": {
+        "v1_before_first_failure_18d_window": 18,
+        "v2_before_first_failure_18d_window": 8,
+        "note": "preregistration also asked for \"first 30 calendar days\"; reporting both the prereg's own before-first-failure count (comparable to v1's frozen 18) and a literal first-30-day count below"
+      },
+      "early_declines_first_30_calendar_days": {
+        "v1": 0,
+        "v2": 0,
+        "moved_toward_prediction": false
+      }
+    },
+    "prediction_2_promotion_ordering_\u00a73.2": {
+      "same_bucket_co_occurrence_v2": 0,
+      "equals_zero": true
+    },
+    "prediction_3_envelope_symmetry_\u00a73.3": {
+      "floor_or_ceiling_fraction_v1": 0.7293233082706767,
+      "floor_or_ceiling_fraction_v2": 0.6382113821138211,
+      "moved_materially_lower": false,
+      "integrity_still_reaches_floor_zero": true,
+      "integrity_floor_from": "2020-04-18T01:10:00.000Z",
+      "integrity_ever_hits_ceiling_100": false
+    }
+  },
+  "layerCDetectionComparison": {
+    "v1": {
+      "failures_with_prior_adverse_within_14d": 4,
+      "failures_with_decline_during_interval": 4,
+      "total_failures": 4,
+      "declines_before_first_failure_(false_positive_proxy)": 18,
+      "declines_total": 41
+    },
+    "v2": {
+      "failures_with_prior_adverse_within_14d": 4,
+      "failures_with_decline_during_interval": 4,
+      "total_failures": 4,
+      "declines_before_first_failure_(false_positive_proxy)": 8,
+      "declines_total": 28
+    },
+    "detection_recall_proxy_unchanged": true,
+    "note": "Mechanism-level improvements (lower age-correlation magnitude, fewer/more early declines, zero same-bucket chatter, lower floor/ceiling occupancy) are evaluated separately from whether MORE or FEWER of the 4 known failures actually have adverse evidence coinciding with them. A prediction moving in its predicted direction is NOT interpreted here as improved failure detection unless failures_with_decline_during_interval or failures_with_prior_adverse_within_14d itself moved. See notchangedDetectionExplicit below.",
+    "maintenance_recovery_coincidence": {
+      "v1_maintenances_with_recovery_within_14d": 1,
+      "v2_maintenances_with_recovery_within_14d": 0,
+      "total_maintenances": 3,
+      "note": "v1 cited its single M3-adjacent recovery (2020-07-21) as its strongest-success evidence; v2 has only 3 total recoveries in the whole run and none fall within 14 days of any of the 3 known maintenance events."
+    }
+  },
+  "autoLabel": "INCONCLUSIVE",
+  "finalOutcome": "INCONCLUSIVE",
+  "finalRationale": "Same decision procedure v1 used, applied to v2: integrity still collapses monotonically with calendar time (age-only Spearman rho=-0.852, MORE negative than v1's -0.777, i.e. worse, not better, despite the rolling per-family baseline); 8 declines still occur before the first documented failure. Two of the three named mechanism fixes worked as predicted (F4 share of declines fell from 90.2% to 25%; same-bucket decline+recovery chatter fell from 7 to 0, a structural guarantee); the third (envelope symmetry) did not: floor/ceiling occupancy only fell from 72.9% to 63.8% and integrity still floors to 0, so the underlying decline:recovery event-count imbalance (now 28:3, more lopsided than v1's 41:17) remains the dominant driver, exactly matching \u00a73.3's own pre-declared falsification condition. Coincidence with the 4 known failures is unchanged from v1 (4/4 both runs had prior adverse evidence and a decline during the failure interval); maintenance-recovery coincidence is worse than v1 (0/3 vs v1's 1/3). Mechanism-level improvements do not translate into improved Layer-C detection.",
+  "coreModificationJustified": "NO",
+  "limitationAttribution": {
+    "order_per_protocol_3_18": [
+      "dataset",
+      "executable_adapter",
+      "domain_configuration",
+      "generic_core"
+    ],
+    "dataset": "No ambient/environmental channel exists (v2 preregistration \u00a77 risk #1, carried unresolved from v1). Layer C remains thin and homogeneous: 4 same-type Air-Leak events, 3 maintenance timestamps, N=1 APU (\u00a77 risks #3, #5). This bounds how informative ANY adapter/domain fix can make the detection-coincidence question, independent of adapter quality.",
+    "executable_adapter": "Confirmed responsible for two clean, structurally-verified improvements: F4-dominance mechanism (fixed baseline drift, \u00a73.1) and same-bucket chatter mechanism (promotion/recovery ordering, \u00a73.2) \u2014 both moved exactly as predicted, the second to a proven structural zero. Also plausibly responsible for the WORSENED age-correlation and the sharp recovery-event collapse (17->3): the rolling baseline and recovery-persistence logic interact in a way not isolated by this evaluation \u2014 recoveries fell far more (82%) than declines (32%), which is an adapter-level event-count effect, not a domain-configuration one. This interaction is flagged as an open question, not diagnosed further here (out of scope: no v3 design in this task).",
+    "domain_configuration": "The \u00a73.3 fix (symmetric magnitude, centered baseline) was implemented correctly and removed the pure ARITHMETIC bias it targeted, but its own pre-declared falsification condition triggered: floor/ceiling occupancy is still a majority of the trajectory and integrity still fully floors, showing the remaining floor-ward drift is now dominated by the decline:recovery EVENT-COUNT imbalance (an adapter-level output, not a domain-configuration one) rather than by delta magnitude or baseline position.",
+    "generic_core": "No evidence implicates src/penoch/** in any observed v2 symptom. The bounded-metric clamp is shared, domain-agnostic, and behaves identically to v1 and to every other PENOCH domain; the floor-heavy result is fully explained by the event counts and ledger fed into it, not by the clamp mechanism itself. Core hash baseline unchanged and unverified-here only because no source touched it in this evaluate-only task (last confirmed 38/38 during the RUN task immediately prior)."
+  },
+  "strongestSuccess": "Two of three frozen mechanism predictions confirmed cleanly: F4 share of declines fell from 90.2% to 25% (\u00a73.1 mechanism target hit); same-bucket decline+recovery co-occurrence fell from 7 to a proven structural 0 (\u00a73.2, verified both by direct scan and by metadata cross-check). Declines before the first documented failure roughly halved (18->8). Frozen contract executed end-to-end without Layer C; v1 artifacts and PENOCH core byte-identical/untouched; runHash cryptographically verified before this reveal.",
+  "strongestFailure": "Age-only Spearman correlation got WORSE, not better (v1 rho=-0.777 -> v2 rho=-0.852) \u2014 the opposite of the \u00a73.1 prediction. Floor/ceiling occupancy only fell modestly (72.9% -> 63.8%); integrity still floors to 0 for the majority of the run, triggering \u00a73.3's own falsification condition. Recoveries collapsed from 17 to 3 (an 82% drop, far larger than the 32% decline drop), leaving a more lopsided decline:recovery ratio than v1 and zero maintenance-adjacent recoveries (v1 had one, its own cited strongest-success evidence). Coincidence with the 4 known failures is exactly unchanged from v1 (4/4 both runs) \u2014 the mechanism-level fixes did not improve, and on two dimensions (age-correlation, maintenance-recovery) made materially worse, the underlying detection picture."
+}

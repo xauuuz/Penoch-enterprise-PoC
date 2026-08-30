@@ -1,0 +1,86 @@
+{
+  "datasetId": "azure-pdm",
+  "stage": "MAP",
+  "lifecycle_before": "PROFILED",
+  "lifecycle_after": "MAPPED",
+  "mappingComplete": true,
+  "readyToCharacterize": true,
+  "canRunPENOCH": false,
+  "canonicalIdentity": {
+    "form": "multi-table fleet dataset",
+    "tables": 5,
+    "comparablePriorPattern": "fleet-of-systems (cf. C-MAPSS FD00x), not single N=1 stream, not shared-environment multi-unit",
+    "basis": "INGEST structural profile (artifacts/azure-pdm-ingest.json), zero layout deviation found"
+  },
+  "unitIdentity": {
+    "mode": "per-entity-fleet",
+    "systemIdField": "machineID",
+    "systemCount": 100,
+    "systemCountWithAnyRecordedFailure": 98,
+    "validIndependentSystemBoundary": true,
+    "sharedJointMeasurementChannelsAcrossMachines": "none observed",
+    "basis": "PdM_machines.csv is 1-row-per-machine dimension table; every other table's machineID set is a subset; telemetry gives each machine an independent gapless 8761-row hourly stream with zero cross-machine row sharing"
+  },
+  "chronology": {
+    "field": "datetime",
+    "type": "absolute-datetime",
+    "nativeGrainSeconds": 3600,
+    "checkpointPolicy": "NOT_YET_CHOSEN",
+    "gapsInTelemetry": 0,
+    "sparseEventTables": ["PdM_errors.csv", "PdM_maint.csv", "PdM_failures.csv"],
+    "sparseEventGridAlignmentHandling": "NOT_YET_DECIDED",
+    "causalityRule": "state at checkpoint t uses only rows with datetime <= t"
+  },
+  "tableRelationships": [
+    {"from": "PdM_machines.csv", "to": "all other tables", "key": ["machineID"]},
+    {"from": "PdM_telemetry.csv", "to": ["PdM_errors.csv", "PdM_maint.csv", "PdM_failures.csv"], "key": ["machineID", "datetime"], "basis": "shared hourly grid"},
+    {"from": "PdM_maint.csv", "to": "PdM_failures.csv", "key": ["machineID", "datetime"], "overlapFraction": 0.976, "overlapCount": 702, "totalDistinctFailureKeys": 719, "note": "structural fact only, carried from INGEST, not re-analyzed"}
+  ],
+  "roles": {
+    "machineID": "IDENTITY",
+    "model": "CONTEXT",
+    "age": "CONTEXT",
+    "datetime": "CHRONOLOGY",
+    "volt": "MEASUREMENT",
+    "rotate": "MEASUREMENT",
+    "pressure": "MEASUREMENT",
+    "vibration": "MEASUREMENT",
+    "errorID": "UNRESOLVED",
+    "PdM_maint.comp": "EVALUATION_ONLY",
+    "PdM_maint.datetime": "EVALUATION_ONLY",
+    "PdM_maint.machineID": "EVALUATION_ONLY",
+    "PdM_failures.failure": "EVALUATION_ONLY",
+    "PdM_failures.datetime": "EVALUATION_ONLY",
+    "PdM_failures.machineID": "EVALUATION_ONLY"
+  },
+  "unresolved": [
+    "errorID evidence-family role (non-outcome by INGEST observation, but MEASUREMENT vs REGIME vs undefined event-type not decided)",
+    "checkpoint policy / grain",
+    "sparse-event-to-grid alignment handling",
+    "whether comp1..comp4 in Layer-C tables implies a decomposable per-machine sub-system structure relevant to future evidence-family granularity (question shape only, not answered -- would require Layer-C content inspection)"
+  ],
+  "forbidden": [],
+  "evaluationOnly": [
+    "PdM_maint.csv (all fields)",
+    "PdM_failures.csv (all fields)"
+  ],
+  "leakageRisks": [
+    {"risk": "age-only trivial explanation", "protocolRef": "3.16 Age-only baseline", "status": "flagged, not resolved" },
+    {"risk": "PdM_maint/PdM_failures timestamp-key double-counting", "overlapFraction": 0.976, "status": "flagged, deferred to CHARACTERIZE/PREREGISTER" },
+    {"risk": "premature cross-table join for evidence design while firewalled", "protocolRef": "5.4 no failure-window slicing when firewalled", "status": "not performed" },
+    {"risk": "static machine metadata silently entering evidence as MEASUREMENT", "status": "guarded -- model/age fixed as CONTEXT" },
+    {"risk": "PdM_maint.csv rows pre-dating telemetry window by ~7 months", "status": "flagged structural fact only" },
+    {"risk": "duplicate (machineID,datetime) keys in PdM_maint.csv (758/3286) and PdM_failures.csv (42/761)", "status": "flagged, GT-event counting method deferred to EVALUATE" },
+    {"risk": "shared-environment leakage across machines", "status": "no evidence found" }
+  ],
+  "notDone": [
+    "characterization",
+    "evidence family design",
+    "thresholds/deltas/numeric envelopes",
+    "adapter or domain file",
+    "preregistration",
+    "PENOCH run",
+    "any further Layer-C content inspection beyond already-known INGEST structural facts"
+  ],
+  "stopBoundary": "MAP complete. Does not continue automatically into CHARACTERIZE."
+}

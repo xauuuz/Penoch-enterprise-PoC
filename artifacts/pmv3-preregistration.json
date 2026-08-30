@@ -1,0 +1,95 @@
+{
+  "datasetId": "pmv3",
+  "stage": "PREREGISTER",
+  "status": "PREREGISTRATION_FROZEN",
+  "builtFrom": ["artifacts/pmv3-ingest.md", "artifacts/pmv3-mapping.md", "artifacts/pmv3-characterization.md"],
+  "layerCTouched": false,
+  "n": 20,
+  "provenanceNote": "Verified via full-repository search immediately before this document was written (2026-08-30T16:32:26.754Z): no src/adapters/pmv3/**, domains/pmv3/**, tests/pmv3/**, or tools/*pmv3* file existed anywhere in the repository at that time. Re-verified again immediately before the first implementation file was created (see pmv3-v1-run.json.preRegistrationOrderingCheck).",
+  "architectureApplicabilityFinding": {
+    "chronologyExists": true,
+    "everySystemObservedMultipleTimes": true,
+    "checkpointsPerSystemRange": [1141, 1298],
+    "exercisableCapabilities": ["direction/tendency", "material-change-over-time", "phase-transition history", "structural recovery", "multi-checkpoint persistence", "cooldown"],
+    "contrastWithPriorDatasets": "Unlike DATA_TEST7 (no chronology) and DATA_TEST8 (no chronology and no non-circular evidence-to-outcome relationship), DATA_TEST9 has both a real per-machine chronology and a clean separation between ordinary telemetry (5 sensor channels) and outcome columns."
+  },
+  "firewall": {
+    "adapterAllowed": ["timestamp", "machine_id", "machine_type", "vibration_rms", "temperature_motor", "current_phase_avg", "pressure_level", "rpm", "operating_mode"],
+    "forbiddenNotSecret": ["hours_since_maintenance"],
+    "evaluationOnly": ["rul_hours", "failure_within_24h", "failure_type", "estimated_repair_cost"],
+    "dataFlowObligation": "static grep + runtime assertion that no adapter/domain/pipeline source file or frozen run artifact contains any of the 5 forbidden/evaluation-only column names; loader selects columns by an explicit named allowlist, never by reading the 5 forbidden column indices"
+  },
+  "identity": {
+    "unit": "one machine_id = one system, systemId = pmv3-m{01..20}",
+    "chronologyField": "timestamp, verified strictly ascending per machine",
+    "checkpointPolicy": "native per-row granularity, no invented aggregation grid"
+  },
+  "regimeConditioning": {
+    "regimeField": "operating_mode (idle/normal/peak)",
+    "baselineGrouping": "(machine_id, operating_mode, channel) -- never pooled across machines, never across operating_mode",
+    "poolingAcrossSameTypeMachinesRejected": "would constitute cross-system corroboration/leakage forbidden by protocol Sec 3.2"
+  },
+  "evidenceDesign": {
+    "channels": ["vibration_rms", "temperature_motor", "current_phase_avg", "pressure_level", "rpm"],
+    "bidirectional": true,
+    "baselineConstruction": "FIXED (not expanding): first baselineTicksPerMode=15 valid readings per (machine,mode,channel), frozen thereafter",
+    "baselineRationale": "expanding baseline rejected because 2-3 failure/repair episodes occur per machine within just a 2-week window; an expanding window risks contamination by an ongoing fault, drifting the running mean toward the fault state and suppressing future detection",
+    "insufficientBaselineBehavior": "no evidence emitted for that channel/tick before warm-up completes; not imputed, not treated as healthy",
+    "adverseThreshold": "|z| >= zDeviation(=2.0)",
+    "sustainedGate": "channel counts as contributor only after persistTicks(=2) consecutive adverse ticks",
+    "crossFamilyPromotion": "yMinFamilies(=2) of 5 channels simultaneously sustained-adverse, and no episode currently open for that machine",
+    "openEpisodeDiscipline": "while open, only recovery is evaluated for that machine -- structurally prevents same-tick decline+recovery co-occurrence and unbounded re-promotion",
+    "recovery": "all open contributing channels return to |z|<2.0 for >=persistTicks(=2) consecutive valid ticks in the same operating_mode",
+    "missingValueHandling": "missing reading at a tick: no info, consecutive counters carried unchanged, does not confirm or break persistence",
+    "confidenceTiers": "HIGH if >=3 contributors else MEDIUM (always >=2 by construction); core's existing CONFIDENCE_MULTIPLIERS (HIGH:1.0, MEDIUM:0.6) applied to a single configured +/-15 step -- no domain-side hand-tiering introduced"
+  },
+  "forbiddenAndContext": {
+    "hours_since_maintenance": "FORBIDDEN, not secret -- never read by adapter/domain code; reserved for Age-only anti-cheat baseline only, read directly from raw CSV by the separate eval script",
+    "ambient_temp": "CONTEXT, documented confounder, not used algorithmically",
+    "machine_type": "CONTEXT, descriptive/reporting only, not used for normalization or pooling"
+  },
+  "frozenParams": {
+    "signalBaseline": 50,
+    "declineDeltaConfigured": -15,
+    "recoveryDeltaConfigured": 15,
+    "phaseCutCritical": 25,
+    "phaseCutHealthy": 75,
+    "directionSlight": 6,
+    "directionSignificant": 18,
+    "baselineTicksPerMode": 15,
+    "zDeviation": 2.0,
+    "persistTicks": 2,
+    "yMinFamilies": 2
+  },
+  "parameterBases": {
+    "zDeviation": "conventional two-sigma statistical-outlier convention; a generic statistical constant, not a dataset-specific numeric envelope reused from a prior domain",
+    "yMinFamilies": "smallest cross-family agreement value consistent with the standing anti-single-sensor-spike principle (Sec 3.9) for a fresh 5-channel evidence space",
+    "persistTicks": "minimal step above one tick guarding against a single noisy reading; symmetric for recovery",
+    "phaseCutCritical_phaseCutHealthy": "symmetric quartile band around baseline 50, independently derived for this domain (not copied from Azure PdM's 20/80 split)",
+    "directionSlight_directionSignificant": "derived from THIS domain's own effective HIGH-confidence step (15): slight = 0.4x, significant = 1.2x -- fresh arithmetic, not copied from any prior domain's numbers",
+    "baselineTicksPerMode": "small enough to be reachable even for the rarer 'peak' operating_mode (~77 ticks/machine on average) within the 2-week window, large enough for a non-degenerate mean/std estimate"
+  },
+  "antiCheatBaselines": {
+    "ageOnly": "hours_since_maintenance threshold, flag-count-matched to PENOCH's promoted set",
+    "regimeOnly": "operating_mode=='peak' alone, or peak-time density",
+    "singleFamilyOnly": "yMinFamilies relaxed to 1 (still requiring the persistTicks sustained gate) -- does cross-family agreement add anything over the best single channel?",
+    "densityOnlyChanceFloor": "fraction of ticks already inside a trailing detection window from event density alone, independent of failure timing (Azure PdM precedent)"
+  },
+  "evaluationProtocol": {
+    "q1_eventAlignment": "does a decline promotion occur within a preregistered lookback window before an actual failure_within_24h 0->1 transition, above the density-only chance floor?",
+    "q2_recoveryCorrelate": "does a declared recovery align with a rul_hours upward reset (real repair) rather than ordinary regime normalization?",
+    "q3_falsePositives": "fraction of promoted episodes with no actual failure onset within the lookback window, fleet-wide and by machine",
+    "q4_antiCheatComparison": "report antiCheatBaselines against q1/q3",
+    "q5_preCommittedCoherence": "vibration_rms/rpm-dominant -> bearing; temperature_motor/current_phase_avg-dominant -> motor_overheat or electrical; pressure_level-dominant -> hydraulic. Frozen now, scored blind after reveal, not adjusted after the fact.",
+    "q6_firewall": "static grep + runtime assertion; re-verified against the sealed run artifact immediately before q1-q5 are computed"
+  },
+  "outcomes": {
+    "SUCCESS": "q1 clearly beats the density-only floor and all anti-cheat baselines; q5 hypothesis substantially confirmed; firewall clean",
+    "PARTIALLY_INFORMATIVE": "some real signal beyond anti-cheat baselines, but q1/q3/q5 mixed or weak",
+    "INCONCLUSIVE": "cannot be separated from age-only/regime-only/single-family baselines, or N=20 gives insufficient power",
+    "FAILED_mandatory_triggers_only": ["Layer-C leakage", "post-reveal tuning", "core modification made specifically to pass this domain"]
+  },
+  "coreChangeRule": "protocol Sec 3.18 triage order; a poor result does not by itself justify a core change; not decided here",
+  "preregistrationFrozen": true,
+  "readyForImplementOnce": true
+}

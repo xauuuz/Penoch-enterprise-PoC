@@ -1,0 +1,113 @@
+{
+  "datasetId": "azure-pdm",
+  "auditType": "read-only forensic provenance audit",
+  "trigger": "external claim of MetroPT3/Azure content contamination in the DATA_TEST6 preregistration artifact",
+  "actionsForbidden": ["repair", "rerun", "retroactive parameter assignment", "history rewrite", "new preregistration"],
+  "actionsTaken": ["evidence capture", "file inventory", "timestamp forensics", "content diff", "firewall re-check", "verdict"],
+  "gitState": {
+    "trackedForAzurePdm": false,
+    "gitHistoryAvailable": false,
+    "reason": "all azure-pdm artifacts are untracked (git status shows them as Untracked files); git log --all --follow returns empty for both preregistration files",
+    "srcPenochDiff": "empty (confirmed via git status --short -- src/penoch)"
+  },
+  "authoritativePreregistration": {
+    "path": "artifacts/azure-pdm-preregistration.md",
+    "jsonMirror": "artifacts/azure-pdm-preregistration.json",
+    "titleVerifiedByDirectRead": "Azure Predictive Maintenance (DATA_TEST6) — PREREGISTRATION (frozen before implementation)",
+    "sha256": {
+      "md": "455B99776AB83FA4F4E26DFC3497D1C32E92AF32ECDAFB116E8789796A1E220C",
+      "json": "1BF6C939A6B2EFCCA6A14D8E3297FAFE7BEAFCF18166D9FAC5A19291193394EA"
+    },
+    "explicitlyReferencedByImplementation": true,
+    "referencingFiles": ["src/adapters/azure-pdm/features.ts", "domains/azure-pdm/azure-pdm-domain.ts"]
+  },
+  "externalClaimAssessment": {
+    "describedDocument": "title 'MetroPT3 — Evidence Preregistration' mixing Azure fields (volt/rotate/pressure/vibration/errorPresent/model/age/PdM_failures.csv/PdM_maint.csv) with MetroPT3 fields (under_load/DV_eletric/reservoirs_pressure/motor_current/oil_temperature/TS_probe/Towers/compressor), lifecycle 'READY FOR ONE IMPLEMENTATION + FROZEN RUN: NO'",
+    "matchFoundInRepository": false,
+    "totalPreregistrationFilesInRepo": 7,
+    "closestMatches": [
+      {
+        "path": "artifacts/azure-pdm-preregistration.md",
+        "titleMatches": false,
+        "fieldContentMatches": "Azure fields only, zero MetroPT3 field-level content",
+        "lifecycleLineActual": "PREREGISTRATION ONLY (not the alleged 'FROZEN RUN: NO')"
+      },
+      {
+        "path": "artifacts/metropt3-preregistration.md",
+        "titleMatches": true,
+        "fieldContentMatches": "MetroPT3 fields only, zero Azure fields",
+        "lifecycleLineActual": "READY FOR ONE IMPLEMENTATION + FROZEN RUN: YES (opposite of alleged NO)"
+      },
+      {
+        "path": "artifacts/metropt3-v2-preregistration.md",
+        "titleMatches": "similar",
+        "fieldContentMatches": "MetroPT3 fields only, zero Azure fields",
+        "note": "did undergo a real, separate, properly-disclosed internal self-contradiction (BLOCKED then amended, see PASSDOWN) about its own quiet-bucket gating rule -- unrelated to Azure, no Azure fields ever present"
+      }
+    ],
+    "exactQuotedFieldNamesFoundInRepo": {
+      "TS_probe": false,
+      "reservoirs_pressure": false
+    },
+    "likelyReconciliation": "azure-pdm-preregistration.md names 'MetroPT3' 5 times in comparative design-rationale prose (contrasting its own choices against MetroPT3 v2's); a keyword-only scan for the string 'MetroPT3' inside the Azure document could be misreported as field-level contamination without checking whether the surrounding text is a comparison or an import. Offered as inference, not proven fact.",
+    "verdict": "A_no_matching_document_exists; the actual governing preregistration is topically uncontaminated"
+  },
+  "timestampForensics": {
+    "method": "NTFS Created + LastWriteTime via PowerShell Get-Item; all files below show Created == LastWrite to the millisecond, meaning none were edited after their initial write",
+    "findings": [
+      {"file": "src/adapters/azure-pdm/features.ts", "created": "2026-08-30T14:24:45.517", "precedesPreregistration": true},
+      {"file": "src/adapters/azure-pdm/candidates.ts", "created": "2026-08-30T14:24:54.241", "precedesPreregistration": true},
+      {"file": "domains/azure-pdm/azure-pdm-domain.ts", "created": "2026-08-30T14:25:15.270", "precedesPreregistration": true},
+      {"file": "src/adapters/azure-pdm/pipeline.ts", "created": "2026-08-30T14:25:30.845", "precedesPreregistration": true},
+      {"file": "artifacts/azure-pdm-preregistration.md", "created": "2026-08-30T14:27:39.142", "isPreregistration": true},
+      {"file": "artifacts/azure-pdm-preregistration.json", "created": "2026-08-30T14:27:49.995", "isPreregistration": true},
+      {"file": "src/adapters/azure-pdm/load.ts", "created": "2026-08-30T14:29:21.768", "precedesPreregistration": false, "note": "contains the six frozen numeric parameters; correctly created AFTER the preregistration"}
+    ],
+    "internalTextualSelfContradiction": {
+      "location": "artifacts/azure-pdm-preregistration.md header vs section 3 (F5)",
+      "headerClaim": "No adapter/domain code exists yet",
+      "section3Text": "implementation review before any test/run showed that a single all-codes boolean achieves the same anti-stacking goal",
+      "contradiction": "'implementation review' presupposes implementation already existed to review, contradicting the header's claim in the same document"
+    },
+    "allNumericParamsAssignedBeforeLayerCAccess": true
+  },
+  "preregVsImplementationDiff": {
+    "contentLevelMismatchesFound": 0,
+    "chronologyLevelIssue": "qualitative evidence-family design, promotion/recovery logic, F5 anti-stacking mechanism, and signal/metric deltas were coded before the preregistration document existed; only the six numeric parameter VALUES were correctly sequenced (document before code)",
+    "rowsChecked": ["checkpoint grain","baseline strategy","normalization","z/deviation threshold","evidence families","persistence","promotion span","minimum independent families","telemetry/error corroboration","error2/error3 deduplication","cooldown","recovery persistence","recovery requirements","signal baseline","decline/recovery deltas","model handling","age handling","evaluation windows","outcome definitions","anti-cheat baselines"],
+    "allRowsMatchFinalDocumentText": true,
+    "anyImplementedValueAbsentFromFrozenDoc": false
+  },
+  "metropt3ContaminationAudit": {
+    "documentationOnly": {"present": true, "nature": "comparative prose references to MetroPT3 v2 by name, 5 occurrences, no field-level import"},
+    "executableAdapter": {"present": false},
+    "domainConfiguration": {"present": false},
+    "tests": {"present": false},
+    "frozenRun": {"present": false},
+    "evaluation": {"present": false}
+  },
+  "firewallIntegrity": {
+    "staticGrepCurrentState": "clean (0 occurrences of PdM_maint/PdM_failures in all azure-pdm adapter/domain/test/freeze-tool files and in the sealed run artifact)",
+    "runtimeAssertionsPassing": true,
+    "hashReverification": "MATCH (tools/_verify_azure_pdm_runhash.ts, independent recomputation)",
+    "evalScriptOrdering": "firewall+hash check runs before first Layer-C file open, confirmed by direct re-read of tools/_azure_pdm_eval_post.py",
+    "gitHistoryAvailable": false,
+    "gap": "tools/_azure_pdm_smoke.ts (temporary pipeline smoke-test script) was deleted after use; its content cannot be independently re-verified; session record and its necessary reliance on the already-proven-clean load.ts/pipeline.ts modules make a violation there unlikely but not provable",
+    "verdict": "NOT_PROVABLE_STRICT_BUT_NO_VIOLATION_EVIDENCE_FOUND"
+  },
+  "resultEpistemicStatus": {
+    "isDeterministicObservationOfFrozenOutput": true,
+    "wasModelGenuinelyFrozenBeforeLayerCReveal": true,
+    "wereGoverningParametersGenuinelyPreregistered": "split: numeric envelope yes, qualitative model structure no",
+    "canBeCalledPreregisteredEvidence": false,
+    "canBeCalledPostHocFrozenExploratoryEvidence": true,
+    "isExperimentInvalid": false
+  },
+  "finalVerdict": "PREREGISTRATION_INVALID_FROZEN_EXPLORATORY_RESULT_ONLY",
+  "resultStatus84_2pct": "FROZEN-EXPLORATORY",
+  "layerCFirewall": "NOT_PROVABLE",
+  "metropt3ExecutableContamination": "NO",
+  "coreModification": "NO",
+  "actionsNotTaken": ["no repair", "no rerun", "no new preregistration", "no retroactive parameter assignment", "no history rewrite"],
+  "stop": true
+}

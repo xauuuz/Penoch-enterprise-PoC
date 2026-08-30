@@ -1,0 +1,21 @@
+{
+  "q1_event_rate": 0.8423127463863338,
+  "q1_machine_rate": 1.0,
+  "q1_failure_machines": 98,
+  "q2_rate": 0.3295800365185636,
+  "q3_fp_rate": 0.16584766584766586,
+  "q3_top5_fp_share": 0.2,
+  "penoch_precision": 0.98989898989899,
+  "penoch_recall": 1.0,
+  "age_only_precision": 0.9797979797979798,
+  "age_only_recall": 0.9897959183673469,
+  "mean_age_promoted": 11.323232323232324,
+  "mean_age_not_promoted": 12.0,
+  "mean_age_failed": 11.36734693877551,
+  "mean_age_not_failed": 9.5,
+  "pair_dominance_rate": 0.9975429975429976,
+  "n_failure_machines": 98,
+  "n_maint_events": 3286,
+  "n_failure_events": 761,
+  "chance_alignment_rate": 0.3445671641791045
+}

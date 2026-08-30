@@ -1,0 +1,172 @@
+{
+  "datasetId": "azure-pdm",
+  "stage": "CHARACTERIZE",
+  "lifecycle_before": "MAPPED",
+  "lifecycle_after": "CHARACTERIZED",
+  "canRunPENOCH": false,
+  "layerCTouched": false,
+  "sourceFilesUsed": ["PdM_machines.csv", "PdM_telemetry.csv", "PdM_errors.csv"],
+  "sourceFilesExplicitlyNotOpened": ["PdM_maint.csv", "PdM_failures.csv"],
+  "analysisScript": "tools/_characterize_data_test6.py",
+  "rawOutput": "scratchpad data_test6_characterize.json / data_test6_characterize_per_machine_full.json",
+  "structuralVerification": {
+    "machineMajorBlocks8761Rows": true,
+    "spacing3600sWithinEveryMachine": true,
+    "identicalHourlyGridAcrossAllMachines": true,
+    "gridStart": "2015-01-01T06:00:00",
+    "gridEnd": "2016-01-01T06:00:00",
+    "modelCounts": {"model1": 16, "model2": 17, "model3": 35, "model4": 32}
+  },
+  "pooledDescriptiveStats": {
+    "volt": {"mean": 170.78, "std": 15.51, "p05": 145.61, "p50": 170.61, "p95": 196.55, "skew": 0.087, "kurtosis": 0.115},
+    "rotate": {"mean": 446.61, "std": 52.67, "p05": 358.60, "p50": 447.56, "p95": 531.33, "skew": -0.142, "kurtosis": 0.203},
+    "pressure": {"mean": 100.86, "std": 11.05, "p05": 83.70, "p50": 100.43, "p95": 119.45, "skew": 0.403, "kurtosis": 0.876},
+    "vibration": {"mean": 40.39, "std": 5.37, "p05": 31.86, "p50": 40.24, "p95": 49.38, "skew": 0.249, "kurtosis": 0.465}
+  },
+  "betweenMachineHeterogeneity": {
+    "volt": {"iccBetweenOverTotal": 0.00015, "machineMeanRange": [170.34, 171.27]},
+    "rotate": {"iccBetweenOverTotal": 0.00024, "machineMeanRange": [444.77, 448.56]},
+    "pressure": {"iccBetweenOverTotal": 0.00078, "machineMeanRange": [100.42, 101.71]},
+    "vibration": {"iccBetweenOverTotal": 0.00053, "machineMeanRange": [40.14, 40.69]},
+    "finding": "between-machine variance negligible for all four channels; machines close to statistically interchangeable in raw level"
+  },
+  "modelHeterogeneity": {
+    "volt": {"anovaF": 0.72, "anovaP": 0.542, "significant": false},
+    "rotate": {"anovaF": 1.13, "anovaP": 0.341, "significant": false},
+    "pressure": {"anovaF": 106.93, "anovaP": 1.71e-30, "significant": true, "note": "model1/model2 ~0.5-0.6 units higher than model3/model4, small effect vs pooled std 11.0 but highly significant"},
+    "vibration": {"anovaF": 2.31, "anovaP": 0.082, "significant": false, "note": "borderline, not significant at 0.05"}
+  },
+  "temporalStability": {
+    "volt": {"impliedYearChange": -0.13, "halfVsHalfP": 0.262, "significant": false},
+    "rotate": {"impliedYearChange": -0.24, "halfVsHalfP": 0.802, "significant": false},
+    "pressure": {"impliedYearChange": 0.16, "halfVsHalfP": 0.138, "significant": false},
+    "vibration": {"impliedYearChange": 0.0006, "halfVsHalfP": 0.931, "significant": false},
+    "finding": "no channel shows statistically detectable fleet-average drift over the one-year window"
+  },
+  "autocorrelation": {
+    "volt": {"lag1h": 0.063, "lag6h": 0.057, "lag24h": 0.031, "lag168h": 0.0002},
+    "rotate": {"lag1h": 0.093, "lag6h": 0.084, "lag24h": 0.047, "lag168h": -0.0007},
+    "pressure": {"lag1h": 0.174, "lag6h": 0.155, "lag24h": 0.089, "lag168h": -0.0028},
+    "vibration": {"lag1h": 0.127, "lag6h": 0.114, "lag24h": 0.065, "lag168h": -0.0013},
+    "finding": "weak autocorrelation even at 1h lag, indistinguishable from noise by 1 week; no evidence of multi-hour persistent regimes"
+  },
+  "crossChannelCorrelation": {
+    "matrix": {
+      "volt": {"volt": 1.0, "rotate": -0.0015, "pressure": 0.0017, "vibration": 0.0024},
+      "rotate": {"volt": -0.0015, "rotate": 1.0, "pressure": -0.0007, "vibration": -0.0031},
+      "pressure": {"volt": 0.0017, "rotate": -0.0007, "pressure": 1.0, "vibration": 0.0014},
+      "vibration": {"volt": 0.0024, "rotate": -0.0031, "pressure": 0.0014, "vibration": 1.0}
+    },
+    "finding": "four telemetry channels are statistically independent of one another; no redundancy"
+  },
+  "regimeStructure": {
+    "histogramPeaksPerChannel": {"volt": 1, "rotate": 1, "pressure": 1, "vibration": 1},
+    "finding": "no multimodality detected in any channel; combined with weak autocorrelation, no empirical evidence of discrete operating regimes in telemetry"
+  },
+  "ageCorrelation": {
+    "volt": {"pearsonR": -0.055, "p": 0.589, "significant": false},
+    "rotate": {"pearsonR": -0.063, "p": 0.531, "significant": false},
+    "pressure": {"pearsonR": 0.137, "p": 0.174, "significant": false},
+    "vibration": {"pearsonRMean": 0.754, "pMean": 1.28e-19, "pearsonRStd": 0.705, "pStd": 2.77e-16, "significant": true, "note": "statistically overwhelming but practically small effect relative to within-machine noise (ICC 0.00053)"}
+  },
+  "errorCharacterization": {
+    "vocabulary": {"error1": 1010, "error2": 988, "error3": 838, "error4": 727, "error5": 356},
+    "overallRatePerMachineHour": 0.00447,
+    "recurrence": {
+      "machinesWithZeroErrors": 0,
+      "perMachineCountMean": 39.19,
+      "perMachineCountRange": [22, 60],
+      "machinesReportingEachCode": {"error1": 100, "error2": 100, "error3": 100, "error4": 100, "error5": 93}
+    },
+    "burstPersistence": {
+      "gapHoursMedian": 150.0,
+      "fractionGapsLe1h": 0.083,
+      "fractionGapsLe24h": 0.172,
+      "finding": "errors mostly well-separated in time; true bursts are a minority pattern"
+    },
+    "coOccurrenceSameTimestamp": {
+      "dominantPair": ["error2", "error3"],
+      "dominantPairCount": 256,
+      "nextHighestAnyOtherPair": 14,
+      "finding": "error2/error3 strongly co-occur, far beyond any other pair - likely same underlying condition"
+    },
+    "telemetryMatch": {"matched": 3919, "unmatched": 0},
+    "errorTelemetryZSignificantChannels": {
+      "error1": {"channel": "volt", "meanZ": 0.249, "p": 1.41e-11, "direction": "elevated"},
+      "error2": {"channel": "rotate", "meanZ": -0.328, "p": 4.64e-17, "direction": "depressed"},
+      "error3": {"channel": "rotate", "meanZ": -0.470, "p": 1.29e-29, "direction": "depressed"},
+      "error4": {"channel": "pressure", "meanZ": 0.349, "p": 5.57e-13, "direction": "elevated"},
+      "error5": {"channels": ["rotate", "vibration"], "rotateMeanZ": -0.164, "rotateP": 0.0034, "vibrationMeanZ": 0.876, "vibrationP": 5.00e-30, "direction": "rotate depressed, vibration strongly elevated"}
+    },
+    "errorIdRoleResolution": "admissible_evidence",
+    "errorIdRoleCaveats": [
+      "error2 and error3 must not be treated as independent (256 co-occurrences, matching rotate-depression signature)",
+      "each error code's evidentiary content overlaps with its associated telemetry channel's own deviation (anti-stacking risk)"
+    ],
+    "explicitNonInference": "No inference was made that any error code predicts failure; Layer C was not consulted to reach any conclusion in this section"
+  },
+  "antiStackingRegister": [
+    {"pair": ["error2", "error3"], "risk": "double-counting one underlying condition as two independent promotion votes"},
+    {"pair": ["error2_error3", "rotate_deviation"], "risk": "substantial evidentiary overlap between error-based and telemetry-based families"},
+    {"pair": ["error1", "volt_deviation"], "risk": "evidentiary overlap"},
+    {"pair": ["error4", "pressure_deviation"], "risk": "evidentiary overlap"},
+    {"pair": ["error5", "rotate_and_vibration_deviation"], "risk": "single error5 occurrence could masquerade as independent two-family corroboration"},
+    {"pair": ["age", "vibration"], "risk": "confounder must not be silently encoded in a vibration baseline"},
+    {"pair": ["model", "pressure"], "risk": "confounder must not be silently encoded in a pressure baseline"}
+  ],
+  "confounders": [
+    {"id": "age-vibration-correlation", "kind": "confounder-anti-cheat-risk", "pearsonRMean": 0.754, "pearsonRStd": 0.705},
+    {"id": "model-pressure-stratification", "kind": "confounder", "anovaF": 106.93},
+    {"id": "error2-error3-collinearity", "kind": "correlated-evidence"},
+    {"id": "error-channel-overlap", "kind": "correlated-evidence"},
+    {"id": "telemetry-no-drift", "kind": "domain-limitation", "note": "no fleet-average slow drift found; a degradation design relying on raw telemetry level drift is not supported"},
+    {"id": "age-model-independence", "kind": "checked-not-found", "note": "age and model appear to drive largely disjoint channels, not confound each other"}
+  ],
+  "unresolvedSemantics": [
+    "whether comp1..comp4 (Layer-C vocabulary, known only structurally) maps onto any interpretable telemetry/error grouping - not explored, out of scope",
+    "physical meaning of volt/rotate/pressure/vibration beyond generic sensor-channel naming - domain-expertise assumption from public dataset convention, undocumented locally",
+    "whether errorID's five codes correspond to distinct physical subsystems - empirical pattern only, not confirmed mechanism",
+    "checkpoint grain and sparse-event alignment policy - informed but not decided, deferred to PREREGISTER"
+  ],
+  "evidenceCapabilityMatrix": {
+    "directlyMeasured": ["raw volt/rotate/pressure/vibration values"],
+    "deterministicallyDerivable": ["per-machine/global z-scores and deviations, given raw + a chosen baseline"],
+    "statisticalInference": [
+      "channels mutually independent",
+      "no fleet-average drift over the year",
+      "no multi-hour regime persistence",
+      "model stratifies pressure baseline",
+      "age stratifies vibration baseline",
+      "error2/error3 represent the same underlying condition",
+      "errorID channel-signatures"
+    ],
+    "domainExpertiseAssumption": ["physical/sensor identity of channel names (public dataset convention, undocumented locally)"],
+    "unsupported": [
+      "comp1..comp4 relevance to evidence design (would require Layer-C read)",
+      "any error code predicting failure (explicitly not assessed; Layer C sealed)",
+      "optimal checkpoint grain exact value (mechanism-level direction only)"
+    ]
+  },
+  "recommendationsForPreregister": [
+    "normalization: per-machine deviation-based tracking recommended as a conservative choice given identified age/model confounders, even though raw between-machine heterogeneity is negligible",
+    "checkpoint grain: weak fast-decaying autocorrelation suggests a coarser-than-hourly aggregation window may reduce noise while sacrificing little persistent signal; direction only, no value chosen",
+    "regime conditioning: no regime-conditioning variable supported by telemetry itself; do not invent one",
+    "channel independence: volt/rotate/pressure/vibration can be treated as four separate evidence sources, no de-duplication needed among them",
+    "errorID: admissible as evidence, but error2/error3 should be merged or de-duplicated, and each code's weight should account for overlap with its associated telemetry channel",
+    "anti-cheat baselines: Age-only (motivated by vibration-age correlation) and a model-stratification check for any pressure-based family, both now empirically motivated",
+    "domain-limitation flag: absence of fleet-average telemetry drift means a degradation-by-drift design is not supported by this dataset; a structural-decline mechanism would likely need to lean on the error stream"
+  ],
+  "forbidden_confirmed_not_done": [
+    "no Layer-C inspection of any kind",
+    "no failure/maintenance-outcome analysis",
+    "no evidence family finalization",
+    "no thresholds/z-cuts chosen",
+    "no weights/deltas chosen",
+    "no promotion/recovery numerics defined",
+    "no adapter/domain code written",
+    "no src/penoch/** changes",
+    "no preregistration",
+    "no PENOCH run"
+  ],
+  "stopBoundary": "CHARACTERIZE complete. Does not continue automatically into PREREGISTER."
+}

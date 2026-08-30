@@ -1,0 +1,75 @@
+{
+  "datasetId": "disease-symptom",
+  "stage": "PREREGISTER",
+  "status": "PREREGISTRATION_FROZEN",
+  "builtFrom": ["artifacts/disease-symptom-ingest.md", "artifacts/disease-symptom-mapping.md", "artifacts/disease-symptom-characterization.md"],
+  "layerCTouched": false,
+  "n": 42,
+  "provenanceNote": "Verified via directory search immediately before this document was written: no src/adapters/disease-symptom/**, domains/disease-symptom/**, or tests/disease-symptom/** file existed anywhere in the repository at that time.",
+  "architectureApplicabilityFinding": {
+    "everySystemObservedExactlyOnce": true,
+    "previousSnapshotAlwaysNull": true,
+    "structurallyInertCapabilities": ["direction/tendency", "material-change-over-time", "phase-transition history", "structural recovery", "multi-checkpoint persistence", "cooldown"],
+    "testableSurface": "single per-system evidence-confirmation step: does >=yMinFamilies of 12 families show >=1 present symptom, evaluated once per row"
+  },
+  "firewall": {
+    "adapterAllowed": ["132 binary symptom columns"],
+    "evaluationOnly": ["prognosis"],
+    "dataFlowObligation": "static grep + runtime assertion that no adapter/domain/pipeline source file or frozen run artifact contains the substring 'prognosis' in executable/data context, or any diagnosis string"
+  },
+  "identity": {
+    "unit": "one row = one independent system, systemId = disease-symptom-r{01..42} (row order used only as a stable label, not a chronology claim)",
+    "checkpointsPerSystem": 1,
+    "chronologyExists": false
+  },
+  "families": {
+    "F1_dermatological": 18, "F2_gastrointestinal": 19, "F3_respiratory": 12, "F4_musculoskeletal": 14,
+    "F5_neuro_sensory": 18, "F6_constitutional": 13, "F7_hepatic": 10, "F8_urinary": 6,
+    "F9_endocrine": 4, "F10_cardiovascular": 9, "F11_psychiatric": 6, "F12_reproductive_exposure": 3,
+    "basis": "domain-expertise-assumption grouping from symptom names only (CHARACTERIZE §5); statistical clustering explicitly rejected as unsupportable at n=42 (CHARACTERIZE §4: 89% of symptom pairs never co-occur)",
+    "totalColumnsCovered": 132,
+    "coverageVerified": true
+  },
+  "structuralSemantics": {
+    "familyActive": ">=1 member symptom present, no persistence gate (single instant)",
+    "promotionRule": ">=yMinFamilies(=2) of 12 families active at the system's single checkpoint",
+    "recovery": "defined for schema completeness, structurally guaranteed never to fire (no system has a second checkpoint)",
+    "direction": "defined for schema completeness, structurally guaranteed never to be evaluated (previousSnapshot always null)",
+    "cooldownOrPersistenceOverTime": "not applicable, omitted rather than placeholder-valued"
+  },
+  "frozenParams": {
+    "yMinFamilies": 2,
+    "signalBaseline": 50,
+    "promotionDelta": -15,
+    "recoveryDelta": 15,
+    "phaseCutFlagged": 40,
+    "directionSlight": 7,
+    "directionSignificant": 15
+  },
+  "parameterBases": {
+    "yMinFamilies": "generic minimal-cross-family-agreement convention re-derived fresh for this dataset, independently checked non-vacuous (86% of rows reach it) and non-trivial (14% cannot) via CHARACTERIZE §5",
+    "signalBaseline": "neutral midpoint, no basis found for asymmetry",
+    "promotionDelta": "one round symmetric step; freshly chosen for this experiment, not copied from a prior domain's tuned value",
+    "recoveryDelta": "mirrors promotion delta for schema symmetry; provably inert",
+    "phaseCutFlagged": "midpoint between the only two reachable metric values (50 untouched, 35 after one event)",
+    "directionSlight_directionSignificant": "half-of-step / full-step, freshly set (not copied from any prior domain), provably inert since previousSnapshot is always null"
+  },
+  "evaluationProtocol": {
+    "q1_symptomCountOnlyBaseline": "primary anti-cheat check: does a trivial symptom-count>=K rule (K matched to PENOCH's own promoted-row count) select the same rows as PENOCH's family-based promotion?",
+    "q2_withinClassRepeatability": "the only same-diagnosis replicate at n=42 is 'Fungal infection' (2 rows) -- do they promote the same contributor-family set? Reported as a single thin data point, not a general statistic.",
+    "q3_coherenceCheck": "qualitative only, given n=42/41 classes: is a promoted row's contributor-family set superficially consistent with its revealed diagnosis's known clinical system?",
+    "q4_unflaggedRowInspection": "descriptive: what do the 6 single-family rows have in common once prognosis is revealed?",
+    "q5_firewallCheck": "static grep + runtime assertion, no Layer-C string in the frozen run artifact",
+    "explicitlyOutOfScope": ["false-positive rate (no negative/healthy class exists in this dataset)", "any temporal-alignment statistic (no time axis)", "per-class precision/recall (41 near-unique classes, no power)"]
+  },
+  "outcomes": {
+    "SUCCESS": "promotions correlate with diagnosis-coherent family sets beyond the symptom-count-only baseline, and the one repeatability check is consistent",
+    "PARTIALLY_INFORMATIVE": "some coherence exists but not clearly separable from the symptom-count baseline, or the repeatability check is inconsistent",
+    "INCONCLUSIVE": "outputs cannot be separated from the symptom-count-only baseline, or n=42/41-classes gives insufficient power",
+    "FAILED_mandatory_triggers_only": ["Layer-C leakage", "post-reveal tuning", "core modification made specifically to pass this experiment"],
+    "ARCHITECTURE_NOT_APPLICABLE": "reserved for the finding that PENOCH's longitudinal-tendency/recovery machinery could not be exercised at all by this dataset's shape (see architectureApplicabilityFinding), independent of whatever the narrower static-classification sub-question shows; both may be reported together"
+  },
+  "coreChangeRule": "protocol §3.18 triage order; a poor result does not by itself justify a core change; not decided here",
+  "preregistrationFrozen": true,
+  "readyForImplementOnce": true
+}
