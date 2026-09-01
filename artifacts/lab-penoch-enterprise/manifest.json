@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-09-01T19:02:05.591Z",
+  "generator": "ORSYN_POC tools/export-lab-penoch-enterprise-fixture.ts",
+  "sourceRepo": "D:\\ORSYN_POC (PENOCH Enterprise PoC) -- ORSYN production PENOCH is separate and untouched",
+  "dataset": {
+    "id": "cmapss-fd001",
+    "name": "NASA C-MAPSS FD001 (train, run-to-failure)",
+    "sourceFile": "DATA_TEST/train_FD001.txt",
+    "totalRows": 20631,
+    "totalUnits": 100,
+    "selectedUnits": [
+      39,
+      63,
+      26,
+      75,
+      69,
+      24,
+      57,
+      70,
+      83,
+      92
+    ],
+    "selectionMethod": "Lifetime-quartile representatives (selectEngines()) plus 5 additional spot units, exactly the 10-engine set already evaluated and published in artifacts/multi-engine-results.md (Milestone 2). Not re-selected for this export.",
+    "chronologyUnit": "cycle",
+    "operatingConditions": 1,
+    "faultModes": 1
+  },
+  "domain": {
+    "id": "penoch-manufacturing-cmapss-fd001",
+    "version": "cmapss-fd001-mfg-v1",
+    "hash": "f726da754e501bf7"
+  },
+  "cohortConfig": {
+    "baseCycles": 20,
+    "window": 15,
+    "stride": 10,
+    "zThreshold": 0.75,
+    "minSensors": 7,
+    "accelerationZ": 2,
+    "cooldown": 15
+  },
+  "cohort": {
+    "rising": [
+      "s2",
+      "s3",
+      "s4",
+      "s8",
+      "s11",
+      "s13",
+      "s15",
+      "s17"
+    ],
+    "falling": [
+      "s7",
+      "s12",
+      "s20",
+      "s21"
+    ]
+  },
+  "signalId": "signal_degradation_index",
+  "metricId": "metric_structural_health",
+  "coreCombinedHash": "64a6a9e411230ffca68e61a698c935004cac0aae622bbc07dcdd5f6697c1b67c",
+  "engines": [
+    {
+      "unit": 39,
+      "systemId": "cmapss-fd001-u039",
+      "life": 128,
+      "arcLabel": "partial arc: candidate -> adverse direction (evidence gate exits before classification)",
+      "checkpointCount": 10,
+      "firstCycle": 35,
+      "lastCycle": 125
+    },
+    {
+      "unit": 63,
+      "systemId": "cmapss-fd001-u063",
+      "life": 174,
+      "arcLabel": "partial arc: candidate -> adverse direction (evidence gate exits before classification)",
+      "checkpointCount": 14,
+      "firstCycle": 35,
+      "lastCycle": 165
+    },
+    {
+      "unit": 26,
+      "systemId": "cmapss-fd001-u026",
+      "life": 199,
+      "arcLabel": "partial arc: candidate -> adverse direction (evidence gate exits before classification)",
+      "checkpointCount": 17,
+      "firstCycle": 35,
+      "lastCycle": 195
+    },
+    {
+      "unit": 75,
+      "systemId": "cmapss-fd001-u075",
+      "life": 229,
+      "arcLabel": "partial arc: candidate -> adverse direction (evidence gate exits before classification)",
+      "checkpointCount": 20,
+      "firstCycle": 35,
+      "lastCycle": 225
+    },
+    {
+      "unit": 69,
+      "systemId": "cmapss-fd001-u069",
+      "life": 362,
+      "arcLabel": "full arc: candidate -> adverse direction -> classified -> phase transition -> critical breach -> decision",
+      "checkpointCount": 33,
+      "firstCycle": 35,
+      "lastCycle": 355
+    },
+    {
+      "unit": 24,
+      "systemId": "cmapss-fd001-u024",
+      "life": 147,
+      "arcLabel": "partial arc: candidate -> adverse direction (evidence gate exits before classification)",
+      "checkpointCount": 12,
+      "firstCycle": 35,
+      "lastCycle": 145
+    },
+    {
+      "unit": 57,
+      "systemId": "cmapss-fd001-u057",
+      "life": 137,
+      "arcLabel": "partial arc: candidate -> adverse direction (evidence gate exits before classification)",
+      "checkpointCount": 11,
+      "firstCycle": 35,
+      "lastCycle": 135
+    },
+    {
+      "unit": 70,
+      "systemId": "cmapss-fd001-u070",
+      "life": 137,
+      "arcLabel": "partial arc: candidate -> adverse direction (evidence gate exits before classification)",
+      "checkpointCount": 11,
+      "firstCycle": 35,
+      "lastCycle": 135
+    },
+    {
+      "unit": 83,
+      "systemId": "cmapss-fd001-u083",
+      "life": 293,
+      "arcLabel": "partial arc: candidate -> adverse direction (evidence gate exits before classification)",
+      "checkpointCount": 26,
+      "firstCycle": 35,
+      "lastCycle": 285
+    },
+    {
+      "unit": 92,
+      "systemId": "cmapss-fd001-u092",
+      "life": 341,
+      "arcLabel": "full arc: candidate -> adverse direction -> classified -> phase transition -> critical breach -> decision",
+      "checkpointCount": 31,
+      "firstCycle": 35,
+      "lastCycle": 335
+    }
+  ]
+}

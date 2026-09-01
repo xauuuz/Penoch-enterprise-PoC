@@ -1,0 +1,1829 @@
+{
+  "unit": 39,
+  "systemId": "cmapss-fd001-u039",
+  "life": 128,
+  "arcLabel": "partial arc: candidate -> adverse direction (evidence gate exits before classification)",
+  "checkpoints": [
+    {
+      "cycle": 35,
+      "evidenceTrace": {
+        "kSensors": 2,
+        "medZ": 0.108,
+        "fired": false,
+        "reason": "coherence 2/12 < 7"
+      },
+      "newCandidates": [],
+      "confirmedTotal": 0,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 0,
+          "baseline": 0,
+          "deltaFromBaseline": 0,
+          "deltaFromPrevious": null,
+          "contributingObservationIds": [],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [],
+            "totalEffectiveImpact": 0,
+            "unclampedValue": 0,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 0
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 100,
+          "deltaFromPrevious": null,
+          "contributingObservationIds": [],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 0,
+                "orientation": "INVERSE",
+                "transformedValue": 100,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 100
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 100,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 100
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 0
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "UNKNOWN",
+        "compatible": false,
+        "incompatibilityReasons": [
+          "NO_PREVIOUS_SNAPSHOT"
+        ],
+        "previousSnapshotId": null,
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [],
+        "explanation": "UNKNOWN: no previous snapshot exists — movement cannot be inferred from one state"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    },
+    {
+      "cycle": 45,
+      "evidenceTrace": {
+        "kSensors": 3,
+        "medZ": 0.4366,
+        "fired": false,
+        "reason": "coherence 3/12 < 7"
+      },
+      "newCandidates": [],
+      "confirmedTotal": 0,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 0,
+          "baseline": 0,
+          "deltaFromBaseline": 0,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [],
+            "totalEffectiveImpact": 0,
+            "unclampedValue": 0,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 0
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 100,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 0,
+                "orientation": "INVERSE",
+                "transformedValue": 100,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 100
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 100,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 100
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 0
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "STABLE",
+        "compatible": true,
+        "incompatibilityReasons": [],
+        "previousSnapshotId": "snapshot_1",
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [
+          {
+            "ruleId": "dr_health",
+            "targetKind": "metric",
+            "targetId": "metric_structural_health",
+            "orientation": "POSITIVE",
+            "previousValue": 100,
+            "currentValue": 100,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          },
+          {
+            "ruleId": "dr_degradation_index",
+            "targetKind": "signal",
+            "targetId": "signal_degradation_index",
+            "orientation": "INVERSE",
+            "previousValue": 0,
+            "currentValue": 0,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          }
+        ],
+        "explanation": "STABLE under WORST_CASE_WINS_V1 from 2 monitored target(s): metric:metric_structural_health 100->100 (Δ0, adj Δ0) => STABLE; signal:signal_degradation_index 0->0 (Δ0, adj Δ0) => STABLE"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    },
+    {
+      "cycle": 55,
+      "evidenceTrace": {
+        "kSensors": 4,
+        "medZ": 0.5553,
+        "fired": false,
+        "reason": "coherence 4/12 < 7"
+      },
+      "newCandidates": [],
+      "confirmedTotal": 0,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 0,
+          "baseline": 0,
+          "deltaFromBaseline": 0,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [],
+            "totalEffectiveImpact": 0,
+            "unclampedValue": 0,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 0
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 100,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 0,
+                "orientation": "INVERSE",
+                "transformedValue": 100,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 100
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 100,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 100
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 0
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "STABLE",
+        "compatible": true,
+        "incompatibilityReasons": [],
+        "previousSnapshotId": "snapshot_2",
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [
+          {
+            "ruleId": "dr_health",
+            "targetKind": "metric",
+            "targetId": "metric_structural_health",
+            "orientation": "POSITIVE",
+            "previousValue": 100,
+            "currentValue": 100,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          },
+          {
+            "ruleId": "dr_degradation_index",
+            "targetKind": "signal",
+            "targetId": "signal_degradation_index",
+            "orientation": "INVERSE",
+            "previousValue": 0,
+            "currentValue": 0,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          }
+        ],
+        "explanation": "STABLE under WORST_CASE_WINS_V1 from 2 monitored target(s): metric:metric_structural_health 100->100 (Δ0, adj Δ0) => STABLE; signal:signal_degradation_index 0->0 (Δ0, adj Δ0) => STABLE"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    },
+    {
+      "cycle": 65,
+      "evidenceTrace": {
+        "kSensors": 4,
+        "medZ": 0.57,
+        "fired": false,
+        "reason": "coherence 4/12 < 7"
+      },
+      "newCandidates": [],
+      "confirmedTotal": 0,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 0,
+          "baseline": 0,
+          "deltaFromBaseline": 0,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [],
+            "totalEffectiveImpact": 0,
+            "unclampedValue": 0,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 0
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 100,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 0,
+                "orientation": "INVERSE",
+                "transformedValue": 100,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 100
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 100,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 100
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 0
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (0/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "STABLE",
+        "compatible": true,
+        "incompatibilityReasons": [],
+        "previousSnapshotId": "snapshot_3",
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [
+          {
+            "ruleId": "dr_health",
+            "targetKind": "metric",
+            "targetId": "metric_structural_health",
+            "orientation": "POSITIVE",
+            "previousValue": 100,
+            "currentValue": 100,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          },
+          {
+            "ruleId": "dr_degradation_index",
+            "targetKind": "signal",
+            "targetId": "signal_degradation_index",
+            "orientation": "INVERSE",
+            "previousValue": 0,
+            "currentValue": 0,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          }
+        ],
+        "explanation": "STABLE under WORST_CASE_WINS_V1 from 2 monitored target(s): metric:metric_structural_health 100->100 (Δ0, adj Δ0) => STABLE; signal:signal_degradation_index 0->0 (Δ0, adj Δ0) => STABLE"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    },
+    {
+      "cycle": 75,
+      "evidenceTrace": {
+        "kSensors": 8,
+        "medZ": 0.8934,
+        "fired": true,
+        "reason": "drift tier"
+      },
+      "newCandidates": [
+        {
+          "id": "cand_u039_c0075_D",
+          "systemId": "cmapss-fd001-u039",
+          "type": "sensor_cohort_drift",
+          "statement": "Persistent deterioration detected across 8/12 baseline-referenced cohort sensors (median z=0.89; worst s13 z=1.82) during cycles 61-75: persistent cohort drift.",
+          "polarity": "NEGATIVE",
+          "confidence": "LOW",
+          "evidenceRefs": [
+            {
+              "id": "ev_cand_u039_c0075_D",
+              "sourceType": "cmapss-train-text",
+              "sourceId": "DATA_TEST/train_FD001.txt",
+              "location": "unit=39;cycles=61-75",
+              "timestamp": "2026-01-15T09:00:00.000Z",
+              "metadata": {
+                "ruleVersion": "mfg-evidence-rules-v1",
+                "engineUnit": 39,
+                "evaluationCycle": 75,
+                "cycleWindowStart": 61,
+                "cycleWindowEnd": 75,
+                "cohortSize": 12,
+                "kSensors": 8,
+                "medZ": 0.8934,
+                "worstSensor": "s13",
+                "worstZ": 1.8201,
+                "zBySensor": {
+                  "s2": 0.6123,
+                  "s3": 0.5219,
+                  "s4": 1.4626,
+                  "s8": 1,
+                  "s11": 1.3885,
+                  "s13": 1.8201,
+                  "s15": 0.8033,
+                  "s17": 0.7473,
+                  "s7": 0.7411,
+                  "s12": 1.4063,
+                  "s20": 0.7981,
+                  "s21": 0.9835
+                },
+                "cohortRising": [
+                  "s2",
+                  "s3",
+                  "s4",
+                  "s8",
+                  "s11",
+                  "s13",
+                  "s15",
+                  "s17"
+                ],
+                "cohortFalling": [
+                  "s7",
+                  "s12",
+                  "s20",
+                  "s21"
+                ]
+              }
+            }
+          ],
+          "createdAt": "2026-01-15T09:00:00.000Z",
+          "adapterVersion": "cmapss-adapter-v1",
+          "status": "PENDING"
+        }
+      ],
+      "confirmedTotal": 1,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 2.4,
+          "baseline": 0,
+          "deltaFromBaseline": 2.4,
+          "deltaFromPrevious": 2.4,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D"
+          ],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [
+              {
+                "observationId": "confirmed_cand_u039_c0075_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "LOW",
+                "multiplier": 0.3,
+                "configuredDelta": 8,
+                "effectiveImpact": 2.4
+              }
+            ],
+            "totalEffectiveImpact": 2.4,
+            "unclampedValue": 2.4,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 2.4
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 97.6,
+          "deltaFromPrevious": -2.4,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D"
+          ],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 2.4,
+                "orientation": "INVERSE",
+                "transformedValue": 97.6,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 97.6
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 97.6,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 97.6
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 1
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (1/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "STABLE",
+        "compatible": true,
+        "incompatibilityReasons": [],
+        "previousSnapshotId": "snapshot_4",
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [
+          {
+            "ruleId": "dr_health",
+            "targetKind": "metric",
+            "targetId": "metric_structural_health",
+            "orientation": "POSITIVE",
+            "previousValue": 100,
+            "currentValue": 97.6,
+            "rawDelta": -2.4000000000000057,
+            "adjustedDelta": -2.4000000000000057,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          },
+          {
+            "ruleId": "dr_degradation_index",
+            "targetKind": "signal",
+            "targetId": "signal_degradation_index",
+            "orientation": "INVERSE",
+            "previousValue": 0,
+            "currentValue": 2.4,
+            "rawDelta": 2.4,
+            "adjustedDelta": -2.4,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          }
+        ],
+        "explanation": "STABLE under WORST_CASE_WINS_V1 from 2 monitored target(s): metric:metric_structural_health 100->97.6 (Δ-2.4000000000000057, adj Δ-2.4000000000000057) => STABLE; signal:signal_degradation_index 0->2.4 (Δ2.4, adj Δ-2.4) => STABLE"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    },
+    {
+      "cycle": 85,
+      "evidenceTrace": {
+        "kSensors": 10,
+        "medZ": 1.238,
+        "fired": false,
+        "reason": "cooldown (10 < 15)"
+      },
+      "newCandidates": [],
+      "confirmedTotal": 1,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 2.4,
+          "baseline": 0,
+          "deltaFromBaseline": 2.4,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D"
+          ],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [
+              {
+                "observationId": "confirmed_cand_u039_c0075_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "LOW",
+                "multiplier": 0.3,
+                "configuredDelta": 8,
+                "effectiveImpact": 2.4
+              }
+            ],
+            "totalEffectiveImpact": 2.4,
+            "unclampedValue": 2.4,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 2.4
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 97.6,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D"
+          ],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 2.4,
+                "orientation": "INVERSE",
+                "transformedValue": 97.6,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 97.6
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 97.6,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 97.6
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 1
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (1/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "STABLE",
+        "compatible": true,
+        "incompatibilityReasons": [],
+        "previousSnapshotId": "snapshot_5",
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [
+          {
+            "ruleId": "dr_health",
+            "targetKind": "metric",
+            "targetId": "metric_structural_health",
+            "orientation": "POSITIVE",
+            "previousValue": 97.6,
+            "currentValue": 97.6,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          },
+          {
+            "ruleId": "dr_degradation_index",
+            "targetKind": "signal",
+            "targetId": "signal_degradation_index",
+            "orientation": "INVERSE",
+            "previousValue": 2.4,
+            "currentValue": 2.4,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          }
+        ],
+        "explanation": "STABLE under WORST_CASE_WINS_V1 from 2 monitored target(s): metric:metric_structural_health 97.6->97.6 (Δ0, adj Δ0) => STABLE; signal:signal_degradation_index 2.4->2.4 (Δ0, adj Δ0) => STABLE"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    },
+    {
+      "cycle": 95,
+      "evidenceTrace": {
+        "kSensors": 12,
+        "medZ": 1.7279,
+        "fired": true,
+        "reason": "drift tier"
+      },
+      "newCandidates": [
+        {
+          "id": "cand_u039_c0095_D",
+          "systemId": "cmapss-fd001-u039",
+          "type": "sensor_cohort_drift",
+          "statement": "Persistent deterioration detected across 12/12 baseline-referenced cohort sensors (median z=1.73; worst s13 z=3.14) during cycles 81-95: persistent cohort drift.",
+          "polarity": "NEGATIVE",
+          "confidence": "HIGH",
+          "evidenceRefs": [
+            {
+              "id": "ev_cand_u039_c0095_D",
+              "sourceType": "cmapss-train-text",
+              "sourceId": "DATA_TEST/train_FD001.txt",
+              "location": "unit=39;cycles=81-95",
+              "timestamp": "2026-01-15T09:00:00.000Z",
+              "metadata": {
+                "ruleVersion": "mfg-evidence-rules-v1",
+                "engineUnit": 39,
+                "evaluationCycle": 95,
+                "cycleWindowStart": 81,
+                "cycleWindowEnd": 95,
+                "cohortSize": 12,
+                "kSensors": 12,
+                "medZ": 1.7279,
+                "worstSensor": "s13",
+                "worstZ": 3.1385,
+                "zBySensor": {
+                  "s2": 1.425,
+                  "s3": 0.8661,
+                  "s4": 2.1614,
+                  "s8": 2.4074,
+                  "s11": 2.1956,
+                  "s13": 3.1385,
+                  "s15": 1.0481,
+                  "s17": 0.8006,
+                  "s7": 1.8134,
+                  "s12": 2.7485,
+                  "s20": 1.6423,
+                  "s21": 1.3387
+                },
+                "cohortRising": [
+                  "s2",
+                  "s3",
+                  "s4",
+                  "s8",
+                  "s11",
+                  "s13",
+                  "s15",
+                  "s17"
+                ],
+                "cohortFalling": [
+                  "s7",
+                  "s12",
+                  "s20",
+                  "s21"
+                ]
+              }
+            }
+          ],
+          "createdAt": "2026-01-15T09:00:00.000Z",
+          "adapterVersion": "cmapss-adapter-v1",
+          "status": "PENDING"
+        }
+      ],
+      "confirmedTotal": 2,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 10.4,
+          "baseline": 0,
+          "deltaFromBaseline": 10.4,
+          "deltaFromPrevious": 8,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D",
+            "confirmed_cand_u039_c0095_D"
+          ],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [
+              {
+                "observationId": "confirmed_cand_u039_c0075_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "LOW",
+                "multiplier": 0.3,
+                "configuredDelta": 8,
+                "effectiveImpact": 2.4
+              },
+              {
+                "observationId": "confirmed_cand_u039_c0095_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "HIGH",
+                "multiplier": 1,
+                "configuredDelta": 8,
+                "effectiveImpact": 8
+              }
+            ],
+            "totalEffectiveImpact": 10.4,
+            "unclampedValue": 10.4,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 10.4
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 89.6,
+          "deltaFromPrevious": -8,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D",
+            "confirmed_cand_u039_c0095_D"
+          ],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 10.4,
+                "orientation": "INVERSE",
+                "transformedValue": 89.6,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 89.6
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 89.6,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 89.6
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 2
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (2/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "SLIGHTLY_DETERIORATING",
+        "compatible": true,
+        "incompatibilityReasons": [],
+        "previousSnapshotId": "snapshot_6",
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [
+          {
+            "ruleId": "dr_health",
+            "targetKind": "metric",
+            "targetId": "metric_structural_health",
+            "orientation": "POSITIVE",
+            "previousValue": 97.6,
+            "currentValue": 89.6,
+            "rawDelta": -8,
+            "adjustedDelta": -8,
+            "classification": "SLIGHTLY_DETERIORATING",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          },
+          {
+            "ruleId": "dr_degradation_index",
+            "targetKind": "signal",
+            "targetId": "signal_degradation_index",
+            "orientation": "INVERSE",
+            "previousValue": 2.4,
+            "currentValue": 10.4,
+            "rawDelta": 8,
+            "adjustedDelta": -8,
+            "classification": "SLIGHTLY_DETERIORATING",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          }
+        ],
+        "explanation": "SLIGHTLY_DETERIORATING under WORST_CASE_WINS_V1 from 2 monitored target(s): metric:metric_structural_health 97.6->89.6 (Δ-8, adj Δ-8) => SLIGHTLY_DETERIORATING; signal:signal_degradation_index 2.4->10.4 (Δ8, adj Δ-8) => SLIGHTLY_DETERIORATING"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    },
+    {
+      "cycle": 105,
+      "evidenceTrace": {
+        "kSensors": 11,
+        "medZ": 2.417,
+        "fired": false,
+        "reason": "cooldown (10 < 15)"
+      },
+      "newCandidates": [],
+      "confirmedTotal": 2,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 10.4,
+          "baseline": 0,
+          "deltaFromBaseline": 10.4,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D",
+            "confirmed_cand_u039_c0095_D"
+          ],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [
+              {
+                "observationId": "confirmed_cand_u039_c0075_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "LOW",
+                "multiplier": 0.3,
+                "configuredDelta": 8,
+                "effectiveImpact": 2.4
+              },
+              {
+                "observationId": "confirmed_cand_u039_c0095_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "HIGH",
+                "multiplier": 1,
+                "configuredDelta": 8,
+                "effectiveImpact": 8
+              }
+            ],
+            "totalEffectiveImpact": 10.4,
+            "unclampedValue": 10.4,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 10.4
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 89.6,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D",
+            "confirmed_cand_u039_c0095_D"
+          ],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 10.4,
+                "orientation": "INVERSE",
+                "transformedValue": 89.6,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 89.6
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 89.6,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 89.6
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 2
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (2/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "STABLE",
+        "compatible": true,
+        "incompatibilityReasons": [],
+        "previousSnapshotId": "snapshot_7",
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [
+          {
+            "ruleId": "dr_health",
+            "targetKind": "metric",
+            "targetId": "metric_structural_health",
+            "orientation": "POSITIVE",
+            "previousValue": 89.6,
+            "currentValue": 89.6,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          },
+          {
+            "ruleId": "dr_degradation_index",
+            "targetKind": "signal",
+            "targetId": "signal_degradation_index",
+            "orientation": "INVERSE",
+            "previousValue": 10.4,
+            "currentValue": 10.4,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          }
+        ],
+        "explanation": "STABLE under WORST_CASE_WINS_V1 from 2 monitored target(s): metric:metric_structural_health 89.6->89.6 (Δ0, adj Δ0) => STABLE; signal:signal_degradation_index 10.4->10.4 (Δ0, adj Δ0) => STABLE"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    },
+    {
+      "cycle": 115,
+      "evidenceTrace": {
+        "kSensors": 12,
+        "medZ": 3.0353,
+        "fired": true,
+        "reason": "acceleration tier"
+      },
+      "newCandidates": [
+        {
+          "id": "cand_u039_c0115_A",
+          "systemId": "cmapss-fd001-u039",
+          "type": "sensor_cohort_acceleration",
+          "statement": "Persistent deterioration detected across 12/12 baseline-referenced cohort sensors (median z=3.04; worst s13 z=5.12) during cycles 101-115: strong cohort acceleration (median z >= 2.0).",
+          "polarity": "NEGATIVE",
+          "confidence": "HIGH",
+          "evidenceRefs": [
+            {
+              "id": "ev_cand_u039_c0115_A",
+              "sourceType": "cmapss-train-text",
+              "sourceId": "DATA_TEST/train_FD001.txt",
+              "location": "unit=39;cycles=101-115",
+              "timestamp": "2026-01-15T09:00:00.000Z",
+              "metadata": {
+                "ruleVersion": "mfg-evidence-rules-v1",
+                "engineUnit": 39,
+                "evaluationCycle": 115,
+                "cycleWindowStart": 101,
+                "cycleWindowEnd": 115,
+                "cohortSize": 12,
+                "kSensors": 12,
+                "medZ": 3.0353,
+                "worstSensor": "s13",
+                "worstZ": 5.1162,
+                "zBySensor": {
+                  "s2": 1.6401,
+                  "s3": 2.1222,
+                  "s4": 3.9299,
+                  "s8": 4.0617,
+                  "s11": 4.2987,
+                  "s13": 5.1162,
+                  "s15": 2.1784,
+                  "s17": 1.2276,
+                  "s7": 3.0315,
+                  "s12": 3.8874,
+                  "s20": 3.0391,
+                  "s21": 2.3331
+                },
+                "cohortRising": [
+                  "s2",
+                  "s3",
+                  "s4",
+                  "s8",
+                  "s11",
+                  "s13",
+                  "s15",
+                  "s17"
+                ],
+                "cohortFalling": [
+                  "s7",
+                  "s12",
+                  "s20",
+                  "s21"
+                ]
+              }
+            }
+          ],
+          "createdAt": "2026-01-15T09:00:00.000Z",
+          "adapterVersion": "cmapss-adapter-v1",
+          "status": "PENDING"
+        }
+      ],
+      "confirmedTotal": 3,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 28.4,
+          "baseline": 0,
+          "deltaFromBaseline": 28.4,
+          "deltaFromPrevious": 18,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D",
+            "confirmed_cand_u039_c0095_D",
+            "confirmed_cand_u039_c0115_A"
+          ],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [
+              {
+                "observationId": "confirmed_cand_u039_c0075_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "LOW",
+                "multiplier": 0.3,
+                "configuredDelta": 8,
+                "effectiveImpact": 2.4
+              },
+              {
+                "observationId": "confirmed_cand_u039_c0095_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "HIGH",
+                "multiplier": 1,
+                "configuredDelta": 8,
+                "effectiveImpact": 8
+              },
+              {
+                "observationId": "confirmed_cand_u039_c0115_A",
+                "observationType": "sensor_cohort_acceleration",
+                "confidence": "HIGH",
+                "multiplier": 1,
+                "configuredDelta": 18,
+                "effectiveImpact": 18
+              }
+            ],
+            "totalEffectiveImpact": 28.4,
+            "unclampedValue": 28.4,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 28.4
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 71.6,
+          "deltaFromPrevious": -18,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D",
+            "confirmed_cand_u039_c0095_D",
+            "confirmed_cand_u039_c0115_A"
+          ],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 28.4,
+                "orientation": "INVERSE",
+                "transformedValue": 71.6,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 71.6
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 71.6,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 71.6
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 3
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (3/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "DETERIORATING",
+        "compatible": true,
+        "incompatibilityReasons": [],
+        "previousSnapshotId": "snapshot_8",
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [
+          {
+            "ruleId": "dr_health",
+            "targetKind": "metric",
+            "targetId": "metric_structural_health",
+            "orientation": "POSITIVE",
+            "previousValue": 89.6,
+            "currentValue": 71.6,
+            "rawDelta": -18,
+            "adjustedDelta": -18,
+            "classification": "DETERIORATING",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          },
+          {
+            "ruleId": "dr_degradation_index",
+            "targetKind": "signal",
+            "targetId": "signal_degradation_index",
+            "orientation": "INVERSE",
+            "previousValue": 10.4,
+            "currentValue": 28.4,
+            "rawDelta": 18,
+            "adjustedDelta": -18,
+            "classification": "DETERIORATING",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          }
+        ],
+        "explanation": "DETERIORATING under WORST_CASE_WINS_V1 from 2 monitored target(s): metric:metric_structural_health 89.6->71.6 (Δ-18, adj Δ-18) => DETERIORATING; signal:signal_degradation_index 10.4->28.4 (Δ18, adj Δ-18) => DETERIORATING"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    },
+    {
+      "cycle": 125,
+      "evidenceTrace": {
+        "kSensors": 12,
+        "medZ": 4.09,
+        "fired": false,
+        "reason": "cooldown (10 < 15)"
+      },
+      "newCandidates": [],
+      "confirmedTotal": 3,
+      "signals": [
+        {
+          "signalId": "signal_degradation_index",
+          "value": 28.4,
+          "baseline": 0,
+          "deltaFromBaseline": 28.4,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D",
+            "confirmed_cand_u039_c0095_D",
+            "confirmed_cand_u039_c0115_A"
+          ],
+          "explanation": {
+            "baseline": 0,
+            "baselineProvenance": {
+              "experimental": true,
+              "basis": "DATA-DERIVED convention: index starts at zero before any coherent cohort evidence.",
+              "modelVersion": "cmapss-fd001-mfg-v1"
+            },
+            "impacts": [
+              {
+                "observationId": "confirmed_cand_u039_c0075_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "LOW",
+                "multiplier": 0.3,
+                "configuredDelta": 8,
+                "effectiveImpact": 2.4
+              },
+              {
+                "observationId": "confirmed_cand_u039_c0095_D",
+                "observationType": "sensor_cohort_drift",
+                "confidence": "HIGH",
+                "multiplier": 1,
+                "configuredDelta": 8,
+                "effectiveImpact": 8
+              },
+              {
+                "observationId": "confirmed_cand_u039_c0115_A",
+                "observationType": "sensor_cohort_acceleration",
+                "confidence": "HIGH",
+                "multiplier": 1,
+                "configuredDelta": 18,
+                "effectiveImpact": 18
+              }
+            ],
+            "totalEffectiveImpact": 28.4,
+            "unclampedValue": 28.4,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 28.4
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "metricId": "metric_structural_health",
+          "value": 71.6,
+          "deltaFromPrevious": 0,
+          "contributingObservationIds": [
+            "confirmed_cand_u039_c0075_D",
+            "confirmed_cand_u039_c0095_D",
+            "confirmed_cand_u039_c0115_A"
+          ],
+          "explanation": {
+            "inputs": [
+              {
+                "signalId": "signal_degradation_index",
+                "rawSignalValue": 28.4,
+                "orientation": "INVERSE",
+                "transformedValue": 71.6,
+                "weight": 1,
+                "weightProvenance": {
+                  "experimental": true,
+                  "basis": "Single-input identity metric; weight fixed by construction.",
+                  "modelVersion": "cmapss-fd001-mfg-v1"
+                },
+                "weightedContribution": 71.6
+              }
+            ],
+            "normalizationDenominator": 1,
+            "unclampedValue": 71.6,
+            "clampedApplied": false,
+            "bounds": {
+              "minimum": 0,
+              "maximum": 100
+            },
+            "finalValue": 71.6
+          }
+        }
+      ],
+      "phase": {
+        "phaseId": "insufficient_data",
+        "label": "Insufficient Data",
+        "confidence": "NONE",
+        "confidenceMethod": "NONE",
+        "gate": {
+          "required": 5,
+          "actual": 3
+        },
+        "matchedPhaseIds": [],
+        "evaluatedPhases": [],
+        "resolutionTrace": "INSUFFICIENT_DATA: minimum-evidence gate not reached (3/5 confirmed observations)"
+      },
+      "direction": {
+        "value": "STABLE",
+        "compatible": true,
+        "incompatibilityReasons": [],
+        "previousSnapshotId": "snapshot_9",
+        "policy": "WORST_CASE_WINS_V1",
+        "perTarget": [
+          {
+            "ruleId": "dr_health",
+            "targetKind": "metric",
+            "targetId": "metric_structural_health",
+            "orientation": "POSITIVE",
+            "previousValue": 71.6,
+            "currentValue": 71.6,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          },
+          {
+            "ruleId": "dr_degradation_index",
+            "targetKind": "signal",
+            "targetId": "signal_degradation_index",
+            "orientation": "INVERSE",
+            "previousValue": 28.4,
+            "currentValue": 28.4,
+            "rawDelta": 0,
+            "adjustedDelta": 0,
+            "classification": "STABLE",
+            "thresholds": {
+              "slight": 3,
+              "significant": 10
+            },
+            "thresholdProvenance": {
+              "slight": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              },
+              "significant": {
+                "experimental": true,
+                "basis": "EXPERIMENTAL heuristic expressed as a fraction of the fixed 0-100 scale.",
+                "modelVersion": "cmapss-fd001-mfg-v1"
+              }
+            }
+          }
+        ],
+        "explanation": "STABLE under WORST_CASE_WINS_V1 from 2 monitored target(s): metric:metric_structural_health 71.6->71.6 (Δ0, adj Δ0) => STABLE; signal:signal_degradation_index 28.4->28.4 (Δ0, adj Δ0) => STABLE"
+      },
+      "materialChanges": [],
+      "decisionCandidates": []
+    }
+  ],
+  "evaluationOnly": {
+    "banner": "EVALUATION ONLY — NOT AVAILABLE TO PENOCH",
+    "description": "C-MAPSS training units run to failure, so the last recorded cycle is the failure cycle — knowable only after the fact. No adapter file in this repository reads these fields.",
+    "endOfLifeCycle": 128,
+    "remainingUsefulLifeByCheckpoint": [
+      {
+        "cycle": 35,
+        "remainingUsefulLife": 93
+      },
+      {
+        "cycle": 45,
+        "remainingUsefulLife": 83
+      },
+      {
+        "cycle": 55,
+        "remainingUsefulLife": 73
+      },
+      {
+        "cycle": 65,
+        "remainingUsefulLife": 63
+      },
+      {
+        "cycle": 75,
+        "remainingUsefulLife": 53
+      },
+      {
+        "cycle": 85,
+        "remainingUsefulLife": 43
+      },
+      {
+        "cycle": 95,
+        "remainingUsefulLife": 33
+      },
+      {
+        "cycle": 105,
+        "remainingUsefulLife": 23
+      },
+      {
+        "cycle": 115,
+        "remainingUsefulLife": 13
+      },
+      {
+        "cycle": 125,
+        "remainingUsefulLife": 3
+      }
+    ]
+  }
+}
